@@ -1,0 +1,760 @@
+{% extends "cms/base.html" %}
+
+{% block title %}About Us | AVN - Adarsh Vidya Niketan{% endblock %}
+{% block meta_description %}Learn about AVN's mission, vision, history, and values in providing excellent education{% endblock %}
+
+{% block content %}
+<style>
+    .page-hero {
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    .page-hero h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 10px 0 0;
+        text-align: center;
+    }
+
+    .breadcrumb-custom a {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .mission-vision {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .mission-vision-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+    }
+
+    .mission-box, .vision-box {
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .mission-box {
+        background: #e3f2fd;
+        border-left: 5px solid #0052cc;
+    }
+
+    .vision-box {
+        background: #fff3e0;
+        border-left: 5px solid #ff9800;
+    }
+
+    .mission-box h3, .vision-box h3 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .mission-box i, .vision-box i {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .mission-box i {
+        color: #0052cc;
+    }
+
+    .vision-box i {
+        color: #ff9800;
+    }
+
+    .history {
+        padding: 60px 0;
+        background: #fafbfc;
+    }
+
+    .history-timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .timeline-item {
+        margin-bottom: 40px;
+        padding-left: 60px;
+        position: relative;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 10px;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        background: #0052cc;
+        border-radius: 50%;
+        border: 4px solid white;
+        box-shadow: 0 0 0 4px #0052cc;
+    }
+
+    .timeline-item::after {
+        content: '';
+        position: absolute;
+        left: 19px;
+        top: 20px;
+        width: 2px;
+        height: 40px;
+        background: #ddd;
+    }
+
+    .timeline-item:last-child::after {
+        display: none;
+    }
+
+    .timeline-item h4 {
+        font-weight: 700;
+        color: #0052cc;
+        margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+        color: #666;
+    }
+
+    .values {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+    }
+
+    .value-card {
+        text-align: center;
+        padding: 30px;
+        border-radius: 12px;
+        background: #fafbfc;
+        transition: all 0.3s ease;
+    }
+
+    .value-card:hover {
+        background: white;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transform: translateY(-5px);
+    }
+
+    .value-card i {
+        font-size: 48px;
+        color: #0052cc;
+        margin-bottom: 15px;
+    }
+
+    .value-card h4 {
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .leadership {
+        padding: 60px 0;
+        background: #fafbfc;
+    }
+
+    .staff-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .staff-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .staff-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .staff-image {
+        height: 250px;
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+        color: white;
+    }
+
+    .staff-info {
+        padding: 25px;
+    }
+
+    .staff-info h4 {
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .staff-designation {
+        color: #0052cc;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .staff-info p {
+        font-size: 14px;
+        color: #666;
+    }
+
+    @media (max-width: 768px) {
+        .page-hero h1 {
+            font-size: 28px;
+        }
+
+        .mission-vision-content {
+            grid-template-columns: 1fr;
+        }
+
+        .mission-box, .vision-box {
+            padding: 30px;
+        }
+    }
+</style>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container">
+        <h1>About AVN - Adarsh Vidya Niketan</h1>
+        <nav class="breadcrumb-custom">
+            <a href="/">Home</a> / <span>About</span>
+        </nav>
+    </div>
+</section>
+<!-- MISSION & VISION -->
+<section style="padding: 80px 0; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div style="background: white; padding: 40px; border-radius: 20px; height: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                    <div style="width: 80px; height: 80px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                        <i class="fas fa-bullseye" style="font-size: 35px; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-weight: 700; margin-bottom: 20px; color: var(--primary);">Our Mission</h3>
+                    <p style="line-height: 1.8; color: #555;">
+                        {{ config.mission|default:"To provide quality education and foster holistic development of students, preparing them for success in an ever-changing world." }}
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div style="background: white; padding: 40px; border-radius: 20px; height: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                    <div style="width: 80px; height: 80px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 25px;">
+                        <i class="fas fa-eye" style="font-size: 35px; color: white;"></i>
+                    </div>
+                    <h3 style="font-family: 'Poppins', sans-serif; font-weight: 700; margin-bottom: 20px; color: var(--primary);">Our Vision</h3>
+                    <p style="line-height: 1.8; color: #555;">
+                        {{ config.vision|default:"To be a leading educational institution recognized for academic excellence, innovation, and character development." }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HISTORY -->
+<!-- Enhanced HISTORY Section with Animations -->
+<section class="history">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">Our Journey</h2>
+        <div class="history-timeline">
+
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+                <h4>1989 - Foundation</h4>
+                <p>Adarsh Vidya Niketan was established with a vision to provide quality education and contribute to academic growth in Mahendranagar.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="200">
+                <h4>2000 - Growth Phase</h4>
+                <p>Expanded academic programs and strengthened primary and lower secondary levels with improved classroom facilities.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+                <h4>2010 - Development</h4>
+                <p>Upgraded infrastructure with science laboratories, a library, and enhanced learning resources to support modern education.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="400">
+                <h4>2015 - Digital Integration</h4>
+                <p>Introduced computer education, basic digital learning tools, and began adopting ICT-supported teaching methodologies.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="500">
+                <h4>2020 - Modernization</h4>
+                <p>Adapted to hybrid and online learning approaches during the pandemic. Introduced e-learning materials and virtual classrooms.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-left" data-aos-delay="600">
+                <h4>2024 - Academic Excellence</h4>
+                <p>Improved academic standards, strengthened +2 Management programs, and expanded extracurricular and co-curricular activities.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="700">
+                <h4>2026 - Continuing Progress with digital transformation</h4>
+                <p>Focusing on upgrading digital infrastructure, enhancing teacher training, and introducing new student development initiatives.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Enhanced History Section with Animations */
+    .history {
+        padding: 60px 0;
+        background: #fafbfc;
+        overflow: hidden;
+    }
+
+    .history-timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* Animated vertical line */
+    .history-timeline::before {
+        content: '';
+        position: absolute;
+        left: 19px;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(to bottom, #0052cc, #00a8ff);
+        animation: lineGrow 2s ease-out;
+    }
+
+    @keyframes lineGrow {
+        from {
+            height: 0;
+        }
+        to {
+            height: 100%;
+        }
+    }
+
+    .timeline-item {
+        margin-bottom: 40px;
+        padding-left: 60px;
+        position: relative;
+        opacity: 0;
+        transform: translateX(-50px);
+        animation: slideIn 0.6s ease-out forwards;
+    }
+
+    .timeline-item:nth-child(even) {
+        transform: translateX(50px);
+    }
+
+    @keyframes slideIn {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    /* Stagger animation delays */
+    .timeline-item:nth-child(1) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.6s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.8s; }
+    .timeline-item:nth-child(5) { animation-delay: 1s; }
+    .timeline-item:nth-child(6) { animation-delay: 1.2s; }
+    .timeline-item:nth-child(7) { animation-delay: 1.4s; }
+
+    /* Animated timeline dot */
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 10px;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        background: #0052cc;
+        border-radius: 50%;
+        border: 4px solid white;
+        box-shadow: 0 0 0 4px #0052cc;
+        animation: dotPulse 2s infinite;
+        transition: all 0.3s ease;
+    }
+
+    @keyframes dotPulse {
+        0%, 100% {
+            transform: scale(1);
+            box-shadow: 0 0 0 4px rgba(0, 82, 204, 0.4);
+        }
+        50% {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 8px rgba(0, 82, 204, 0.2);
+        }
+    }
+
+    .timeline-item:hover::before {
+        transform: scale(1.3);
+        background: #00a8ff;
+        box-shadow: 0 0 0 6px rgba(0, 168, 255, 0.3);
+    }
+
+    /* Connecting line between dots */
+    .timeline-item::after {
+        content: '';
+        position: absolute;
+        left: 19px;
+        top: 20px;
+        width: 2px;
+        height: 0;
+        background: #ddd;
+        animation: lineSegmentGrow 0.5s ease-out forwards;
+    }
+
+    @keyframes lineSegmentGrow {
+        to {
+            height: 40px;
+        }
+    }
+
+    .timeline-item:last-child::after {
+        display: none;
+    }
+
+    /* Content animation on hover */
+    .timeline-item h4 {
+        font-weight: 700;
+        color: #0052cc;
+        margin-bottom: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+        display: inline-block;
+    }
+
+    .timeline-item h4::after {
+        content: '';
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #00a8ff;
+        transition: width 0.3s ease;
+    }
+
+    .timeline-item:hover h4::after {
+        width: 100%;
+    }
+
+    .timeline-item p {
+        color: #666;
+        transition: color 0.3s ease;
+    }
+
+    .timeline-item:hover p {
+        color: #333;
+    }
+
+    /* Card-like background on hover */
+    .timeline-item:hover {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        padding-left: 60px;
+        margin-left: -20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 20px rgba(0, 82, 204, 0.1);
+    }
+
+    @media (max-width: 768px) {
+        .timeline-item {
+            padding-left: 40px;
+        }
+
+        .timeline-item::before {
+            left: 0;
+        }
+
+        .timeline-item::after {
+            left: 9px;
+        }
+
+        .history-timeline::before {
+            left: 9px;
+        }
+    }
+</style>
+
+<!-- Make sure AOS library is included in your base template -->
+<script>
+    // Initialize AOS if not already initialized
+    if (typeof AOS !== 'undefined') {
+        AOS.init({
+            duration: 800,
+            once: false,
+            offset: 100
+        });
+    }
+</script>
+
+
+<!-- VALUES -->
+<section class="values">
+    <div class="container">
+        <h2 class="section-title">Our Core Values</h2>
+        <div class="values-grid">
+            <div class="value-card fade-in">
+                <i class="fas fa-book"></i>
+                <h4>Excellence</h4>
+                <p>Commitment to highest standards in academics, character, and personal development.</p>
+            </div>
+            <div class="value-card fade-in">
+                <i class="fas fa-handshake"></i>
+                <h4>Integrity</h4>
+                <p>Upholding honesty, ethics, and transparency in all actions and dealings.</p>
+            </div>
+            <div class="value-card fade-in">
+                <i class="fas fa-globe"></i>
+                <h4>Inclusivity</h4>
+                <p>Creating a welcoming community that respects diversity and values every individual.</p>
+            </div>
+            <div class="value-card fade-in">
+                <i class="fas fa-lightbulb"></i>
+                <h4>Innovation</h4>
+                <p>Embracing creativity and modern teaching methods to prepare students for future challenges.</p>
+            </div>
+            <div class="value-card fade-in">
+                <i class="fas fa-leaf"></i>
+                <h4>Sustainability</h4>
+                <p>Promoting environmental consciousness and responsible stewardship of resources.</p>
+            </div>
+            <div class="value-card fade-in">
+                <i class="fas fa-heart"></i>
+                <h4>Compassion</h4>
+                <p>Fostering empathy, kindness, and social responsibility towards all community members.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRINCIPAL'S MESSAGE (BELOW CORE VALUES) -->
+{% if config.principal_message %}
+<section class="principal-message" style="padding: 80px 0; background: #fafbfc; border-top: 1px solid #e9ecef; border-bottom: 1px solid #e9ecef;">
+    <div class="container">
+        <h2 class="section-title text-center mb-5" data-aos="fade-up">Principal's Message</h2>
+        <div class="row align-items-center">
+            <div class="col-lg-4 mb-4 mb-lg-0" data-aos="fade-right">
+                {% if config.principal_image %}
+                <div style="text-align: center;">
+                    <img src="{{ config.principal_image.url }}" 
+                         alt="Principal" 
+                         style="max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); object-fit: cover; aspect-ratio: 1/1;">
+                </div>
+                {% elif config.school_logo %}
+                <div style="text-align: center;">
+                    <img src="{{ config.school_logo.url }}" 
+                         alt="Principal" 
+                         style="max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); object-fit: contain;">
+                </div>
+                {% endif %}
+            </div>
+            <div class="col-lg-8" data-aos="fade-left">
+                <div style="background: white; padding: 40px; border-radius: 15px; border-left: 5px solid var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                    <p style="font-size: 16px; line-height: 1.8; color: #555; font-style: italic;">
+                        "{{ config.principal_message }}"
+                    </p>
+                    <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid #e0e0e0;">
+                        <strong style="color: var(--primary); font-size: 18px;">Principal</strong>
+                        <p style="margin: 0; color: #777;">AVN - Adarsh Vidya Niketan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- LEADERSHIP -->
+<!-- LEADERSHIP SECTION WITH FIXED IMAGE DISPLAY -->
+<section class="leadership">
+    <div class="container">
+        <h2 class="section-title">School Leadership</h2>
+        <div class="staff-grid">
+            {% if staff %}
+                {% for member in staff|slice:":6" %}
+                <div class="staff-card fade-in">
+                    {% if member.photo %}
+                    <div class="staff-image">
+                        <img src="{{ member.photo.url }}" alt="{{ member.first_name }} {{ member.last_name }}">
+                    </div>
+                    {% else %}
+                    <div class="staff-image staff-image-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    {% endif %}
+                    <div class="staff-info">
+                        <h4>{{ member.first_name }} {{ member.last_name }}</h4>
+                        <div class="staff-designation">{{ member.get_designation_display }}</div>
+                        {% if member.department %}<p><strong>{{ member.department }}</strong></p>{% endif %}
+                        {% if member.qualification %}<p>{{ member.qualification }}</p>{% endif %}
+                        {% if member.bio %}<p>{{ member.bio|truncatewords:15 }}</p>{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+            <div class="staff-card fade-in">
+                <div class="staff-image staff-image-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="staff-info">
+                    <h4>Dr. James Wilson</h4>
+                    <div class="staff-designation">Principal</div>
+                    <p><strong>Administration</strong></p>
+                    <p>M.Ed, Ph.D. with 25+ years of experience in educational leadership and innovation.</p>
+                </div>
+            </div>
+            <div class="staff-card fade-in">
+                <div class="staff-image staff-image-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="staff-info">
+                    <h4>Ms. Emily Davis</h4>
+                    <div class="staff-designation">Vice Principal</div>
+                    <p><strong>Academics</strong></p>
+                    <p>B.A., M.Ed with expertise in curriculum development and teacher training.</p>
+                </div>
+            </div>
+            <div class="staff-card fade-in">
+                <div class="staff-image staff-image-placeholder">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="staff-info">
+                    <h4>Mr. Rajesh Sharma</h4>
+                    <div class="staff-designation">Head of Academics</div>
+                    <p><strong>Curriculum</strong></p>
+                    <p>B.Sc, M.Sc with 18 years of experience in academic planning and student development.</p>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<style>
+    .leadership {
+        padding: 60px 0;
+        background: #fafbfc;
+    }
+
+    .staff-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .staff-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .staff-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Fixed image container */
+    .staff-image {
+        height: 300px;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+        background: #f8f9fa;
+    }
+
+    /* Actual image styling - centered and contained */
+    .staff-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* covers the area while maintaining aspect ratio */
+        object-position: center; /* centers the image */
+        display: block;
+    }
+
+    /* Alternative: If you want to ensure full image is visible without cropping */
+    .staff-image.contain-image img {
+        object-fit: contain; /* shows full image without cropping */
+        background: white;
+    }
+
+    /* Placeholder for staff without photos */
+    .staff-image-placeholder {
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .staff-image-placeholder i {
+        font-size: 80px;
+        color: white;
+    }
+
+    .staff-info {
+        padding: 25px;
+    }
+
+    .staff-info h4 {
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: #333;
+    }
+
+    .staff-designation {
+        color: #0052cc;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .staff-info p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .staff-info strong {
+        color: #333;
+    }
+
+    @media (max-width: 768px) {
+        .staff-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .staff-image {
+            height: 250px;
+        }
+    }
+</style>
+
+{% endblock %}

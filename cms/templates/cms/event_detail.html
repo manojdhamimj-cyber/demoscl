@@ -1,0 +1,325 @@
+{% extends "cms/base.html" %}
+{% load static %}
+
+{% block title %}{{ event.title }} | Events at AVN{% endblock %}
+{% block meta_description %}{{ event.description|striptags|truncatechars:150 }}{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "{{ event.title|escapejs }}",
+  "description": "{{ event.description|striptags|escapejs }}",
+  {% if event.image %}
+  "image": "{{ request.scheme }}://{{ request.get_host }}{{ event.image.url }}",
+  {% endif %}
+  "startDate": "{{ event.start_date|date:'Y-m-d\TH:i:s' }}",
+  {% if event.end_date %}
+  "endDate": "{{ event.end_date|date:'Y-m-d\TH:i:s' }}",
+  {% endif %}
+  "location": {
+    "@type": "Place",
+    "name": "{{ event.location|default:'AVN School'|escapejs }}",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mahendranagar",
+      "addressRegion": "Sudurpashchim",
+      "addressCountry": "NP"
+    }
+  },
+  "organizer": {
+    "@type": "Organization",
+    "name": "AVN - Adarsh Vidya Niketan"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="event-detail-container">
+    {% if event.image %}
+    <div class="event-hero">
+        <img src="{{ event.image.url }}" alt="{{ event.title }}" class="event-hero-image">
+    </div>
+    {% endif %}
+
+    <div class="event-detail-content">
+        <div class="event-meta">
+            <span class="event-type-badge">{{ event.get_event_type_display }}</span>
+            <h1>{{ event.title }}</h1>
+
+            <div class="event-info-grid">
+                <div class="info-item">
+                    <span class="label">📅 Date</span>
+                    <p>{{ event.start_date|date:"F d, Y" }}</p>
+                </div>
+                <div class="info-item">
+                    <span class="label">⏰ Time</span>
+                    <p>{{ event.start_date|time:"H:i" }}
+                        {% if event.end_date %}
+                        - {{ event.end_date|time:"H:i" }}
+                        {% endif %}
+                    </p>
+                </div>
+                {% if event.location %}
+                <div class="info-item">
+                    <span class="label">📍 Location</span>
+                    <p>{{ event.location }}</p>
+                </div>
+                {% endif %}
+                {% if event.capacity %}
+                <div class="info-item">
+                    <span class="label">👥 Capacity</span>
+                    <p>{{ event.capacity }} participants</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="event-body">
+            <h2>About This Event</h2>
+            <div class="event-description">
+                {{ event.description|safe }}
+            </div>
+        </div>
+
+        {% if related_events %}
+        <div class="related-events">
+            <h3>Related Events</h3>
+            <div class="related-event-cards">
+                {% for related_event in related_events %}
+                <a href="{% url 'event_detail' related_event.slug %}" class="related-event-card">
+                    {% if related_event.image %}
+                    <img src="{{ related_event.image.url }}" alt="{{ related_event.title }}">
+                    {% else %}
+                    <div class="event-placeholder">📅</div>
+                    {% endif %}
+                    <div class="related-event-info">
+                        <h4>{{ related_event.title }}</h4>
+                        <p>{{ related_event.start_date|date:"M d, Y" }}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="event-actions">
+            <a href="{% url 'event_list' %}" class="btn btn-secondary">← Back to Events</a>
+            <!-- View Calendar Link Removed -->
+        </div>
+    </div>
+</div>
+
+<style>
+    .event-detail-container {
+        width: 100%;
+    }
+
+    .event-hero {
+        width: 100%;
+        height: 400px;
+        overflow: hidden;
+    }
+
+    .event-hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .event-detail-content {
+        max-width: 900px;
+        margin: -80px auto 0;
+        padding: 40px;
+        background: white;
+        border-radius: 8px;
+        position: relative;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-meta {
+        margin-bottom: 30px;
+    }
+
+    .event-type-badge {
+        display: inline-block;
+        background: #007bff;
+        color: white;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+    }
+
+    .event-detail-content h1 {
+        font-size: 2.2rem;
+        color: #333;
+        margin: 15px 0 25px;
+    }
+
+    .event-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .info-item {
+        padding: 10px 0;
+    }
+
+    .info-item .label {
+        display: block;
+        font-weight: 600;
+        color: #666;
+        margin-bottom: 5px;
+    }
+
+    .info-item p {
+        font-size: 1.1rem;
+        color: #333;
+        margin: 0;
+    }
+
+    .event-body {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 2px solid #eee;
+    }
+
+    .event-body h2 {
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+    }
+
+    .event-description {
+        font-size: 1rem;
+        line-height: 1.8;
+        color: #555;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .related-events {
+        margin-top: 50px;
+        padding-top: 30px;
+        border-top: 2px solid #eee;
+    }
+
+    .related-events h3 {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+    }
+
+    .related-event-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .related-event-card {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        transition: all 0.3s ease;
+    }
+
+    .related-event-card:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transform: translateY(-3px);
+    }
+
+    .related-event-card img,
+    .event-placeholder {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+    }
+
+    .related-event-info {
+        padding: 15px;
+    }
+
+    .related-event-card h4 {
+        font-size: 1rem;
+        margin: 0 0 5px;
+    }
+
+    .related-event-card p {
+        font-size: 0.9rem;
+        color: #666;
+        margin: 0;
+    }
+
+    .event-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 40px;
+        justify-content: center;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: #007bff;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #0056b3;
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #545b62;
+    }
+
+    @media (max-width: 768px) {
+        .event-detail-content {
+            margin-left: 15px;
+            margin-right: 15px;
+            padding: 20px;
+        }
+
+        .event-detail-content h1 {
+            font-size: 1.6rem;
+        }
+
+        .event-info-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .event-actions {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}

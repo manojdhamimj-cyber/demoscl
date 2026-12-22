@@ -1,0 +1,3523 @@
+[
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2025-11-19T09:25:38.752Z",
+    "user": 1,
+    "content_type": 24,
+    "object_id": "1",
+    "object_repr": "Primary Level (avn1)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2025-11-19T09:36:13.526Z",
+    "user": 1,
+    "content_type": 13,
+    "object_id": "1",
+    "object_repr": "students",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"gallery image\", \"object\": \"Image in students\"}}, {\"added\": {\"name\": \"gallery image\", \"object\": \"Image in students\"}}, {\"added\": {\"name\": \"gallery image\", \"object\": \"Image in students\"}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2025-11-19T09:48:57.671Z",
+    "user": 1,
+    "content_type": 17,
+    "object_id": "1",
+    "object_repr": "Site Configuration",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2025-11-20T02:06:25.250Z",
+    "user": 1,
+    "content_type": 23,
+    "object_id": "4",
+    "object_repr": "Image in students",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2025-11-20T02:06:30.906Z",
+    "user": 1,
+    "content_type": 23,
+    "object_id": "5",
+    "object_repr": "Image in students",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2025-11-20T02:06:35.998Z",
+    "user": 1,
+    "content_type": 23,
+    "object_id": "6",
+    "object_repr": "Image in students",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2025-11-20T02:19:55.943Z",
+    "user": 1,
+    "content_type": 18,
+    "object_id": "1",
+    "object_repr": "Dr. Bhoj Raj Pant - Principal",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 8,
+  "fields": {
+    "action_time": "2025-11-20T02:21:48.056Z",
+    "user": 1,
+    "content_type": 18,
+    "object_id": "2",
+    "object_repr": "Seema Joshi - Vice Principal",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 9,
+  "fields": {
+    "action_time": "2025-11-20T02:23:33.294Z",
+    "user": 1,
+    "content_type": 18,
+    "object_id": "3",
+    "object_repr": "Mahendra Upadyay - Teacher",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 10,
+  "fields": {
+    "action_time": "2025-11-20T02:39:18.169Z",
+    "user": 1,
+    "content_type": 18,
+    "object_id": "4",
+    "object_repr": "Surendra Singh - Teacher",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 11,
+  "fields": {
+    "action_time": "2025-11-20T02:39:57.157Z",
+    "user": 1,
+    "content_type": 18,
+    "object_id": "5",
+    "object_repr": "Manisha Mahara - Teacher",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 12,
+  "fields": {
+    "action_time": "2025-11-20T02:40:50.565Z",
+    "user": 1,
+    "content_type": 18,
+    "object_id": "6",
+    "object_repr": "Damodar Bhatt - Teacher",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 13,
+  "fields": {
+    "action_time": "2025-11-20T02:49:37.136Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "1",
+    "object_repr": "AVN (Order: 0)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 14,
+  "fields": {
+    "action_time": "2025-11-20T03:02:18.203Z",
+    "user": 1,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 15,
+  "fields": {
+    "action_time": "2025-11-20T05:08:33.945Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "2",
+    "object_repr": "Adarsh (Order: 2)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 16,
+  "fields": {
+    "action_time": "2025-11-20T07:28:16.563Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "1",
+    "object_repr": "AVN (Order: 0)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 17,
+  "fields": {
+    "action_time": "2025-11-20T07:28:31.510Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "3",
+    "object_repr": "avn2 (Order: 0)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 18,
+  "fields": {
+    "action_time": "2025-11-20T07:41:05.664Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "3",
+    "object_repr": "avn2 (Order: 0)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 19,
+  "fields": {
+    "action_time": "2025-11-20T07:41:05.664Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "2",
+    "object_repr": "Adarsh (Order: 2)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 20,
+  "fields": {
+    "action_time": "2025-11-20T07:41:26.154Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "4",
+    "object_repr": "avn (Order: 0)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 21,
+  "fields": {
+    "action_time": "2025-11-20T07:44:40.363Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "4",
+    "object_repr": "avn (Order: 0)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 22,
+  "fields": {
+    "action_time": "2025-11-20T08:30:11.885Z",
+    "user": 1,
+    "content_type": 24,
+    "object_id": "2",
+    "object_repr": "Management ()",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 23,
+  "fields": {
+    "action_time": "2025-11-20T09:02:56.193Z",
+    "user": 1,
+    "content_type": 11,
+    "object_id": "1",
+    "object_repr": "Education",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 24,
+  "fields": {
+    "action_time": "2025-11-20T09:03:47.720Z",
+    "user": 1,
+    "content_type": 11,
+    "object_id": "2",
+    "object_repr": "Information",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 25,
+  "fields": {
+    "action_time": "2025-11-20T09:06:02.358Z",
+    "user": 1,
+    "content_type": 25,
+    "object_id": "1",
+    "object_repr": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 26,
+  "fields": {
+    "action_time": "2025-11-21T01:47:32.172Z",
+    "user": 1,
+    "content_type": 25,
+    "object_id": "1",
+    "object_repr": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is published\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 27,
+  "fields": {
+    "action_time": "2025-11-21T02:38:29.833Z",
+    "user": 1,
+    "content_type": 18,
+    "object_id": "1",
+    "object_repr": "Dr. Bhoj Raj Pant - Principal",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Photo\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 28,
+  "fields": {
+    "action_time": "2025-11-21T02:41:38.837Z",
+    "user": 1,
+    "content_type": 12,
+    "object_id": "1",
+    "object_repr": "What is AVN stands for?",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 29,
+  "fields": {
+    "action_time": "2025-11-21T02:42:05.594Z",
+    "user": 1,
+    "content_type": 12,
+    "object_id": "1",
+    "object_repr": "What does AVN stands for?",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Question\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 30,
+  "fields": {
+    "action_time": "2025-11-21T10:11:06.503Z",
+    "user": 1,
+    "content_type": 17,
+    "object_id": "1",
+    "object_repr": "Site Configuration",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Twitter url\", \"Instagram url\", \"Youtube url\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 31,
+  "fields": {
+    "action_time": "2025-11-21T10:13:07.680Z",
+    "user": 1,
+    "content_type": 17,
+    "object_id": "1",
+    "object_repr": "Site Configuration",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Email\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 32,
+  "fields": {
+    "action_time": "2025-11-23T04:29:31.670Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "5",
+    "object_repr": "avn (Order: 0)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 33,
+  "fields": {
+    "action_time": "2025-11-23T04:30:01.720Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "5",
+    "object_repr": "avn (Order: 0)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 34,
+  "fields": {
+    "action_time": "2025-11-24T06:25:57.551Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "6",
+    "object_repr": "avn (Order: 0)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 35,
+  "fields": {
+    "action_time": "2025-11-24T06:29:15.042Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "6",
+    "object_repr": "avn (Order: 0)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 36,
+  "fields": {
+    "action_time": "2026-01-30T00:45:35.059Z",
+    "user": 2,
+    "content_type": 13,
+    "object_id": "1",
+    "object_repr": "students",
+    "action_flag": 2,
+    "change_message": "[{\"deleted\": {\"name\": \"gallery image\", \"object\": \"Image in students\"}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 37,
+  "fields": {
+    "action_time": "2026-01-30T00:53:26.690Z",
+    "user": 2,
+    "content_type": 17,
+    "object_id": "1",
+    "object_repr": "Site Configuration",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Mission\", \"Vision\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 38,
+  "fields": {
+    "action_time": "2026-01-30T00:58:06.422Z",
+    "user": 2,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 39,
+  "fields": {
+    "action_time": "2026-01-30T01:01:00.086Z",
+    "user": 2,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Published date\", \"Valid until\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 40,
+  "fields": {
+    "action_time": "2026-01-30T01:05:20.211Z",
+    "user": 2,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Published date\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 41,
+  "fields": {
+    "action_time": "2026-01-30T04:00:43.667Z",
+    "user": 2,
+    "content_type": 17,
+    "object_id": "1",
+    "object_repr": "Site Configuration",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Email\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 42,
+  "fields": {
+    "action_time": "2026-01-31T02:28:11.034Z",
+    "user": 2,
+    "content_type": 19,
+    "object_id": "1",
+    "object_repr": "Testimonial by Dr. Bhoj Raj Pant",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 43,
+  "fields": {
+    "action_time": "2026-01-31T02:56:32.714Z",
+    "user": 2,
+    "content_type": 19,
+    "object_id": "2",
+    "object_repr": "Testimonial by Mahendra Singh",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 44,
+  "fields": {
+    "action_time": "2026-01-31T02:57:07.780Z",
+    "user": 2,
+    "content_type": 19,
+    "object_id": "2",
+    "object_repr": "Testimonial by Mahendra Singh",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Featured\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 45,
+  "fields": {
+    "action_time": "2026-01-31T02:58:23.284Z",
+    "user": 2,
+    "content_type": 19,
+    "object_id": "3",
+    "object_repr": "Testimonial by Shova Bohara",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 46,
+  "fields": {
+    "action_time": "2026-01-31T02:59:16.485Z",
+    "user": 2,
+    "content_type": 19,
+    "object_id": "4",
+    "object_repr": "Testimonial by Manoj Nath",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 47,
+  "fields": {
+    "action_time": "2026-02-03T03:36:47.932Z",
+    "user": 2,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 48,
+  "fields": {
+    "action_time": "2026-02-03T05:40:06.592Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "7",
+    "object_repr": "XYZ (Order: 1)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 49,
+  "fields": {
+    "action_time": "2026-02-03T05:40:40.249Z",
+    "user": 1,
+    "content_type": 26,
+    "object_id": "8",
+    "object_repr": "2 (Order: 2)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 50,
+  "fields": {
+    "action_time": "2026-02-03T05:50:00.215Z",
+    "user": 1,
+    "content_type": 29,
+    "object_id": "1",
+    "object_repr": "Class 10 final exam routine",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 51,
+  "fields": {
+    "action_time": "2026-02-03T05:53:46.596Z",
+    "user": 1,
+    "content_type": 29,
+    "object_id": "2",
+    "object_repr": "xyz routine",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 52,
+  "fields": {
+    "action_time": "2026-02-03T08:55:41.361Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "class 10 result 2082 (Secondary (9-10/SEE))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 53,
+  "fields": {
+    "action_time": "2026-02-03T10:01:38.486Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "class 10 result 2082 (Secondary (9-10/SEE))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Csv file\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 54,
+  "fields": {
+    "action_time": "2026-02-03T10:08:50.288Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "class 10 result 2082 (Secondary (9-10/SEE))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Csv file\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 55,
+  "fields": {
+    "action_time": "2026-02-03T10:12:03.028Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "class 10 result 2082 (Secondary (9-10/SEE))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Csv file\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 56,
+  "fields": {
+    "action_time": "2026-02-03T10:12:33.041Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "class 10 result 2082 (Secondary (9-10/SEE))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Csv file\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 57,
+  "fields": {
+    "action_time": "2026-02-03T10:21:37.282Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "class 10 result 2082 (Secondary (9-10/SEE))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Csv file\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 58,
+  "fields": {
+    "action_time": "2026-02-03T10:25:37.157Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "class 10 result 2082 (Secondary (9-10/SEE))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Csv file\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 59,
+  "fields": {
+    "action_time": "2026-02-03T12:27:44.974Z",
+    "user": 1,
+    "content_type": 29,
+    "object_id": "3",
+    "object_repr": "class 8 routine",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 60,
+  "fields": {
+    "action_time": "2026-02-03T12:29:41.575Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "2",
+    "object_repr": "master results (Secondary (9-10/SEE))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 61,
+  "fields": {
+    "action_time": "2026-02-03T14:03:58.895Z",
+    "user": 1,
+    "content_type": 29,
+    "object_id": "1",
+    "object_repr": "Class 10 Final Exam Routine",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 62,
+  "fields": {
+    "action_time": "2026-02-03T14:05:08.629Z",
+    "user": 1,
+    "content_type": 29,
+    "object_id": "2",
+    "object_repr": "Class 8 exam routine",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 63,
+  "fields": {
+    "action_time": "2026-02-03T14:11:34.925Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "Class 10 result (Secondary (9-10/SEE))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 64,
+  "fields": {
+    "action_time": "2026-02-03T14:17:58.090Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "Class 10 result (Secondary (9-10/SEE))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Csv file\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 65,
+  "fields": {
+    "action_time": "2026-02-03T15:58:20.925Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "Class 10 result (Secondary (9-10/SEE))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Csv file\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 66,
+  "fields": {
+    "action_time": "2026-02-03T16:01:26.944Z",
+    "user": 1,
+    "content_type": 30,
+    "object_id": "1",
+    "object_repr": "Class 10 result (Secondary (9-10/SEE))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Description\", \"Csv file\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 67,
+  "fields": {
+    "action_time": "2026-02-04T03:06:52.668Z",
+    "user": 3,
+    "content_type": 26,
+    "object_id": "7",
+    "object_repr": "XYZ (Order: 1)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 68,
+  "fields": {
+    "action_time": "2026-02-04T03:06:59.960Z",
+    "user": 3,
+    "content_type": 26,
+    "object_id": "8",
+    "object_repr": "2 (Order: 2)",
+    "action_flag": 3,
+    "change_message": ""
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 69,
+  "fields": {
+    "action_time": "2026-02-04T09:23:42.553Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "2",
+    "object_repr": "Class 12 Result (Higher Secondary (+2))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 70,
+  "fields": {
+    "action_time": "2026-02-07T02:48:56.857Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "3",
+    "object_repr": "Class 7 result (Secondary (9-10/SEE))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 71,
+  "fields": {
+    "action_time": "2026-02-07T02:50:49.226Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "4",
+    "object_repr": "class 1 result (Secondary (9-10/SEE))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 72,
+  "fields": {
+    "action_time": "2026-02-07T02:57:14.509Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "5",
+    "object_repr": "Class 3 result (Lower Secondary (6-8))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 73,
+  "fields": {
+    "action_time": "2026-02-07T03:22:10.856Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "4",
+    "object_repr": "class 1 result (Primary (1-5))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Level\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 74,
+  "fields": {
+    "action_time": "2026-02-07T03:22:30.877Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "5",
+    "object_repr": "Class 3 result (Primary (1-5))",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Level\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 75,
+  "fields": {
+    "action_time": "2026-02-07T03:46:19.296Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "6",
+    "object_repr": "Class two result (Primary (1-5))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 76,
+  "fields": {
+    "action_time": "2026-02-07T03:53:59.024Z",
+    "user": 3,
+    "content_type": 11,
+    "object_id": "3",
+    "object_repr": "imp about website",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 77,
+  "fields": {
+    "action_time": "2026-02-07T04:36:01.645Z",
+    "user": 3,
+    "content_type": 17,
+    "object_id": "1",
+    "object_repr": "Site Configuration",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Email\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 78,
+  "fields": {
+    "action_time": "2026-02-07T05:33:38.416Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "7",
+    "object_repr": "class 5 result (Secondary (9-10/SEE))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 79,
+  "fields": {
+    "action_time": "2026-02-09T02:34:30.766Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "8",
+    "object_repr": "class 4 result (Secondary (9-10/SEE))",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 80,
+  "fields": {
+    "action_time": "2026-02-09T04:31:36.750Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "2",
+    "object_repr": "Test Tour",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 81,
+  "fields": {
+    "action_time": "2026-02-09T04:32:34.577Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 82,
+  "fields": {
+    "action_time": "2026-02-09T04:43:47.269Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 83,
+  "fields": {
+    "action_time": "2026-02-09T04:43:59.253Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 84,
+  "fields": {
+    "action_time": "2026-02-09T04:44:33.240Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 85,
+  "fields": {
+    "action_time": "2026-02-09T04:44:46.151Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 86,
+  "fields": {
+    "action_time": "2026-02-09T04:45:39.971Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 87,
+  "fields": {
+    "action_time": "2026-02-09T04:45:50.677Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 88,
+  "fields": {
+    "action_time": "2026-02-09T10:36:59.792Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 89,
+  "fields": {
+    "action_time": "2026-02-09T10:37:12.266Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 90,
+  "fields": {
+    "action_time": "2026-02-09T10:38:00.112Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 91,
+  "fields": {
+    "action_time": "2026-02-09T10:38:11.777Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 92,
+  "fields": {
+    "action_time": "2026-02-09T10:38:34.444Z",
+    "user": 3,
+    "content_type": 25,
+    "object_id": "1",
+    "object_repr": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is published\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 93,
+  "fields": {
+    "action_time": "2026-02-09T10:38:44.499Z",
+    "user": 3,
+    "content_type": 25,
+    "object_id": "1",
+    "object_repr": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is published\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 94,
+  "fields": {
+    "action_time": "2026-02-10T10:10:16.732Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 95,
+  "fields": {
+    "action_time": "2026-02-10T10:10:27.912Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 96,
+  "fields": {
+    "action_time": "2026-02-10T10:10:27.949Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 97,
+  "fields": {
+    "action_time": "2026-02-10T10:11:53.908Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 98,
+  "fields": {
+    "action_time": "2026-02-10T10:12:03.258Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 99,
+  "fields": {
+    "action_time": "2026-02-10T10:18:26.023Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 100,
+  "fields": {
+    "action_time": "2026-02-10T10:18:41.770Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 101,
+  "fields": {
+    "action_time": "2026-02-16T08:59:29.672Z",
+    "user": 3,
+    "content_type": 17,
+    "object_id": "1",
+    "object_repr": "Site Configuration",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Principal image\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 102,
+  "fields": {
+    "action_time": "2026-02-16T09:02:14.253Z",
+    "user": 3,
+    "content_type": 18,
+    "object_id": "2",
+    "object_repr": "Seema Joshi - Vice Principal",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Photo\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 103,
+  "fields": {
+    "action_time": "2026-02-16T09:31:16.565Z",
+    "user": 3,
+    "content_type": 37,
+    "object_id": "1",
+    "object_repr": "Higher Secondary level English Teacher",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 104,
+  "fields": {
+    "action_time": "2026-02-16T09:32:04.055Z",
+    "user": 3,
+    "content_type": 37,
+    "object_id": "1",
+    "object_repr": "Higher Secondary level English Teacher",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Description\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 105,
+  "fields": {
+    "action_time": "2026-02-16T09:48:15.170Z",
+    "user": 3,
+    "content_type": 38,
+    "object_id": "1",
+    "object_repr": "Aakash Bohara - Higher Secondary level English Teacher",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Status\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 106,
+  "fields": {
+    "action_time": "2026-02-20T01:44:54.199Z",
+    "user": 3,
+    "content_type": 25,
+    "object_id": "1",
+    "object_repr": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is published\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 107,
+  "fields": {
+    "action_time": "2026-02-20T01:45:03.621Z",
+    "user": 3,
+    "content_type": 25,
+    "object_id": "1",
+    "object_repr": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is published\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 108,
+  "fields": {
+    "action_time": "2026-02-20T01:45:24.186Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 109,
+  "fields": {
+    "action_time": "2026-02-20T01:45:30.635Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 110,
+  "fields": {
+    "action_time": "2026-02-20T01:45:46.281Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 111,
+  "fields": {
+    "action_time": "2026-02-20T01:46:00.218Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 112,
+  "fields": {
+    "action_time": "2026-02-20T02:24:12.014Z",
+    "user": 3,
+    "content_type": 25,
+    "object_id": "1",
+    "object_repr": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "action_flag": 2,
+    "change_message": "[]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 113,
+  "fields": {
+    "action_time": "2026-02-20T02:24:35.276Z",
+    "user": 3,
+    "content_type": 25,
+    "object_id": "1",
+    "object_repr": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is published\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 114,
+  "fields": {
+    "action_time": "2026-02-20T02:24:45.477Z",
+    "user": 3,
+    "content_type": 25,
+    "object_id": "1",
+    "object_repr": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is published\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 115,
+  "fields": {
+    "action_time": "2026-02-20T02:25:13.961Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 116,
+  "fields": {
+    "action_time": "2026-02-20T02:25:21.915Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 117,
+  "fields": {
+    "action_time": "2026-02-20T02:25:41.293Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 118,
+  "fields": {
+    "action_time": "2026-02-20T02:25:50.735Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 119,
+  "fields": {
+    "action_time": "2026-02-20T02:26:22.244Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 120,
+  "fields": {
+    "action_time": "2026-02-20T02:26:29.990Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 121,
+  "fields": {
+    "action_time": "2026-02-20T02:27:21.998Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 122,
+  "fields": {
+    "action_time": "2026-02-20T02:27:36.089Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 123,
+  "fields": {
+    "action_time": "2026-02-20T02:27:48.659Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is featured\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 124,
+  "fields": {
+    "action_time": "2026-02-20T02:29:21.969Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is featured\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 125,
+  "fields": {
+    "action_time": "2026-02-20T02:32:14.528Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Message\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 126,
+  "fields": {
+    "action_time": "2026-02-20T02:33:09.647Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 127,
+  "fields": {
+    "action_time": "2026-02-20T02:33:15.366Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 128,
+  "fields": {
+    "action_time": "2026-02-20T02:35:32.048Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 129,
+  "fields": {
+    "action_time": "2026-02-20T02:35:42.281Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\", \"Is featured\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 130,
+  "fields": {
+    "action_time": "2026-02-20T02:38:08.159Z",
+    "user": 3,
+    "content_type": 22,
+    "object_id": "1",
+    "object_repr": "Tour Plan Event",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Image\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 131,
+  "fields": {
+    "action_time": "2026-02-20T03:46:41.590Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 132,
+  "fields": {
+    "action_time": "2026-02-20T03:47:04.690Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 133,
+  "fields": {
+    "action_time": "2026-02-20T03:47:58.974Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 134,
+  "fields": {
+    "action_time": "2026-02-20T03:48:09.783Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 135,
+  "fields": {
+    "action_time": "2026-02-20T03:48:29.891Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 136,
+  "fields": {
+    "action_time": "2026-02-20T03:48:41.020Z",
+    "user": 3,
+    "content_type": 15,
+    "object_id": "1",
+    "object_repr": "Tour 2026 (Priority: Medium)",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 137,
+  "fields": {
+    "action_time": "2026-03-18T09:45:44.916Z",
+    "user": 3,
+    "content_type": 17,
+    "object_id": "1",
+    "object_repr": "Site Configuration",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Secondary Email\", \"Secondary Phone\", \"Secondary Address\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 138,
+  "fields": {
+    "action_time": "2026-03-18T09:52:32.098Z",
+    "user": 3,
+    "content_type": 17,
+    "object_id": "1",
+    "object_repr": "Site Configuration",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Secondary Facebook\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 139,
+  "fields": {
+    "action_time": "2026-03-28T02:59:10.079Z",
+    "user": 3,
+    "content_type": 18,
+    "object_id": "7",
+    "object_repr": "XYZ ABC - Security Guard",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 140,
+  "fields": {
+    "action_time": "2026-03-28T03:14:40.695Z",
+    "user": 3,
+    "content_type": 18,
+    "object_id": "1",
+    "object_repr": "Dr. Bhoj Raj Pant - Principal",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Order\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 141,
+  "fields": {
+    "action_time": "2026-03-28T03:15:08.300Z",
+    "user": 3,
+    "content_type": 18,
+    "object_id": "2",
+    "object_repr": "Seema Joshi - Vice Principal",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Order\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 142,
+  "fields": {
+    "action_time": "2026-03-28T03:15:18.447Z",
+    "user": 3,
+    "content_type": 18,
+    "object_id": "1",
+    "object_repr": "Dr. Bhoj Raj Pant - Principal",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Order\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 143,
+  "fields": {
+    "action_time": "2026-03-28T03:16:07.681Z",
+    "user": 3,
+    "content_type": 18,
+    "object_id": "2",
+    "object_repr": "Seema Joshi - Vice Principal",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Category\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 144,
+  "fields": {
+    "action_time": "2026-04-17T02:12:50.981Z",
+    "user": 3,
+    "content_type": 13,
+    "object_id": "2",
+    "object_repr": "xcfxf",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}, {\"added\": {\"name\": \"gallery image\", \"object\": \"Image in xcfxf\"}}, {\"added\": {\"name\": \"gallery image\", \"object\": \"Image in xcfxf\"}}, {\"added\": {\"name\": \"gallery image\", \"object\": \"Image in xcfxf\"}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 145,
+  "fields": {
+    "action_time": "2026-07-07T13:34:57.672Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "9",
+    "object_repr": "full school result test (Early Childhood Education)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 146,
+  "fields": {
+    "action_time": "2026-07-07T13:49:12.412Z",
+    "user": 3,
+    "content_type": 30,
+    "object_id": "10",
+    "object_repr": "Test result 2083 second terminal exam upto 10 (Upto 10 Result)",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$bR3oXuAFDDS8V5U8NBG0Mv$SvTxcWgS8wZdxeftTGW84hcPkjqjU2R9C6vFaDovV1I=",
+    "last_login": "2026-02-03T05:38:50.249Z",
+    "is_superuser": true,
+    "username": "avn",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-11-19T07:48:05.953Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$qitgjbcXE530VqRnaDkiqE$ySV4qpSnY0E6fDu/KVJr+Yhna1jeJBTIktNaCU5oDQg=",
+    "last_login": "2026-01-29T08:18:30.669Z",
+    "is_superuser": true,
+    "username": "avnadmin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-01-29T08:18:07.283Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$r31vm6ttRacdBUfCyXZ6vA$kpl6ZLqHKGwja+q8iwM3QUYyd3QrEZv5S71tB9WkNn0=",
+    "last_login": "2026-07-07T13:34:01.769Z",
+    "is_superuser": true,
+    "username": "schooladmin",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-02-04T02:58:59.793Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "11bexk7atfaisqsyf90afqrxpyvvqxcz",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vojCt:1QVFvHHHFN6lLfrb_F8iZByMrw4Un6QnCcP_7IB01sc",
+    "expire_date": "2026-02-21T14:22:43.814Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "3bxv1l2szvu3asoaxo5jm87h0hlg4a9a",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGln-bSxT0nOGaNe7xgFkS_lUiLtDpBTQvpl5LzXittZxW2QeJ1ZnZdXpdyPMD2k74Du2W9e5t3WeSO-KPuiir53leTncv4OKS_3WhCgg3pchm4jJSAIA6xxDiIFcDNaIhQQcCieiYIJnGRJxTizsinp_AOI-ODI:1vN1ie:nnSb2U1QaFLmSNBGfdkSALdwaZUt7octJWOPxqXSC5M",
+    "expire_date": "2025-12-07T04:29:00.865Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "46zo9d9wwgs23yqta1iuq66wbu26rr3j",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGln-fyjpOYO167VxADlSnFSIu0OkFNC-mXkvlmBbW9pGWdJE7Mw0O_1uCPlR-g7oDv028zz3dZmQ7wo_6ODXmcrzcrh_Bw1G-9ZFOm-08hI15koeyEqnBRVpTLBUFcbooYIJ1YRofcbgSImYhbUWBbH3B93KN60:1wDYgt:7bePSY1zX_kSQCL58dPOfxFdCKWsoXXHr5LYK5sKjp0",
+    "expire_date": "2026-05-01T02:12:19.071Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "5lbgqy4g890gip6e4yme0wj6mr113gho",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGln-fyjpOYO167VxADlSnFSIu0OkFNC-mXkvlmBbW9pGWdJE7Mw0O_1uCPlR-g7oDv028zz3dZmQ7wo_6ODXmcrzcrh_Bw1G-9ZFOm-08hI15koeyEqnBRVpTLBUFcbooYIJ1YRofcbgSImYhbUWBbH3B93KN60:1wh5w1:wOikDZDZ3drkWq8ztFI1KmebZIA4cQes2ZvG9cbrjAg",
+    "expire_date": "2026-07-21T13:34:01.775Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "5rexpeo65bkogs1jjbwbbitalfoe9i7y",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vnTB0:XPwLr8dL9LERh0vauWf2Uj0ZcS7dRp2c8DWd44oDfOQ",
+    "expire_date": "2026-02-18T03:03:34.552Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "822f4ncf9v12y256d9e8qnkfsygxb6jv",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGln-bSxT0nOGaNe7xgFkS_lUiLtDpBTQvpl5LzXittZxW2QeJ1ZnZdXpdyPMD2k74Du2W9e5t3WeSO-KPuiir53leTncv4OKS_3WhCgg3pchm4jJSAIA6xxDiIFcDNaIhQQcCieiYIJnGRJxTizsinp_AOI-ODI:1vLdRx:NadG3jkpb_CfM5u0rDqowBEql7-DAHsOi_mrQoB_8P0",
+    "expire_date": "2025-12-03T08:22:01.667Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "8fuzo34orsfenu4sa5f51p28y1koosmf",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1voaU2:S98jTU3Lo9Z0J5HEfWAotg7mSMcMacxPFR8wEcZ_MVk",
+    "expire_date": "2026-02-21T05:03:50.065Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "b3ffwy6lmwgznff851f8pcxglln0kmt2",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vnokR:6mpVFPU4NoRXsvWF4v8XAxgZuH-UF4UIzo25gkRS2Fs",
+    "expire_date": "2026-02-19T02:05:35.596Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "by3jxf3vcl5ru8nyhujmo68h9jacm4yp",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGln-bSxT0nOGaNe7xgFkS_lUiLtDpBTQvpl5LzXittZxW2QeJ1ZnZdXpdyPMD2k74Du2W9e5t3WeSO-KPuiir53leTncv4OKS_3WhCgg3pchm4jJSAIA6xxDiIFcDNaIhQQcCieiYIJnGRJxTizsinp_AOI-ODI:1vn97i:MOrTggHFZxqIqP7KaQ-RjRSRA_QHhCsnlcWAkrzxG9A",
+    "expire_date": "2026-02-17T05:38:50.255Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "c2marw0x8nx5vsu2tw5wrnitr4emkpwf",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vpjDq:MPvNtrzYkwMTGkv2G6EiH39hxqlcj-2W_CsLqsvzYjE",
+    "expire_date": "2026-02-24T08:35:50.681Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "eitd4f0oejloo8q3v6wwqxp3ziettv7b",
+  "fields": {
+    "session_data": ".eJxVjMEOwiAQRP-FsyEILFCP3vsNZGFXqRqalPZk_HdL0oMe582beYuI21ri1niJE4mL0OL0yxLmJ9de0APrfZZ5rusyJdkVebRNjjPx63q4fwcFW9nXFgwhDp4pWQanFEAg7XwYElhzZtZgnYGsiB2pcNsxQyJvcsaexecL2U04Dg:1vlNEU:cDSm6lJrqvwVgppPYXyaB8laL6aU3La938J-G1QahUM",
+    "expire_date": "2026-02-12T08:18:30.677Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "erqlflq7f1v56maeipmdpnrw8kaezwta",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vnT8S:tHejFzoxcI4M1tVgFTbzQ4jtXT8ExWR_BiTUyI9_UZY",
+    "expire_date": "2026-02-18T03:00:56.901Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "ff51ilauwp0f17u6iih2v1m1a9lwhtmb",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vnTS4:wSkRfSe2DIvVrTItIOuW-1ee5lCShy5ajlt9AZTYqmo",
+    "expire_date": "2026-02-18T03:21:12.398Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "ikwpgp5blb56qqwcsfc1l3nxh1wq4ajc",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vnTDy:c6nlvboAwZ7tPdCftinw-JnJ6Kkip6lBwPE7lZJEEIQ",
+    "expire_date": "2026-02-18T03:06:38.119Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "jms4pkdusyw5l2ihn19en7nrjfvbtmp0",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGln-fyjpOYO167VxADlSnFSIu0OkFNC-mXkvlmBbW9pGWdJE7Mw0O_1uCPlR-g7oDv028zz3dZmQ7wo_6ODXmcrzcrh_Bw1G-9ZFOm-08hI15koeyEqnBRVpTLBUFcbooYIJ1YRofcbgSImYhbUWBbH3B93KN60:1w2nSl:hk55NIQHlRnW6JiRwn2F0Dg3CPAjWavOl64FcCGP22E",
+    "expire_date": "2026-04-01T09:45:15.962Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "ncol962ys7t9x13g4cyztoz62ms5vvb8",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vnTDw:AFlrFjS6tK3PoW3Dbh6NskdFSYby_JthHoB23GQZ2z8",
+    "expire_date": "2026-02-18T03:06:36.353Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "qlfzf8wifx9nhvfkc7pzlb5ezyfquu8t",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vov7A:g5gqWpt-U5Tn6ygE5iXheTX4j_sDjp-EAuvuQgPD-Bc",
+    "expire_date": "2026-02-22T03:05:36.443Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "rm693i7fw6u188oev60vclmw387rion9",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vovJw:XVtvqT65sYavqAfuOrXdnYipL22B42yyHdYdO-g0pA8",
+    "expire_date": "2026-02-22T03:18:48.397Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "rx0s1kauicj559m3bg9743xb0o0e235u",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vnbbk:RSyOyB1XRhlsZAGMEE72Y2UYxphomxzdo2nW3c72Lg8",
+    "expire_date": "2026-02-18T12:03:44.803Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "t8irt2upszavwy860fmr5lqn0b8xkteo",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vtG17:8ulpoVc6KPycnTAZbpmVJWo68udoitzte8zB-NP0dIY",
+    "expire_date": "2026-03-06T02:13:17.547Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "x447q6gwpo968zk81tlld6yxa35q1o85",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vov79:1xDHmPP9GWRQVu6Z1zbRto7m83Ca6cc__yjxQdTkt5g",
+    "expire_date": "2026-02-22T03:05:35.657Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "x7v2kqwlp61xhxbsy6ldhdkeqn9xjlkn",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vrvH5:XM0rd7TXelCSaMF5TpqyWtZXtxVTbZE7u-hyvT5D_sw",
+    "expire_date": "2026-03-02T09:52:15.519Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "xl2m64qsqyfghewowusxhu5vvgx8wiu8",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vnZ5X:tWdiodQMDsw3z7zS_0UiOFMo5Kqu6aQfniUVfTu9P5c",
+    "expire_date": "2026-02-18T09:22:19.994Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "xu068jdtm0sqhcb8ll9mjd1ptb7he8l0",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vnbXP:Pj4XsluQWOXyNqTzU25t2GyATqG7VOmywHh2gmahdAg",
+    "expire_date": "2026-02-18T11:59:15.081Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "ymkcn61osa1bl1lqhmns8lqshn1efzqa",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pCBUigu3XsGMjOAVA0kpV0Z765NutDtf-_9lwi4rSVsPS1hjuIsBnH63Qj5keoO4h3rrUludV1mkrsiD9rltcX0vBzu30HBXr51TslYBq-V9jGzNwgTEiftMXoeDVilHNCYnVbEZjCDjWayWTkNoJDE-wPtIzeP:1vtFRT:R3gNdjc2OLWFwcLqByo3uGt9SofmOepHd1Uy7AXmfVc",
+    "expire_date": "2026-03-06T01:36:27.274Z"
+  }
+},
+{
+  "model": "sites.site",
+  "pk": 1,
+  "fields": {
+    "domain": "example.com",
+    "name": "example.com"
+  }
+},
+{
+  "model": "taggit.tag",
+  "pk": 1,
+  "fields": {
+    "name": "Adarsh Vidya Niketan",
+    "slug": "adarsh-vidya-niketan"
+  }
+},
+{
+  "model": "taggit.tag",
+  "pk": 2,
+  "fields": {
+    "name": "avn",
+    "slug": "avn"
+  }
+},
+{
+  "model": "taggit.taggeditem",
+  "pk": 1,
+  "fields": {
+    "tag": 1,
+    "content_type": 25,
+    "object_id": 1
+  }
+},
+{
+  "model": "taggit.taggeditem",
+  "pk": 2,
+  "fields": {
+    "tag": 2,
+    "content_type": 25,
+    "object_id": 1
+  }
+},
+{
+  "model": "cms.siteconfig",
+  "pk": 1,
+  "fields": {
+    "school_name": "Adarsh Vidya Niketan",
+    "school_logo": "branding/images.jpg",
+    "principal_image": "branding/Gemini_Generated_Image_wbqq4gwbqq4gwbqq.png",
+    "principal_message": "It is with great pride and sincere commitment that I welcome you to our school community. At Adarsh Vidya Niketan, we believe that education is not only about academic excellence, but about shaping responsible, confident, and compassionate individuals who can lead and inspire in a rapidly changing world.\r\n\r\nOur goal is to create a learning environment where every student feels valued, supported, and motivated to achieve their fullest potential. Through well-structured academic programs, student-centered teaching, modern learning resources, and a positive school culture, we work to ensure that our students grow intellectually, emotionally, socially, and morally.\r\n\r\nWe encourage curiosity, creativity, and critical thinking — skills necessary for success in higher education and life beyond the classroom. Alongside academic achievement, we emphasize discipline, respect, leadership, teamwork, and community service, helping our students become capable and responsible citizens.\r\n\r\nI extend my gratitude to our dedicated teachers, supportive parents, and enthusiastic students who together form the backbone of our institution. With your cooperation, we will continue to build a school that upholds values, nurtures talent, and inspires excellence.\r\n\r\nThank you for being a part of our journey.\r\nTogether, let us strive towards a brighter and promising future for every child.\r\n\r\n— Bhoj Raj Pant",
+    "mission": "Adarsh Vidya Niketan Higher Secondary School is committed to providing quality education that nurtures intellectual curiosity, moral integrity, and social responsibility. We strive to create a supportive learning environment where every student can discover their potential, develop critical thinking skills, and grow into confident, compassionate individuals prepared to contribute meaningfully to society.",
+    "vision": "To be a leading educational institution in the Far-Western region, recognized for academic excellence, character development, and community engagement—empowering students to become lifelong learners and responsible global citizens who can meet the challenges of tomorrow with wisdom and integrity.",
+    "whatsapp_number": "9802342231",
+    "location_1_name": "Primary Campus (Grades 1-10)",
+    "email": "adarshvidyaniketanss@gmail.com",
+    "phone": "099-523841",
+    "address": "Mahendranagar, Bhagatpur",
+    "location_2_name": "Senior Campus (Grades 11-12)",
+    "email_2": "adarshvidyaniketanss@gmail.com",
+    "phone_2": "9809444354",
+    "address_2": "Master Junction, Bheemdatta",
+    "facebook_url": "https://www.facebook.com/AVNSSM/",
+    "twitter_url": "https://x.com",
+    "instagram_url": "https://instagram.com",
+    "youtube_url": "https://youtube.com",
+    "facebook_url_2": "https://fb.com",
+    "twitter_url_2": "",
+    "instagram_url_2": "",
+    "youtube_url_2": "",
+    "meta_description": "",
+    "meta_keywords": "",
+    "google_analytics_id": "",
+    "google_search_console": ""
+  }
+},
+{
+  "model": "cms.notice",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-01-30T00:58:06.416Z",
+    "updated_at": "2026-08-08T10:42:37.704Z",
+    "is_active": true,
+    "title": "Tour 2026",
+    "message": "Hello everyone, we are planning to visit AVN at 9:00 am",
+    "slug": "tour-2026",
+    "image": "notices/br-2-scaled.jpg",
+    "priority": 2,
+    "published_date": "2026-01-30T12:00:00Z",
+    "valid_until": "2026-02-04"
+  }
+},
+{
+  "model": "cms.blogcategory",
+  "pk": 1,
+  "fields": {
+    "name": "Education",
+    "slug": "education",
+    "description": "All about educational stuffs",
+    "icon": ""
+  }
+},
+{
+  "model": "cms.blogcategory",
+  "pk": 2,
+  "fields": {
+    "name": "Information",
+    "slug": "information",
+    "description": "All about information of anything",
+    "icon": ""
+  }
+},
+{
+  "model": "cms.blogcategory",
+  "pk": 3,
+  "fields": {
+    "name": "imp about website",
+    "slug": "imp-about-website",
+    "description": "Our website was created to provide helpful, reliable, and easy-to-understand information for everyone. Whether you are here to learn, explore, or find useful tools, our goal is to make your experience smooth and enjoyable.\r\nWe believe that the internet should be a place where people can discover knowledge, grow their skills, and connect with ideas that matter. That’s why we work hard to keep our content accurate, friendly, and up to date.\r\nWhat We Offer\r\n\r\n\r\nClear and simple information\r\n\r\n\r\nHelpful guides and resources\r\n\r\n\r\nA safe and easy-to-use website\r\n\r\n\r\nContent designed for all ages\r\n\r\n\r\nOur Mission\r\nOur mission is to make learning and finding information easy, fun, and accessible for everyone. We want to create a space where users feel comfortable, supported, and inspired.\r\nWhy Choose Us?\r\nWe focus on quality, honesty, and user experience. Every part of this website is made with care to give you the best possible experience.\r\nThank you for visiting [Your Website Name] — we’re glad you’re here! 😊\r\n\r\nIf you tell me your website’s topic (school, gaming, business, personal, etc.), I can customize this for you!",
+    "icon": "ALL"
+  }
+},
+{
+  "model": "cms.post",
+  "pk": 1,
+  "fields": {
+    "created_at": "2025-11-20T09:06:02.346Z",
+    "updated_at": "2026-08-08T10:42:37.732Z",
+    "is_active": true,
+    "author": "Admin",
+    "title": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "slug": "introduction-to-adarsh-vidya-niketan-a-legacy-of-l",
+    "featured_image": "posts/Adarsha-Vidya-Niketan-Secondary-School-2.jpg",
+    "content": "<p>Adarsh Vidya Niketan Secondary School (AVN), established in <strong>1989 A.D.</strong>, stands as one of the respected educational institutions in Mahendranagar, Kanchanpur. For more than three decades, AVN has been dedicated to fostering academic excellence, moral values, and holistic development among students. With a strong foundation built on discipline, quality teaching, and community trust, the school continues to play a significant role in shaping the future of young learners in the Far-Western region of Nepal.</p>\r\n\r\n<p>AVN offers <strong>Primary, Lower Secondary, Secondary (SEE Level)</strong>, and <strong>Higher Secondary (+2 Management)</strong> programs, all aligned with the National Curriculum of Nepal. The school&rsquo;s environment emphasizes not only classroom learning but also creativity, personality development, leadership building, and social responsibility. Its experienced faculty, supportive administration, and student-centered teaching approaches have helped establish AVN as a preferred choice for parents seeking a balanced and future-ready education for their children.</p>\r\n\r\n<p>Over the years, AVN has consistently upgraded its academic practices and infrastructure&mdash;ranging from well-organized classrooms and libraries to practical learning resources and digital integration. The school&#39;s commitment to quality education has empowered countless students to excel in higher studies, professional fields, and personal growth.</p>\r\n\r\n<p>As AVN continues its journey, it remains rooted in its mission: <strong>to nurture responsible, confident, and capable individuals who contribute positively to society.</strong> With an unwavering dedication to educational improvement, AVN stands as a symbol of trust, discipline, and academic integrity in Mahendranagar.</p>",
+    "excerpt": "Introduction to AVN",
+    "category": 2,
+    "meta_title": "Introduction to Adarsh Vidya Niketan Mahendranagar – History",
+    "meta_description": "Adarsh Vidya Niketan (AVN), established in 1989 in Mahendranagar, is a leading educational institution known for quality education, disciplined learning, and ho",
+    "meta_keywords": "adarsah vidya niketan, adarsh vidya niketan mahendranagar, avn school mahendranagar, avn kanchanpur, best school mahendranagar, nepal school education, +2 management mahendranagar, school history mahendranagar, avn introduction",
+    "is_published": true,
+    "published_date": "2025-11-20T09:05:17Z",
+    "views": 14,
+    "featured": true
+  }
+},
+{
+  "model": "cms.staff",
+  "pk": 1,
+  "fields": {
+    "created_at": "2025-11-20T02:19:55.940Z",
+    "updated_at": "2026-08-08T10:42:37.737Z",
+    "is_active": true,
+    "first_name": "Dr. Bhoj Raj",
+    "last_name": "Pant",
+    "designation": "principal",
+    "category": "upto_10",
+    "department": "",
+    "bio": "",
+    "photo": "staff/br-2-scaled_568BVKk.jpg",
+    "email": "",
+    "phone": "",
+    "qualification": "",
+    "experience_years": 0,
+    "social_facebook": "",
+    "social_twitter": "",
+    "social_linkedin": "",
+    "order": 1
+  }
+},
+{
+  "model": "cms.staff",
+  "pk": 2,
+  "fields": {
+    "created_at": "2025-11-20T02:21:48.053Z",
+    "updated_at": "2026-08-08T10:42:37.744Z",
+    "is_active": true,
+    "first_name": "Seema",
+    "last_name": "Joshi",
+    "designation": "vice_principal",
+    "category": "plus_2",
+    "department": "",
+    "bio": "",
+    "photo": "staff/Gemini_Generated_Image_pk10yvpk10yvpk10.png",
+    "email": "",
+    "phone": "",
+    "qualification": "",
+    "experience_years": 0,
+    "social_facebook": "",
+    "social_twitter": "",
+    "social_linkedin": "",
+    "order": 2
+  }
+},
+{
+  "model": "cms.staff",
+  "pk": 3,
+  "fields": {
+    "created_at": "2025-11-20T02:23:33.291Z",
+    "updated_at": "2026-08-08T10:42:37.749Z",
+    "is_active": true,
+    "first_name": "Mahendra",
+    "last_name": "Upadyay",
+    "designation": "teacher",
+    "category": "upto_10",
+    "department": "",
+    "bio": "",
+    "photo": "staff/br-2-scaled_Y19ZRnS.jpg",
+    "email": "",
+    "phone": "",
+    "qualification": "",
+    "experience_years": 0,
+    "social_facebook": "",
+    "social_twitter": "",
+    "social_linkedin": "",
+    "order": 100
+  }
+},
+{
+  "model": "cms.staff",
+  "pk": 4,
+  "fields": {
+    "created_at": "2025-11-20T02:39:18.168Z",
+    "updated_at": "2026-08-08T10:42:37.753Z",
+    "is_active": true,
+    "first_name": "Surendra",
+    "last_name": "Singh",
+    "designation": "teacher",
+    "category": "upto_10",
+    "department": "",
+    "bio": "",
+    "photo": "",
+    "email": "",
+    "phone": "",
+    "qualification": "",
+    "experience_years": 0,
+    "social_facebook": "",
+    "social_twitter": "",
+    "social_linkedin": "",
+    "order": 100
+  }
+},
+{
+  "model": "cms.staff",
+  "pk": 5,
+  "fields": {
+    "created_at": "2025-11-20T02:39:57.154Z",
+    "updated_at": "2026-08-08T10:42:37.759Z",
+    "is_active": true,
+    "first_name": "Manisha",
+    "last_name": "Mahara",
+    "designation": "teacher",
+    "category": "upto_10",
+    "department": "",
+    "bio": "",
+    "photo": "staff/Teacher-burnout-news-feature.jpg",
+    "email": "",
+    "phone": "",
+    "qualification": "",
+    "experience_years": 0,
+    "social_facebook": "",
+    "social_twitter": "",
+    "social_linkedin": "",
+    "order": 100
+  }
+},
+{
+  "model": "cms.staff",
+  "pk": 6,
+  "fields": {
+    "created_at": "2025-11-20T02:40:50.563Z",
+    "updated_at": "2026-08-08T10:42:37.764Z",
+    "is_active": true,
+    "first_name": "Damodar",
+    "last_name": "Bhatt",
+    "designation": "teacher",
+    "category": "upto_10",
+    "department": "",
+    "bio": "",
+    "photo": "staff/8a37922d-6a82-44e0-9b05-8af81dbae7b1.jpg",
+    "email": "",
+    "phone": "",
+    "qualification": "",
+    "experience_years": 0,
+    "social_facebook": "",
+    "social_twitter": "",
+    "social_linkedin": "",
+    "order": 100
+  }
+},
+{
+  "model": "cms.staff",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-03-28T02:59:10.077Z",
+    "updated_at": "2026-08-08T10:42:37.768Z",
+    "is_active": true,
+    "first_name": "XYZ",
+    "last_name": "ABC",
+    "designation": "security",
+    "category": "plus_2",
+    "department": "Staff",
+    "bio": "",
+    "photo": "",
+    "email": "",
+    "phone": "",
+    "qualification": "",
+    "experience_years": 10,
+    "social_facebook": "",
+    "social_twitter": "",
+    "social_linkedin": "",
+    "order": 100
+  }
+},
+{
+  "model": "cms.course",
+  "pk": 1,
+  "fields": {
+    "created_at": "2025-11-19T09:25:38.749Z",
+    "updated_at": "2026-08-08T10:42:37.775Z",
+    "is_active": true,
+    "name": "Primary Level",
+    "slug": "primary-level",
+    "code": "avn1",
+    "description": "Primary level academic program for Grade 1 to Grade 5 following the National Curriculum of Nepal.",
+    "overview": "<blockquote>\r\n<p>Covers core subjects such as English, Nepali, Mathematics, Science, Social Studies, Moral Education, and creative activities. Focuses on foundational skills, discipline, communication ability, and general awareness. Includes project work, class activities, basic computer exposure, and regular assessments.</p>\r\n</blockquote>",
+    "level": "primary",
+    "teacher": null,
+    "max_students": 40,
+    "start_date": null,
+    "end_date": null,
+    "curriculum_file": "",
+    "meta_description": ""
+  }
+},
+{
+  "model": "cms.course",
+  "pk": 2,
+  "fields": {
+    "created_at": "2025-11-20T08:30:11.883Z",
+    "updated_at": "2026-08-08T10:42:37.781Z",
+    "is_active": true,
+    "name": "Management",
+    "slug": "management",
+    "code": "",
+    "description": "+2 Management",
+    "overview": "",
+    "level": "higher_secondary",
+    "teacher": null,
+    "max_students": 40,
+    "start_date": null,
+    "end_date": null,
+    "curriculum_file": "",
+    "meta_description": ""
+  }
+},
+{
+  "model": "cms.galleryalbum",
+  "pk": 1,
+  "fields": {
+    "created_at": "2025-11-19T09:36:13.519Z",
+    "updated_at": "2026-08-08T10:42:37.786Z",
+    "is_active": true,
+    "title": "students",
+    "slug": "students",
+    "description": "images of students",
+    "thumbnail": "gallery/thumbnails/logo.png",
+    "event_date": null,
+    "featured": false
+  }
+},
+{
+  "model": "cms.galleryalbum",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-04-17T02:12:50.966Z",
+    "updated_at": "2026-08-08T10:42:37.793Z",
+    "is_active": true,
+    "title": "xcfxf",
+    "slug": "xcfxf",
+    "description": "",
+    "thumbnail": "gallery/thumbnails/a335b33b-86f3-4c0e-b16c-9038f5f20a2b.jpg",
+    "event_date": null,
+    "featured": false
+  }
+},
+{
+  "model": "cms.galleryimage",
+  "pk": 1,
+  "fields": {
+    "album": 1,
+    "image": "gallery/images/Edu_20200224103054.jpg",
+    "caption": "",
+    "alt_text": "",
+    "order": 0,
+    "uploaded_at": "2025-11-19T09:36:13.523Z"
+  }
+},
+{
+  "model": "cms.galleryimage",
+  "pk": 2,
+  "fields": {
+    "album": 1,
+    "image": "gallery/images/students.jpg",
+    "caption": "",
+    "alt_text": "",
+    "order": 0,
+    "uploaded_at": "2025-11-19T09:36:13.524Z"
+  }
+},
+{
+  "model": "cms.galleryimage",
+  "pk": 3,
+  "fields": {
+    "album": 1,
+    "image": "gallery/images/students_VCBuC7UExP.jpg",
+    "caption": "",
+    "alt_text": "",
+    "order": 0,
+    "uploaded_at": "2025-11-19T09:36:13.526Z"
+  }
+},
+{
+  "model": "cms.galleryimage",
+  "pk": 5,
+  "fields": {
+    "album": 1,
+    "image": "gallery/images/adarsha-vidya-niketan-secondary-school-mahendranagar-students.jpg",
+    "caption": "",
+    "alt_text": "",
+    "order": 0,
+    "uploaded_at": "2025-11-20T02:06:30.905Z"
+  }
+},
+{
+  "model": "cms.galleryimage",
+  "pk": 6,
+  "fields": {
+    "album": 1,
+    "image": "gallery/images/Adarsha-Vidya-Niketan-Secondary-School-8.jpg",
+    "caption": "",
+    "alt_text": "",
+    "order": 0,
+    "uploaded_at": "2025-11-20T02:06:35.997Z"
+  }
+},
+{
+  "model": "cms.galleryimage",
+  "pk": 7,
+  "fields": {
+    "album": 2,
+    "image": "gallery/images/a335b33b-86f3-4c0e-b16c-9038f5f20a2b.jpg",
+    "caption": "",
+    "alt_text": "",
+    "order": 0,
+    "uploaded_at": "2026-04-17T02:12:50.975Z"
+  }
+},
+{
+  "model": "cms.galleryimage",
+  "pk": 8,
+  "fields": {
+    "album": 2,
+    "image": "gallery/images/5f6f4726-79a4-4e6b-b66f-3954f76bf16a.jpg",
+    "caption": "",
+    "alt_text": "",
+    "order": 0,
+    "uploaded_at": "2026-04-17T02:12:50.977Z"
+  }
+},
+{
+  "model": "cms.galleryimage",
+  "pk": 9,
+  "fields": {
+    "album": 2,
+    "image": "gallery/images/817ef471-4a2c-46fb-a1da-5d9b79ee5153.jpg",
+    "caption": "",
+    "alt_text": "",
+    "order": 0,
+    "uploaded_at": "2026-04-17T02:12:50.980Z"
+  }
+},
+{
+  "model": "cms.event",
+  "pk": 1,
+  "fields": {
+    "created_at": "2025-11-20T03:02:18.201Z",
+    "updated_at": "2026-08-08T10:42:37.849Z",
+    "is_active": true,
+    "title": "Tour Plan Event",
+    "slug": "tour-plan-event",
+    "description": "<p>We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;We are planning tour&nbsp;</p>",
+    "start_date": "2025-11-21T18:00:00Z",
+    "end_date": "2025-12-01T03:02:16Z",
+    "location": "",
+    "image": "events/Screenshot_2026-02-17_232018.png",
+    "event_type": "holiday",
+    "is_featured": true,
+    "capacity": null
+  }
+},
+{
+  "model": "cms.event",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-02-09T04:31:35.592Z",
+    "updated_at": "2026-08-08T10:42:37.854Z",
+    "is_active": true,
+    "title": "Test Tour",
+    "slug": "test-tour",
+    "description": "<p>002039 lorem ipsum</p>",
+    "start_date": "2026-02-10T04:31:25Z",
+    "end_date": "2026-02-27T12:15:00Z",
+    "location": "",
+    "image": "events/8a0a029307ab3427ff41095b847e4ad6.jpg",
+    "event_type": "holiday",
+    "is_featured": false,
+    "capacity": null
+  }
+},
+{
+  "model": "cms.newsletter",
+  "pk": 1,
+  "fields": {
+    "email": "aakash.bohara@krofile.com",
+    "subscribed_at": "2025-11-21T02:33:55.911Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.newsletter",
+  "pk": 2,
+  "fields": {
+    "email": "julan.krofile@gmail.com",
+    "subscribed_at": "2025-11-21T02:39:49.117Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.newsletter",
+  "pk": 3,
+  "fields": {
+    "email": "aayushbhatt.mj@gmail.com",
+    "subscribed_at": "2026-02-04T12:26:21.633Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.admissionform",
+  "pk": 1,
+  "fields": {
+    "first_name": "Aakash",
+    "last_name": "Bohara",
+    "date_of_birth": "1998-05-31",
+    "email": "aakash.bohara@krofile.com",
+    "phone": "0404204958",
+    "current_school": "",
+    "current_grade": "",
+    "applying_for_grade": "11",
+    "parent_name": "Surendra Raj Bohara",
+    "parent_phone": "",
+    "parent_email": "",
+    "parent_occupation": "",
+    "message": "",
+    "status": "pending",
+    "submitted_at": "2025-11-20T02:48:54.481Z",
+    "reviewed_at": null,
+    "notes": ""
+  }
+},
+{
+  "model": "cms.admissionform",
+  "pk": 2,
+  "fields": {
+    "first_name": "bandana",
+    "last_name": "adhikari",
+    "date_of_birth": "1999-12-09",
+    "email": "bandana.krofile@gmail.com",
+    "phone": "9862404868",
+    "current_school": "",
+    "current_grade": "",
+    "applying_for_grade": "12",
+    "parent_name": "",
+    "parent_phone": "",
+    "parent_email": "",
+    "parent_occupation": "",
+    "message": "",
+    "status": "pending",
+    "submitted_at": "2025-11-20T09:39:47.093Z",
+    "reviewed_at": null,
+    "notes": ""
+  }
+},
+{
+  "model": "cms.admissionform",
+  "pk": 3,
+  "fields": {
+    "first_name": "Manoj",
+    "last_name": "Dhami",
+    "date_of_birth": "2009-03-28",
+    "email": "manojdhami.mj@gmail.com",
+    "phone": "9744352861",
+    "current_school": "siddhnath",
+    "current_grade": "11",
+    "applying_for_grade": "11",
+    "parent_name": "tgc",
+    "parent_phone": "ilgyui;ut",
+    "parent_email": "mnb#@gmail.com",
+    "parent_occupation": "uyrf",
+    "message": "trytuewsi86 d7i6v f",
+    "status": "pending",
+    "submitted_at": "2026-02-07T02:39:22.873Z",
+    "reviewed_at": null,
+    "notes": ""
+  }
+},
+{
+  "model": "cms.contactmessage",
+  "pk": 1,
+  "fields": {
+    "name": "Manisha Bohara",
+    "email": "passagetoind1@yopmail.com",
+    "phone": "0404204958",
+    "subject": "Timer not recognizing employee",
+    "message": "test",
+    "is_read": false,
+    "replied": false,
+    "submitted_at": "2025-11-19T09:30:22.160Z",
+    "replied_at": null
+  }
+},
+{
+  "model": "cms.contactmessage",
+  "pk": 2,
+  "fields": {
+    "name": "Aakash Bohara",
+    "email": "aakash.bohara@krofile.com",
+    "phone": "",
+    "subject": "information",
+    "message": "this is Aakash Bohara",
+    "is_read": false,
+    "replied": false,
+    "submitted_at": "2025-11-20T03:00:07.561Z",
+    "replied_at": null
+  }
+},
+{
+  "model": "cms.contactmessage",
+  "pk": 3,
+  "fields": {
+    "name": "manoj",
+    "email": "masterjunction2k25@gmail.com",
+    "phone": "9809444354",
+    "subject": "jy",
+    "message": "jhb",
+    "is_read": false,
+    "replied": false,
+    "submitted_at": "2026-02-03T03:31:53.913Z",
+    "replied_at": null
+  }
+},
+{
+  "model": "cms.contactmessage",
+  "pk": 4,
+  "fields": {
+    "name": "Aayush bhatt",
+    "email": "aayushbhatt.mj@gmail.com",
+    "phone": "9767665996",
+    "subject": "mgt",
+    "message": "wana join your clz",
+    "is_read": false,
+    "replied": false,
+    "submitted_at": "2026-02-04T12:13:49.770Z",
+    "replied_at": null
+  }
+},
+{
+  "model": "cms.testimonial",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-01-31T02:28:11.027Z",
+    "updated_at": "2026-08-08T10:42:37.912Z",
+    "is_active": true,
+    "author_name": "Dr. Bhoj Raj Pant",
+    "author_image": "testimonials/br-2-scaled.jpg",
+    "author_role": "Alumni",
+    "content": "Best school ever",
+    "rating": 5,
+    "featured": true
+  }
+},
+{
+  "model": "cms.testimonial",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-01-31T02:56:32.710Z",
+    "updated_at": "2026-08-08T10:42:37.917Z",
+    "is_active": true,
+    "author_name": "Mahendra Singh",
+    "author_image": "testimonials/professional-teacher-at-whiteboard.jpg.webp",
+    "author_role": "Teacher",
+    "content": "We have the best environment and freedom of implementing positive growth activities for students",
+    "rating": 5,
+    "featured": true
+  }
+},
+{
+  "model": "cms.testimonial",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-01-31T02:58:23.281Z",
+    "updated_at": "2026-08-08T10:42:37.924Z",
+    "is_active": true,
+    "author_name": "Shova Bohara",
+    "author_image": "testimonials/students.jpg",
+    "author_role": "Student",
+    "content": "Best place to learn, implement and corelate actual practical knowledge that is required for our future",
+    "rating": 5,
+    "featured": true
+  }
+},
+{
+  "model": "cms.testimonial",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-01-31T02:59:16.480Z",
+    "updated_at": "2026-08-08T10:42:37.929Z",
+    "is_active": true,
+    "author_name": "Manoj Nath",
+    "author_image": "testimonials/Gemini_Generated_Image_svpuqxsvpuqxsvpu.png",
+    "author_role": "Parent",
+    "content": "Best decision of my life, my kid is doing great",
+    "rating": 5,
+    "featured": true
+  }
+},
+{
+  "model": "cms.faq",
+  "pk": 1,
+  "fields": {
+    "created_at": "2025-11-21T02:41:38.835Z",
+    "updated_at": "2026-08-08T10:42:37.934Z",
+    "is_active": true,
+    "question": "What does AVN stands for?",
+    "answer": "<p>ANV stands for Adarsh Vidya Niketan.</p>",
+    "category": "general",
+    "order": 0
+  }
+},
+{
+  "model": "cms.examroutine",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-02-03T14:03:58.890Z",
+    "updated_at": "2026-08-08T10:42:37.939Z",
+    "is_active": true,
+    "title": "Class 10 Final Exam Routine",
+    "level": "secondary",
+    "description": "",
+    "file": "routines/SEE_Routine_2082_y19lRdw.jpg",
+    "published_date": "2026-02-03T14:03:58.893Z",
+    "is_published": true
+  }
+},
+{
+  "model": "cms.examroutine",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-02-03T14:05:08.603Z",
+    "updated_at": "2026-08-08T10:42:37.944Z",
+    "is_active": true,
+    "title": "Class 8 exam routine",
+    "level": "secondary",
+    "description": "",
+    "file": "routines/Revised_Class_X_Date_Sheet_31122025_b1P5IEE.pdf",
+    "published_date": "2026-02-03T14:05:08.628Z",
+    "is_published": true
+  }
+},
+{
+  "model": "cms.pushsubscription",
+  "pk": 2,
+  "fields": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/en94F5IbDCI:APA91bHSuMmg02s1oGvGpM2YeNhjwNN6NZOMfuZJE__MXcqKeXHnHnWDyeJgIWbSef6Gn4qb1v4UbIAKnZbRy3wjH9QuUVjHiOkAAMBRAOd3Cbj8Pb5_gqy9TTs2LrUCM8Ib11x2qbJh",
+    "p256dh": "BBDHrHEq6V-UhnygQhiKPGcR3DDmbrO0dXIU82OLN5H2fdvdMa2y9_70Ie0lF9RoC8AVAg8vp13LJDg0HuR0-V4",
+    "auth": "V834na7UVb2P2ImNJxlhbw",
+    "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36",
+    "created_at": "2026-02-09T04:43:11.046Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.pushsubscription",
+  "pk": 4,
+  "fields": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/czwAw6rLxs0:APA91bEiKnjmM1pXZnCvEURwNn2Dkyj1zix9jwJjFGJPHSU-YfhEfbB919NjVegN-kNgPjCcdjgJnAAMyYYrqgYVo9tJ98uvuv38h_GEHOrDi-QIQQ4-thBF56WyjVpqCeB_50dYahxL",
+    "p256dh": "BPQZ-94WE_7hbyK8eoikhOlghtRtVw63thiF5-Bt8qXs42CHDr0NcO8G9xJ2mne2M3i4BOcKHL7hkbMwz8I8Nfs",
+    "auth": "Jii_Ngh3kl9880amaSWcfQ",
+    "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36",
+    "created_at": "2026-02-10T08:57:11.642Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.pushsubscription",
+  "pk": 5,
+  "fields": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/cutszoVSDSU:APA91bFeCX8hglElvk-SsQ8PwXgFfU9ONcTF2JssLzg5nvkQ6SyDIm-DrBfmrmh61NiqFof0Vw83-F_zakzbZ4VodD4aOd4zNOpJenLdNiCf0l67_k5wlQpIOF3efxhIa_tvVhzMMy_6",
+    "p256dh": "BCB7HBYQpD3s6nix2ikMm86UE1_FjuHW-5kQ3Aqnha1gBBajIytJTckj9cE1jUCmP__eVeEZHh4uRF4k61itWCY",
+    "auth": "yCJlpGIyn-OjEgIKnEUe7g",
+    "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36",
+    "created_at": "2026-02-10T10:16:22.237Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.pushsubscription",
+  "pk": 6,
+  "fields": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/e4haaBGqaXE:APA91bFzcc6vrLuMuWPNTZM7pT7P_uhaCEaLWuT4EYWpbT-7Vg1lNCYDwg9w1nwbXG9NN4Ddj4qXXnX5nLqTZ4DpRCxKqPTF198qU8wX0PXBI3uaY7FLHE_7-fsr3D03jOIOOibMM7OA",
+    "p256dh": "BCzhMYSyFdxjo6hPBd4grt5VWSsVZnH66J277Og26z6F5cQQblXExidvQoh7uxhoGHFkRcdxf1MhYPjCIhet21g",
+    "auth": "7HR0NYxkdDfcOUTclPgiLg",
+    "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36",
+    "created_at": "2026-02-20T01:44:22.250Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.pushsubscription",
+  "pk": 7,
+  "fields": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/c5XHmhwXjwY:APA91bEq9xVYFA0XHVHl5GKOccfyIWmpoGFtUqeex2rEUclJT-5vC97V47yRJI4t0koMVaO-PBlDU6ObF4nWGCxcxrHaFuIRLB9eqQidHbObpSMYVbvRO9ebfRVt3YxAv1bQBdVZvRQz",
+    "p256dh": "BDX-ty8TCRCfVU4NwgY5bXJzzciWtFF-Hq6tnbBBhoj5Sq14mM72fYF43d_OX1jPWRHYKHrYE9eW0lPeSVvf5Es",
+    "auth": "hcjSYbq5ebnhnlExOnDlJw",
+    "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36",
+    "created_at": "2026-02-20T02:23:20.293Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.pushsubscription",
+  "pk": 9,
+  "fields": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/eeYUd344P1U:APA91bGUq7jifFSUTlmduzbFVUohoEZ-k-t8rQzIn5jtZG1V8WBD2wOzBtG2wrbst4UHcl8PDBFi7e-wAlSFNVWuWf5k0feTceFrTlSiRtd9Gr1vwRW6t7aiFUqKTgwWegwMnJ3HqTKT",
+    "p256dh": "BDKOq2-fWEt_o3yjDCV6amhs8xhKjPnVqYM3Su_VpJ4vFU6Uj4VS_VZUD4st2ML0qWOQrJoHFftz_YVwSAaMNbo",
+    "auth": "vQJlyllkdQgq0-wbnZ5Y_g",
+    "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safari/537.36",
+    "created_at": "2026-02-20T02:33:45.414Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.pushsubscription",
+  "pk": 10,
+  "fields": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/d-M6il_WDPA:APA91bFC3vuJL18lbojMpPAqfrMtwTqZwmHK01aZbfbFPNhhaNNNaJOpVEtwIiYhvwqPelL3bXYVYKwZpZs3r7UedGomncDuAuB3_VaOCjAe2skC9iGOLzP2ag2UKuibC4rHfVS7H5ql",
+    "p256dh": "BHv8QKhVeF7wwEq0icwnTCoDVASSMIZtUgpKZ9fmN_mdKXEgzQOtT01EzqW2p1Q2ZFLxT8GcxE1mIvpYmdm285o",
+    "auth": "nKX46VtFI7lzk1RHfQPKWw",
+    "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36",
+    "created_at": "2026-02-20T03:47:38.313Z",
+    "is_active": true
+  }
+},
+{
+  "model": "cms.career",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-02-16T09:31:14.414Z",
+    "updated_at": "2026-08-08T10:42:38.516Z",
+    "is_active": true,
+    "title": "Higher Secondary level English Teacher",
+    "slug": "higher-secondary-level-english-teacher",
+    "description": "<p>test body&nbsp;test body&nbsp;test bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest bodytest body</p>",
+    "requirements": "<p>test requirements</p>",
+    "job_type": "full_time",
+    "location": "Mahendranagar, Nepal",
+    "salary_range": "10000 - 50000",
+    "deadline": "2026-02-17",
+    "is_published": true
+  }
+},
+{
+  "model": "cms.jobapplication",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-02-16T09:41:02.969Z",
+    "updated_at": "2026-08-08T10:42:38.521Z",
+    "is_active": true,
+    "job": 1,
+    "full_name": "Aakash Bohara",
+    "email": "aakash.krofile@gmail.com",
+    "phone": "0404204958",
+    "resume": "resumes/PROJECT_PROPOSAL.pdf",
+    "cover_letter": "zzzzzzzzzzzzz",
+    "status": "reviewed"
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 1,
+  "fields": {
+    "notification_type": "result",
+    "title": "📊 Exam Results Published",
+    "body": "class 4 result - Secondary (9-10/SEE)",
+    "url": "/academics/results/class-4-result-2082/",
+    "content_id": 8,
+    "sent_at": "2026-02-09T02:34:30.734Z",
+    "success_count": 1,
+    "failure_count": 0
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 2,
+  "fields": {
+    "notification_type": "event",
+    "title": "📅 New Event",
+    "body": "Test Tour - Feb 10, 2026",
+    "url": "/events/test-tour/",
+    "content_id": 2,
+    "sent_at": "2026-02-09T04:31:36.748Z",
+    "success_count": 1,
+    "failure_count": 0
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 3,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-09T04:32:34.575Z",
+    "success_count": 1,
+    "failure_count": 0
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 4,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-09T04:43:59.251Z",
+    "success_count": 2,
+    "failure_count": 0
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 5,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-09T04:44:46.149Z",
+    "success_count": 2,
+    "failure_count": 0
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 6,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-09T04:45:50.676Z",
+    "success_count": 2,
+    "failure_count": 0
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 7,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-09T10:37:12.263Z",
+    "success_count": 2,
+    "failure_count": 0
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 8,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-09T10:38:11.775Z",
+    "success_count": 2,
+    "failure_count": 0
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 9,
+  "fields": {
+    "notification_type": "post",
+    "title": "📝 New Blog Post",
+    "body": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "url": "/blog/introduction-to-adarsh-vidya-niketan-a-legacy-of-l/",
+    "content_id": 1,
+    "sent_at": "2026-02-09T10:38:44.495Z",
+    "success_count": 2,
+    "failure_count": 0
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 10,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-10T10:10:27.908Z",
+    "success_count": 1,
+    "failure_count": 1
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 11,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-10T10:12:03.257Z",
+    "success_count": 1,
+    "failure_count": 1
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 12,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-10T10:18:41.769Z",
+    "success_count": 2,
+    "failure_count": 1
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 13,
+  "fields": {
+    "notification_type": "career",
+    "title": "💼 New Job Opening",
+    "body": "Higher Secondary level English Teacher - Full Time",
+    "url": "/careers/",
+    "content_id": 1,
+    "sent_at": "2026-02-16T09:31:16.563Z",
+    "success_count": 2,
+    "failure_count": 1
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 14,
+  "fields": {
+    "notification_type": "post",
+    "title": "📝 New Blog Post",
+    "body": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "url": "/blog/introduction-to-adarsh-vidya-niketan-a-legacy-of-l/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T01:45:03.618Z",
+    "success_count": 2,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 15,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T01:45:30.634Z",
+    "success_count": 2,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 16,
+  "fields": {
+    "notification_type": "event",
+    "title": "📅 New Event",
+    "body": "Tour Plan Event - Nov 21, 2025",
+    "url": "/events/tour-plan-event/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T01:46:00.215Z",
+    "success_count": 2,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 17,
+  "fields": {
+    "notification_type": "post",
+    "title": "📝 New Blog Post",
+    "body": "Introduction to Adarsh Vidya Niketan: A Legacy of Learning in Mahendranagar",
+    "url": "/blog/introduction-to-adarsh-vidya-niketan-a-legacy-of-l/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T02:24:45.472Z",
+    "success_count": 4,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 18,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T02:25:21.913Z",
+    "success_count": 4,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 19,
+  "fields": {
+    "notification_type": "event",
+    "title": "📅 New Event",
+    "body": "Tour Plan Event - Nov 21, 2025",
+    "url": "/events/tour-plan-event/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T02:25:50.732Z",
+    "success_count": 4,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 20,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T02:26:29.988Z",
+    "success_count": 4,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 21,
+  "fields": {
+    "notification_type": "event",
+    "title": "📅 New Event",
+    "body": "Tour Plan Event - Nov 21, 2025",
+    "url": "/events/tour-plan-event/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T02:27:36.087Z",
+    "success_count": 4,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 22,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T02:33:15.363Z",
+    "success_count": 4,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 23,
+  "fields": {
+    "notification_type": "event",
+    "title": "📅 New Event",
+    "body": "Tour Plan Event - Nov 21, 2025",
+    "url": "/events/tour-plan-event/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T02:35:42.280Z",
+    "success_count": 4,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 24,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T03:47:04.687Z",
+    "success_count": 4,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 25,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T03:48:09.778Z",
+    "success_count": 5,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 26,
+  "fields": {
+    "notification_type": "notice",
+    "title": "📢 Important Notice",
+    "body": "Tour 2026",
+    "url": "/notices/tour-2026/",
+    "content_id": 1,
+    "sent_at": "2026-02-20T03:48:41.019Z",
+    "success_count": 5,
+    "failure_count": 2
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 27,
+  "fields": {
+    "notification_type": "result",
+    "title": "📊 Exam Results Published",
+    "body": "full school result test - Early Childhood Education",
+    "url": "/academics/results/full-school-result-test-2083/",
+    "content_id": 9,
+    "sent_at": "2026-07-07T13:39:32.134Z",
+    "success_count": 4,
+    "failure_count": 3
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 28,
+  "fields": {
+    "notification_type": "result",
+    "title": "📊 Exam Results Published",
+    "body": "Test result 2083 second terminal exam upto 10 - Upto 10 Result",
+    "url": "/academics/results/test-result-2083-second-terminal-exam-upto-10-2083/",
+    "content_id": 10,
+    "sent_at": "2026-07-07T13:49:12.364Z",
+    "success_count": 4,
+    "failure_count": 3
+  }
+},
+{
+  "model": "cms.notificationlog",
+  "pk": 29,
+  "fields": {
+    "notification_type": "result",
+    "title": "📊 Exam Results Published",
+    "body": "Annual Examination 2082 - Lower Secondary",
+    "url": "/academics/results/annual-examination-2082-2082/",
+    "content_id": 11,
+    "sent_at": "2026-08-08T09:03:43.450Z",
+    "success_count": 4,
+    "failure_count": 3
+  }
+},
+{
+  "model": "cms.academiclevelcard",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-08-08T10:01:19.519Z",
+    "updated_at": "2026-08-08T10:42:38.572Z",
+    "title": "Foundational Learning",
+    "badge_text": "ECE & Primary",
+    "badge_color": "primary",
+    "description": "Cozy reading corners, interactive play, art, and basic numeracy building strong learning habits.",
+    "image": "",
+    "image_url": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80",
+    "email_contact": "",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "cms.academiclevelcard",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-08-08T10:01:19.525Z",
+    "updated_at": "2026-08-08T10:42:38.578Z",
+    "title": "Interactive & Smart Class",
+    "badge_text": "Lower Secondary",
+    "badge_color": "success",
+    "description": "Smart board visual learning, computer practicals, and group STEM projects.",
+    "image": "",
+    "image_url": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80",
+    "email_contact": "",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "cms.academiclevelcard",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-08-08T10:01:19.533Z",
+    "updated_at": "2026-08-08T10:42:38.583Z",
+    "title": "Science & Co-Curricular",
+    "badge_text": "Secondary Level",
+    "badge_color": "warning",
+    "description": "Well-equipped Science labs, inter-house sports, debates, and SEE academic preparation.",
+    "image": "",
+    "image_url": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=600&q=80",
+    "email_contact": "",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "cms.academiclevelcard",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-08-08T10:01:19.543Z",
+    "updated_at": "2026-08-08T10:42:38.587Z",
+    "title": "+2 Management Program",
+    "badge_text": "+2 Management",
+    "badge_color": "info",
+    "description": "Comprehensive business studies, accounting, computer science, leadership activities, and career guidance.",
+    "image": "",
+    "image_url": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",
+    "email_contact": "adarshvidyaniketanss@gmail.com",
+    "order": 4,
+    "is_active": true
+  }
+}
+]

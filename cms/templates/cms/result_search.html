@@ -1,0 +1,391 @@
+{% extends "cms/base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header position-relative overflow-hidden" style="background: var(--gradient-primary); padding: 80px 0 60px; color: white;">
+    <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden" style="opacity: 0.1;">
+        <div class="position-absolute" style="top: -10%; right: -5%; width: 500px; height: 500px; background: white; border-radius: 50%; filter: blur(100px);"></div>
+    </div>
+    <div class="container position-relative z-1 text-center">
+        <span class="badge bg-white text-primary rounded-pill px-3 py-2 mb-3 shadow-sm">{{ batch.get_level_display }}</span>
+        <h1 class="display-5 fw-bold mb-2">{{ batch.title }}</h1>
+        <p class="opacity-90 mb-0">Academic Year: {{ batch.academic_year }}</p>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <!-- Search Card -->
+        <div class="row justify-content-center mb-5 d-print-none">
+            <div class="col-lg-6 col-md-10">
+                <div class="card border-0 shadow-premium rounded-5 overflow-hidden search-card-v2">
+                    <div class="card-body p-0">
+                        <div class="row g-0">
+                            <!-- Left: Branding/Info -->
+                            <div class="col-md-5 d-none d-md-flex bg-primary p-5 flex-column justify-content-center text-white position-relative overflow-hidden">
+                                <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10">
+                                    <i class="fas fa-graduation-cap position-absolute" style="font-size: 15rem; bottom: -20%; right: -20%; transform: rotate(-15deg);"></i>
+                                </div>
+                                <div class="position-relative z-1">
+                                    <h3 class="fw-bold mb-3">Result Portal</h3>
+                                    <p class="opacity-90 small mb-4">Official grade sheets for {{ batch.title }}. Please ensure you have your roll number and DOB ready.</p>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="rounded-circle bg-white text-primary d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px;">
+                                            <i class="fas fa-check fa-sm"></i>
+                                        </div>
+                                        <span class="small fw-semibold">Digitally Verified</span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <div class="rounded-circle bg-white text-primary d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px;">
+                                            <i class="fas fa-lock fa-sm"></i>
+                                        </div>
+                                        <span class="small fw-semibold">Secure Access</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Right: Form -->
+                            <div class="col-md-7 p-5 bg-white">
+                                <div class="text-center text-md-start mb-4">
+                                    <h4 class="fw-bold text-dark mb-1">Verify Identity</h4>
+                                    <p class="text-muted small mb-0">Enter your credentials as per admit card.</p>
+                                </div>
+                                <form method="POST" action="">
+                                    {% csrf_token %}
+                                    <div class="mb-4">
+                                        <label class="form-label small fw-bold text-uppercase text-muted ls-wide">Roll Number / S.N.</label>
+                                        <div class="input-group premium-input">
+                                            <span class="input-group-text border-end-0 bg-light"><i class="fas fa-id-card text-primary opacity-50"></i></span>
+                                            <input type="text" class="form-control border-start-0 bg-light py-3" name="roll_number" placeholder="e.g. 1, 2, or 001" required>
+                                        </div>
+                                    </div>
+                                    <div class="mb-5">
+                                        <label class="form-label small fw-bold text-uppercase text-muted ls-wide">Student Name (for verification)</label>
+                                        <div class="input-group premium-input">
+                                            <span class="input-group-text border-end-0 bg-light"><i class="fas fa-user text-primary opacity-50"></i></span>
+                                            <input type="text" class="form-control border-start-0 bg-light py-3" name="student_name" placeholder="e.g. Aditi Bohara">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100 btn-lg rounded-pill shadow-lg py-3 fw-bold transition-all">
+                                        VIEW GRADE SHEET <i class="fas fa-arrow-right ms-2 fs-6"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                {% if error %}
+                <div class="alert alert-danger mt-4 rounded-3 shadow-sm border-0 d-flex align-items-center animate__animated animate__fadeIn">
+                    <i class="fas fa-exclamation-circle fa-lg me-3 text-danger"></i>
+                    <div>
+                        <strong>Error:</strong> {{ error }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Result Display (Marksheet) -->
+        {% if student_result %}
+        <div class="row justify-content-center animate__animated animate__fadeInUp">
+            <div class="col-lg-10">
+                <!-- Official Grade Sheet Layout -->
+                <div class="card border-0 shadow-lg" id="resultSet">
+                    <div class="card-body p-0">
+                        <div class="grade-sheet p-3 p-md-5 position-relative overflow-hidden">
+                            <!-- Watermark -->
+                            <div class="watermark position-absolute top-50 start-50 translate-middle d-flex justify-content-center align-items-center" style="opacity: 0.05; width: 60%; z-index: 0; pointer-events: none;">
+                                <img src="{% if site_config.school_logo %}{{ site_config.school_logo.url }}{% else %}{% static 'cms/img/logo.png' %}{% endif %}" class="img-fluid" alt="Watermark" onerror="this.style.display='none'">
+                            </div>
+
+                            <!-- Sheet Content -->
+                            <div class="position-relative z-1">
+                                <!-- Sheet Header -->
+                                <div class="text-center mb-5 border-bottom pb-4">
+                                    <div class="d-flex align-items-center justify-content-center mb-3">
+                                        <img src="{% if site_config.school_logo %}{{ site_config.school_logo.url }}{% else %}{% static 'cms/img/logo.png' %}{% endif %}" alt="Logo" height="80" class="me-3">
+                                        <div class="text-start">
+                                            <h2 class="fw-bold text-uppercase mb-1" style="color: var(--primary-color);">{{ site_config.school_name|default:"SCHOOL NAME" }}</h2>
+                                            <p class="mb-0 text-muted">{{ site_config.address|default:"School Address" }}</p>
+                                        </div>
+                                    </div>
+                                    <h5 class="fw-bold text-dark bg-light d-inline-block px-4 py-2 rounded-pill border">GRADE SHEET</h5>
+                                    <h6 class="mt-2 text-primary fw-bold text-uppercase">
+                                         {% if batch.academic_year|stringformat:"s" in batch.title %}
+                                             {{ batch.title }}
+                                         {% else %}
+                                             {{ batch.title }} {{ batch.academic_year }}
+                                         {% endif %}
+                                     </h6>
+                                </div>
+
+                                <!-- Student Details -->
+                                <div class="row g-3 mb-4">
+                                    <div class="col-12 col-md-6">
+                                        <div class="p-3 rounded-3 bg-light">
+                                            <div class="mb-2"><span class="text-muted small fw-bold">Student Name:</span></div>
+                                            <div class="fw-bold text-dark fs-5">{{ student_result.name }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="p-3 rounded-3 bg-light">
+                                            <div class="mb-2"><span class="text-muted small fw-bold">Roll Number / S.N.:</span></div>
+                                            <div class="fw-bold text-dark fs-5">{{ student_result.roll_number }}</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-6">
+                                        <div class="p-3 rounded-3 bg-light">
+                                            <div class="mb-2"><span class="text-muted small fw-bold">{% if student_result.dob %}Date of Birth:{% else %}Class Rank / Position:{% endif %}</span></div>
+                                            <div class="fw-semibold text-dark">
+                                                {% if student_result.dob %}
+                                                    {{ student_result.dob|date:"Y-m-d" }}
+                                                {% elif student_result.result_data.rank %}
+                                                    Rank {{ student_result.result_data.rank }}
+                                                {% else %}
+                                                    -
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-6">
+                                        <div class="p-3 rounded-3 bg-light">
+                                            <div class="mb-2"><span class="text-muted small fw-bold">Level/Class:</span></div>
+                                            <div class="fw-semibold text-primary">
+                                                {% if student_result.result_data.metadata.class %}
+                                                    {{ student_result.result_data.metadata.class }}
+                                                {% else %}
+                                                    {{ batch.get_level_display }}
+                                                {% endif %}
+                                                {% if student_result.result_data.metadata.section %}
+                                                    | Sec: {{ student_result.result_data.metadata.section|upper }}
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Marks Table -->
+                                <div class="table-responsive mb-5 border rounded-4 overflow-hidden shadow-sm">
+                                    <table class="table table-bordered border-light align-middle text-center mb-0 custom-table">
+                                        <thead class="bg-primary text-white">
+                                            <tr>
+                                                <th class="ps-3 text-start py-3" style="min-width: 120px;">Subject</th>
+                                                <th class="py-3" style="min-width: 50px;">TH</th>
+                                                <th class="py-3" style="min-width: 50px;">PR</th>
+                                                <th class="py-3" style="min-width: 80px;">Final</th>
+                                                <th class="py-3" style="min-width: 60px;">GP</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for subject in student_result.result_data.subjects %}
+                                            <tr>
+                                                <td class="text-start ps-4 py-3 fw-semibold">{{ subject.name }}</td>
+                                                <td>{{ subject.th|default:"-" }}</td>
+                                                <td>{{ subject.pr|default:"-" }}</td>
+                                                <td class="fw-bold {% if subject.final in 'NG,F,Abs,Absent' %}text-danger{% endif %}">{{ subject.final|default:"-" }}</td>
+                                                <td>{{ subject.gp|default:"-" }}</td>
+                                            </tr>
+                                            {% endfor %}
+                                            {% if student_result.grade != 'NG' and student_result.grade != 'Fail' and student_result.division != 'Fail' and 'NG' not in student_result.grade %}
+                                            <tr class="bg-primary bg-opacity-10 fw-bold">
+                                                <td class="text-start ps-4 py-3 text-uppercase">Grade Point Average (GPA)</td>
+                                                <td colspan="3"></td>
+                                                <td class="text-primary fs-5">{{ student_result.gpa|default:"-" }}</td>
+                                            </tr>
+                                            {% endif %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Result Summary -->
+                                <div class="row g-3 mb-5">
+                                    <div class="col-12 col-md-4">
+                                        <div class="border rounded-3 p-3 bg-light text-center h-100">
+                                            <span class="text-muted small fw-bold text-uppercase d-block mb-2">Result Status</span>
+                                            {% if student_result.grade == 'NG' or 'NG' in student_result.grade %}
+                                                <span class="text-danger fw-bold fs-4">NOT GRADED</span>
+                                            {% elif student_result.grade == 'Fail' or student_result.division == 'Fail' or student_result.gpa < 1.6 %}
+                                                <span class="text-danger fw-bold fs-4">FAILED</span>
+                                            {% elif student_result.grade == 'Abs' or student_result.grade == 'Absent' %}
+                                                <span class="text-warning fw-bold fs-4">ABSENT</span>
+                                            {% else %}
+                                                <span class="text-success fw-bold fs-4">✓ PASSED</span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <div class="border rounded-3 p-3 bg-light text-center h-100">
+                                            <span class="text-muted small fw-bold text-uppercase d-block mb-2">Division</span>
+                                            <span class="{% if student_result.division == 'Fail' %}text-danger{% else %}text-dark{% endif %} fw-bold fs-5">{{ student_result.division|default:"-" }}</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <div class="border rounded-3 p-3 bg-light text-center h-100">
+                                            <span class="text-muted small fw-bold text-uppercase d-block mb-2">Grade</span>
+                                            <span class="badge {% if student_result.grade in 'NG,F,Fail' %}bg-danger{% else %}bg-primary{% endif %} fs-5 px-3">{{ student_result.grade|default:"-" }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Footer / Signatures -->
+                                <div class="row mt-5 pt-5 gx-3 gy-5 gy-md-0 text-center">
+                                    <div class="col-6 col-md-4">
+                                        <div class="border-top border-dark w-100 mx-auto pt-2">
+                                            <p class="small text-muted fw-bold mb-0 text-uppercase ls-wide">Date of Issue</p>
+                                            <p class="small mb-0">{{ student_result.created_at|date:"Y-m-d" }}</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <div class="border-top border-dark w-100 mx-auto pt-2">
+                                            <p class="small text-muted fw-bold text-uppercase ls-wide">Checked By</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 mt-5 mt-md-0">
+                                        <div class="border-top border-dark w-75 mx-auto pt-2">
+                                            <p class="small text-muted fw-bold text-uppercase ls-wide">Principal</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Print Footer -->
+                                <div class="text-center mt-4 d-none d-print-block">
+                                    <small class="text-muted">This result relies on the data provided by the school administration. Any discrepancy found in the result should be reported to the school immediately.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+/* Premium Search Card V2 */
+.search-card-v2 {
+    border-radius: 30px !important;
+    box-shadow: 0 30px 60px rgba(0, 82, 204, 0.15) !important;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.search-card-v2:hover {
+    transform: translateY(-5px);
+}
+.premium-input .input-group-text {
+    border: none;
+    border-radius: 15px 0 0 15px;
+}
+.premium-input .form-control {
+    border: none;
+    border-radius: 0 15px 15px 0;
+    font-weight: 500;
+}
+.premium-input .form-control:focus {
+    background-color: #fff !important;
+    box-shadow: none;
+}
+.ls-wide { letter-spacing: 0.1em; }
+.transition-all { transition: all 0.3s ease; }
+
+/* Mobile Responsiveness Fixes */
+@media (max-width: 576px) {
+    .grade-sheet {
+        padding: 15px !important;
+    }
+    .grade-sheet h2 {
+        font-size: 1.1rem !important;
+    }
+    .grade-sheet h5, .grade-sheet h6 {
+        font-size: 0.9rem !important;
+    }
+    .grade-sheet .fs-5 {
+        font-size: 1rem !important;
+    }
+    .table-responsive {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    .custom-table {
+        font-size: 0.85rem;
+        min-width: 400px;
+    }
+    .custom-table th, .custom-table td {
+        padding: 8px 6px !important;
+        white-space: nowrap;
+    }
+}
+
+/* Custom Table Styles */
+@media print {
+    body {
+        background: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .page-header, .search-card, .btn, header, footer, .d-print-none {
+        display: none !important;
+    }
+    .container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+    }
+    .card {
+        box-shadow: none !important;
+        border: none !important;
+    }
+    .grade-sheet {
+        padding: 0 !important;
+        border: 2px solid #000 !important;
+        margin: 0;
+        height: 100vh;
+    }
+    .watermark {
+        opacity: 0.08 !important;
+    }
+}
+</style>
+
+<script>
+function printResult() {
+    window.print();
+}
+
+// Auto-scroll to result section if result is displayed
+document.addEventListener('DOMContentLoaded', function() {
+    const resultSection = document.getElementById('resultSet');
+    if (resultSection) {
+        setTimeout(function() {
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 300);
+    }
+    
+    // Offline detection for result page
+    const form = document.querySelector('form[method="POST"]');
+    const submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+    
+    function updateOnlineStatus() {
+        if (!navigator.onLine) {
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-wifi-slash me-2"></i> Internet Required';
+                submitBtn.classList.remove('btn-primary');
+                submitBtn.classList.add('btn-secondary');
+            }
+        } else {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'VIEW GRADE SHEET <i class="fas fa-arrow-right ms-2 fs-6"></i>';
+                submitBtn.classList.remove('btn-secondary');
+                submitBtn.classList.add('btn-primary');
+            }
+        }
+    }
+    
+    updateOnlineStatus();
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+});
+</script>
+{% endblock %}

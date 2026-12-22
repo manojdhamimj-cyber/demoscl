@@ -1,0 +1,283 @@
+{% extends "cms/base.html" %}
+
+{% block title %}Gallery - AVN Adarsh Vidya Niketan | Photos & Memories{% endblock %}
+{% block meta_description %}View our photo galleries and memories from AVN Adarsh Vidya Niketan. School events, activities, and student moments.{% endblock %}
+
+{% block content %}
+<style>
+    .gallery-page {
+        min-height: 600px;
+        padding: 80px 0;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+
+    .gallery-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .gallery-header h1 {
+        color: #0052cc;
+        font-size: 2.8em;
+        margin-bottom: 15px;
+        font-weight: 800;
+    }
+
+    .gallery-header p {
+        color: #555;
+        font-size: 1.1em;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .gallery-album {
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gallery-album:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery-album-image {
+        position: relative;
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        overflow: hidden;
+    }
+
+    .gallery-album-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .gallery-album:hover .gallery-album-image img {
+        transform: scale(1.1);
+    }
+
+    .gallery-album-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, 
+            rgba(0, 82, 204, 0.7) 0%, 
+            rgba(0, 65, 163, 0.7) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .gallery-album:hover .gallery-album-overlay {
+        opacity: 1;
+    }
+
+    .gallery-album-overlay-content {
+        text-align: center;
+        color: white;
+    }
+
+    .gallery-album-overlay-content i {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    .gallery-album-overlay-content p {
+        font-size: 0.9em;
+        font-weight: 600;
+    }
+
+    .gallery-album-content {
+        padding: 25px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gallery-album-title {
+        color: #0052cc;
+        font-size: 1.3em;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .gallery-album-date {
+        color: #999;
+        font-size: 0.9em;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .gallery-album-description {
+        color: #666;
+        font-size: 0.95em;
+        line-height: 1.5;
+        flex: 1;
+        margin-bottom: 15px;
+    }
+
+    .gallery-album-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #0052cc;
+        font-weight: 600;
+        font-size: 0.95em;
+    }
+
+    .gallery-album-count {
+        background: #f0f4ff;
+        padding: 8px 15px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .gallery-album-count i {
+        font-size: 1.1em;
+    }
+
+    .no-galleries {
+        text-align: center;
+        padding: 80px 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .no-galleries i {
+        font-size: 4em;
+        color: #ddd;
+        margin-bottom: 20px;
+    }
+
+    .no-galleries h3 {
+        color: #0052cc;
+        font-size: 1.5em;
+        margin-bottom: 10px;
+    }
+
+    .no-galleries p {
+        color: #999;
+        font-size: 1.1em;
+    }
+
+    @media (max-width: 768px) {
+        .gallery-page {
+            padding: 40px 0;
+        }
+
+        .gallery-header h1 {
+            font-size: 2em;
+        }
+
+        .gallery-grid {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-album-image {
+            height: 200px;
+        }
+
+        .gallery-album-content {
+            padding: 20px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="gallery-page">
+    <div class="container">
+        <div class="gallery-header" data-aos="fade-up">
+            <h1>Photo Gallery</h1>
+            <p>Capture the moments and memories of AVN - Adarsh Vidya Niketan</p>
+        </div>
+
+        {% if albums %}
+            <div class="gallery-grid">
+                {% for album in albums %}
+                    <a href="{% url 'gallery_detail' album.slug %}" class="gallery-album" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+                        <div class="gallery-album-image">
+                            {% if album.thumbnail %}
+                                <img src="{{ album.thumbnail.url }}" alt="{{ album.title }}" loading="lazy">
+                            {% else %}
+                                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-images" style="font-size: 4em; color: rgba(255, 255, 255, 0.5);"></i>
+                                </div>
+                            {% endif %}
+                            
+                            <div class="gallery-album-overlay">
+                                <div class="gallery-album-overlay-content">
+                                    <i class="fas fa-eye"></i>
+                                    <p>View Gallery</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="gallery-album-content">
+                            <h3 class="gallery-album-title">{{ album.title }}</h3>
+                            
+                            {% if album.event_date %}
+                                <div class="gallery-album-date">
+                                    <i class="fas fa-calendar"></i>
+                                    {{ album.event_date|date:"M d, Y" }}
+                                </div>
+                            {% endif %}
+
+                            {% if album.description %}
+                                <p class="gallery-album-description">{{ album.description|truncatewords:15 }}</p>
+                            {% endif %}
+
+                            <div class="gallery-album-footer">
+                                <span>View Gallery</span>
+                                <div class="gallery-album-count">
+                                    <i class="fas fa-image"></i>
+                                    <span>{{ album.images.count }} photos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-galleries">
+                <i class="fas fa-image"></i>
+                <h3>No Galleries Yet</h3>
+                <p>Photo galleries will be added soon. Check back later for updates!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

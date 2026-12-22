@@ -1,0 +1,5 @@
+class,section,roll_number,name,dob,math_th,math_pr,math_final,science_th,science_pr,science_final,gpa,grade,division
+IV,A,1,Aayush Sharma,2012-05-15,60,25,A,58,24,A,3.6,A,Distinction
+five,B,2,Sita Thapa,2010-06-20,40,22,B,50,22,B+,3.2,B+,First Division
+8,,3,Rahul KC,2008-01-10,65,24,A+,60,25,A,3.8,A+,Distinction
+Class 10,A,100,Priya Magar,2006-11-22,70,25,A+,68,25,A+,3.9,A+,Distinction

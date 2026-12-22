@@ -1,0 +1,142 @@
+{% extends "cms/base.html" %}
+
+{% block title %}{{ page_title|default:"Search Results | AVN - Adarsh Vidya Niketan" }}{% endblock %}
+{% block meta_description %}{{ meta_description|default:"Search results at AVN - Adarsh Vidya Niketan" }}{% endblock %}
+
+{% block content %}
+<style>
+    .page-hero {
+        background: linear-gradient(135deg, var(--primary) 0%, #003d99 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+    }
+    .search-results-section {
+        padding: 60px 0;
+        background: #f8f9fa;
+        min-height: 500px;
+    }
+    .search-category {
+        margin-bottom: 40px;
+    }
+    .search-category-title {
+        border-left: 5px solid var(--primary);
+        padding-left: 15px;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: #1a1a2e;
+    }
+    .result-card {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: block;
+        color: inherit;
+        border: 1px solid transparent;
+    }
+    .result-card:hover {
+        transform: translateX(5px);
+        border-color: var(--primary);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+    .result-title {
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 5px;
+        font-size: 1.1rem;
+    }
+    .result-excerpt {
+        font-size: 0.9rem;
+        color: #666;
+        line-height: 1.5;
+    }
+    .no-results {
+        text-align: center;
+        padding: 60px 20px;
+    }
+</style>
+
+<section class="page-hero">
+    <div class="container" data-aos="fade-up">
+        <h1>Search Results</h1>
+        <p>Found results for: <strong>"{{ query }}"</strong></p>
+    </div>
+</section>
+
+<section class="search-results-section">
+    <div class="container">
+        {% if results.posts or results.courses or results.careers or results.events or results.staff %}
+            {% if results.posts %}
+                <div class="search-category" data-aos="fade-up">
+                    <h3 class="search-category-title">Blog Articles</h3>
+                    {% for post in results.posts %}
+                    <a href="{% url 'post_detail' post.slug %}" class="result-card">
+                        <div class="result-title">{{ post.title }}</div>
+                        <div class="result-excerpt">{{ post.excerpt|default:post.content|striptags|truncatewords:20 }}</div>
+                    </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if results.courses %}
+                <div class="search-category" data-aos="fade-up">
+                    <h3 class="search-category-title">Courses & Programs</h3>
+                    {% for course in results.courses %}
+                    <a href="{% url 'course_detail' course.slug %}" class="result-card">
+                        <div class="result-title">{{ course.name }}</div>
+                        <div class="result-excerpt">{{ course.description|striptags|truncatewords:20 }}</div>
+                    </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if results.careers %}
+                <div class="search-category" data-aos="fade-up">
+                    <h3 class="search-category-title">Job Openings</h3>
+                    {% for job in results.careers %}
+                    <a href="{% url 'career_detail' job.slug %}" class="result-card">
+                        <div class="result-title">{{ job.title }}</div>
+                        <div class="result-excerpt">{{ job.description|striptags|truncatewords:20 }}</div>
+                    </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if results.events %}
+                <div class="search-category" data-aos="fade-up">
+                    <h3 class="search-category-title">School Events</h3>
+                    {% for event in results.events %}
+                    <a href="{% url 'event_detail' event_slug=event.slug %}" class="result-card">
+                        <div class="result-title">{{ event.title }}</div>
+                        <div class="result-excerpt">{{ event.description|striptags|truncatewords:20 }}</div>
+                    </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if results.staff %}
+                <div class="search-category" data-aos="fade-up">
+                    <h3 class="search-category-title">Staff & Faculty</h3>
+                    {% for person in results.staff %}
+                    <a href="{% url 'staff_detail' person.slug %}" class="result-card">
+                        <div class="result-title">{{ person.first_name }} {{ person.last_name }}</div>
+                        <div class="result-excerpt">{{ person.designation }} - {{ person.bio|striptags|truncatewords:20 }}</div>
+                    </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="no-results" data-aos="zoom-in">
+                <i class="fas fa-search-minus fa-4x text-muted mb-4"></i>
+                <h2>No results found</h2>
+                <p>We couldn't find anything matching "{{ query }}". Please try different keywords.</p>
+                <a href="/" class="btn btn-primary mt-3">Back to Home</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

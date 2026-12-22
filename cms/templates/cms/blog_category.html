@@ -1,0 +1,339 @@
+{% extends "cms/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="blog-container">
+    <div class="blog-header">
+        <h1>{{ category.name }}</h1>
+        {% if category.description %}
+            <p class="category-description">{{ category.description }}</p>
+        {% endif %}
+    </div>
+
+    <div class="blog-content">
+        <div class="posts-section">
+            {% if posts %}
+                <div class="posts-grid">
+                    {% for post in posts %}
+                        <article class="post-card">
+                            {% if post.featured_image %}
+                                <div class="post-image">
+                                    <a href="{% url 'post_detail' post.slug %}">
+                                        <img src="{{ post.featured_image.url }}" alt="{{ post.title }}">
+                                    </a>
+                                </div>
+                            {% else %}
+                                <div class="post-image-placeholder">
+                                    <a href="{% url 'post_detail' post.slug %}">
+                                        <div class="placeholder-content">
+                                            <span>📝</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            {% endif %}
+                            
+                            <div class="post-content">
+                                <span class="post-category">{{ post.category.name }}</span>
+                                <h3>
+                                    <a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a>
+                                </h3>
+                                
+                                <p class="post-excerpt">{{ post.excerpt }}</p>
+                                
+                                <div class="post-meta">
+                                    <span class="post-author">By {{ post.author }}</span>
+                                    <span class="post-date">{{ post.published_date|date:"M d, Y" }}</span>
+                                    <span class="post-views">👁️ {{ post.views }} views</span>
+                                </div>
+                                
+                                <a href="{% url 'post_detail' post.slug }}" class="read-more">Read More →</a>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-posts">
+                    <p>No posts found in this category yet.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="blog-sidebar">
+            <!-- Categories Widget -->
+            <div class="widget widget-categories">
+                <h3>Categories</h3>
+                <ul class="categories-list">
+                    <li>
+                        <a href="{% url 'blog_index' %}" class="{% if not category %}active{% endif %}">
+                            All Posts
+                        </a>
+                    </li>
+                    {% for cat in categories %}
+                        <li>
+                            <a href="{% url 'blog_by_category' cat.slug %}" class="{% if cat.id == category.id %}active{% endif %}">
+                                {{ cat.name }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Recent Posts Widget -->
+            <div class="widget widget-recent">
+                <h3>Recent Posts</h3>
+                <ul class="recent-posts-list">
+                    {% for recent_post in recent_posts %}
+                        <li>
+                            <a href="{% url 'post_detail' recent_post.slug %}">
+                                {{ recent_post.title }}
+                            </a>
+                            <span class="date">{{ recent_post.published_date|date:"M d" }}</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<style>
+    .blog-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .blog-header {
+        text-align: center;
+        margin-bottom: 50px;
+        padding-bottom: 30px;
+        border-bottom: 3px solid #007bff;
+    }
+
+    .blog-header h1 {
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .category-description {
+        font-size: 1.1rem;
+        color: #666;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .blog-content {
+        display: grid;
+        grid-template-columns: 1fr 280px;
+        gap: 40px;
+    }
+
+    .posts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    .post-card {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+
+    .post-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .post-image {
+        width: 100%;
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .post-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .post-card:hover .post-image img {
+        transform: scale(1.05);
+    }
+
+    .post-image-placeholder {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .placeholder-content {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+    }
+
+    .post-content {
+        padding: 20px;
+    }
+
+    .post-category {
+        display: inline-block;
+        background: #007bff;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+    }
+
+    .post-card h3 {
+        margin: 10px 0;
+        font-size: 1.3rem;
+        line-height: 1.4;
+    }
+
+    .post-card h3 a {
+        color: #333;
+        text-decoration: none;
+    }
+
+    .post-card h3 a:hover {
+        color: #007bff;
+    }
+
+    .post-excerpt {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 10px 0;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 0.85rem;
+        color: #999;
+        margin: 15px 0;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .read-more {
+        display: inline-block;
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .read-more:hover {
+        color: #0056b3;
+    }
+
+    .no-posts {
+        text-align: center;
+        padding: 40px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        color: #999;
+    }
+
+    /* Sidebar */
+    .blog-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .widget {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .widget h3 {
+        font-size: 1.2rem;
+        margin: 0 0 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #007bff;
+    }
+
+    .categories-list,
+    .recent-posts-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .categories-list li,
+    .recent-posts-list li {
+        margin-bottom: 8px;
+    }
+
+    .categories-list a,
+    .recent-posts-list a {
+        color: #666;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .categories-list a:hover,
+    .recent-posts-list a:hover {
+        color: #007bff;
+    }
+
+    .categories-list a.active {
+        color: #007bff;
+        font-weight: 600;
+    }
+
+    .recent-posts-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .recent-posts-list .date {
+        font-size: 0.8rem;
+        color: #999;
+        flex-shrink: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .blog-content {
+            grid-template-columns: 1fr;
+        }
+
+        .posts-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .blog-header h1 {
+            font-size: 1.8rem;
+        }
+
+        .blog-sidebar {
+            order: -1;
+        }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,431 @@
+{% extends "cms/base.html" %}
+
+{% block title %}Admissions - AVN - Adarsh Vidya Niketan | Mahendranagar, Nepal{% endblock %}
+{% block meta_description %}Apply for admission to AVN - Adarsh Vidya Niketan Higher Secondary School, Mahendranagar, Nepal. Learn about our admission process, requirements, and how to apply.{% endblock %}
+
+{% block content %}
+<style>
+    .page-header {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 100px 0 80px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .page-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    }
+
+    .page-header .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .page-header h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 52px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .page-header p {
+        font-size: 20px;
+        opacity: 0.95;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .admissions-content {
+        padding: 80px 0;
+    }
+
+    .info-card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        border-left: 5px solid var(--primary);
+    }
+
+    .info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .info-card h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 25px;
+    }
+
+    .info-card h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--dark);
+        margin-top: 25px;
+        margin-bottom: 15px;
+    }
+
+    .info-card ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .info-card ul li {
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        align-items: start;
+        gap: 12px;
+    }
+
+    .info-card ul li:last-child {
+        border-bottom: none;
+    }
+
+    .info-card ul li i {
+        color: var(--primary);
+        margin-top: 3px;
+        font-size: 18px;
+    }
+
+    .process-step {
+        text-align: center;
+        padding: 30px 20px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+
+    .process-step:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .process-number {
+        width: 70px;
+        height: 70px;
+        background: var(--gradient-primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: 800;
+        margin: 0 auto 20px;
+        font-family: 'Poppins', sans-serif;
+        box-shadow: 0 10px 30px rgba(0, 82, 204, 0.3);
+    }
+
+    .process-step h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: var(--dark);
+    }
+
+    .process-step p {
+        color: #666;
+        line-height: 1.7;
+    }
+
+    .cta-section {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        margin-top: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    }
+
+    .cta-section .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .cta-section h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-section p {
+        font-size: 20px;
+        margin-bottom: 40px;
+        opacity: 0.95;
+    }
+
+    .apply-btn {
+        background: white;
+        color: var(--primary);
+        padding: 18px 50px;
+        border-radius: 35px;
+        font-size: 18px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .apply-btn:hover {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        color: var(--primary);
+    }
+
+    .apply-btn i {
+        transition: transform 0.3s ease;
+    }
+
+    .apply-btn:hover i {
+        transform: translateX(5px);
+    }
+
+    .highlight-box {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+        border-left: 5px solid var(--secondary);
+        padding: 25px;
+        border-radius: 12px;
+        margin: 30px 0;
+    }
+
+    .highlight-box i {
+        color: var(--secondary);
+        font-size: 24px;
+        margin-right: 12px;
+    }
+
+    .highlight-box strong {
+        color: #856404;
+        font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+        .page-header h1 {
+            font-size: 36px;
+        }
+
+        .cta-section h2 {
+            font-size: 32px;
+        }
+    }
+</style>
+
+<section class="page-header" data-aos="fade-down">
+    <div class="container">
+        <h1><i class="fas fa-user-graduate"></i> Admissions</h1>
+        <p>Join AVN - Adarsh Vidya Niketan and start your journey to excellence. We welcome students who are eager to learn, grow, and make a difference.</p>
+    </div>
+</section>
+
+<section class="admissions-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="info-card" data-aos="fade-up">
+                    <h2><i class="fas fa-clipboard-list"></i> Admission Requirements</h2>
+                    <p>To apply for admission to AVN - Adarsh Vidya Niketan, students must meet the following requirements:</p>
+                    
+                    <ul>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Age Requirement:</strong> Students must meet the age criteria for the grade they are applying to as per Nepal government guidelines.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Previous Academic Records:</strong> Transcripts or report cards from the previous school (if applicable).</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Birth Certificate:</strong> Original birth certificate issued by local authority.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Passport-sized Photos:</strong> Recent photographs of the student (4 copies).</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Parent/Guardian ID:</strong> Valid identification of parent or guardian.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Transfer Certificate & Other Documents:</strong> TC from previous school (for students transferring from other schools), IMEIS transfer.</span>
+                        </li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Note:</strong> Admission is subject to availability of seats and successful completion of the application process.
+                    </div>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+                    <h2><i class="fas fa-calendar-alt"></i> Important Dates</h2>
+                    
+                    <h3>Academic Year {{ "now"|date:"Y" }}-{{ "now"|date:"Y"|add:1 }}</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-calendar-day"></i>
+                            <span><strong>Application Opens:</strong> Baisakh 1 (Mid-April)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-calendar-day"></i>
+                            <span><strong>Application Deadline:</strong> Jestha 30 (Mid-June)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-calendar-day"></i>
+                            <span><strong>Entrance Examination:</strong> Asadh 1-15 (Mid-June to Early July)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-calendar-day"></i>
+                            <span><strong>Results Announcement:</strong> Asadh 20 (Early July)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-calendar-day"></i>
+                            <span><strong>Academic Year Begins:</strong> Shrawan 1 (Mid-July)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="200">
+                    <h2><i class="fas fa-rupee-sign"></i> Fee Structure</h2>
+                    <p>Our fee structure is competitive and designed to provide value for quality education. Please contact our admissions office for detailed fee information for specific grades.</p>
+                    
+                    <ul>
+                        <li>
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span><strong>Admission Fee:</strong> One-time fee payable at the time of admission</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span><strong>Tuition Fee:</strong> Monthly or quarterly installments available</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span><strong>Additional Fees:</strong> Laboratory, library, sports, and activity fees</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span><strong>Uniform & Books:</strong> Separate charges apply</span>
+                        </li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <i class="fas fa-award"></i>
+                        <strong>Scholarships Available:</strong> We offer merit-based and need-based scholarships for deserving students. Contact us for more information.
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="info-card" data-aos="fade-up">
+                    <h2><i class="fas fa-phone-alt"></i> Contact Admissions</h2>
+                    {% if config.phone %}
+                    <p><i class="fas fa-phone text-primary"></i> <strong>Phone:</strong><br>{{ config.phone }}</p>
+                    {% endif %}
+                    {% if config.email %}
+                    <p><i class="fas fa-envelope text-primary"></i> <strong>Email:</strong><br>{{ config.email }}</p>
+                    {% endif %}
+                    {% if config.whatsapp_number %}
+                    <p><i class="fab fa-whatsapp text-success"></i> <strong>WhatsApp:</strong><br>{{ config.whatsapp_number }}</p>
+                    {% endif %}
+                    <p><i class="fas fa-map-marker-alt text-danger"></i> <strong>Address:</strong><br>{{ config.address|default:"Mahendranagar, Nepal" }}</p>
+                    
+                    <a href="/admissions/apply/" class="apply-btn btn-animated" style="width: 100%; justify-content: center; margin-top: 20px;">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                    </a>
+                </div>
+
+                <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+                    <h2><i class="fas fa-clock"></i> Office Hours</h2>
+                    <p><strong>Sunday - Friday:</strong><br>7:00 AM - 4:00 PM</p>
+                    <p><strong>Saturday:</strong><br>Closed</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-12">
+                <h2 class="section-title" data-aos="fade-up">Admission Process</h2>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h3>Submit Application</h3>
+                    <p>Fill out and submit the online application form with all required documents.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h3>Entrance Test</h3>
+                    <p>Appear for the entrance examination on the scheduled date.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h3>Interview</h3>
+                    <p>Attend the personal interview with parents/guardians.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h3>Enrollment</h3>
+                    <p>Complete the enrollment process and pay admission fees.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container" data-aos="zoom-in">
+        <h2>Ready to Join AVN?</h2>
+        <p>Take the first step towards a brighter future. Apply now and become part of the AVN family.</p>
+        <a href="/admissions/apply/" class="apply-btn btn-animated">
+            <i class="fas fa-rocket"></i> Start Your Application
+        </a>
+    </div>
+</section>
+
+{% endblock %}

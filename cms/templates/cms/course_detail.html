@@ -1,0 +1,523 @@
+{% extends "cms/base.html" %}
+{% load static %}
+
+{% block title %}{{ course.name }} - Course Details - AVN Adarsh Vidya Niketan{% endblock %}
+{% block meta_description %}{{ course.name }} - {{ course.description|striptags|truncatechars:150 }} at AVN Adarsh Vidya Niketan. Course code: {{ course.code }}{% endblock %}
+
+{% block extra_head %}
+<!-- Structured Data for Courses -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "{{ course.name|escapejs }}",
+  "description": "{{ course.description|striptags|escapejs }}",
+  "provider": {
+    "@type": "EducationalOrganization",
+    "name": "AVN - Adarsh Vidya Niketan",
+    "sameAs": "{{ request.scheme }}://{{ request.get_host }}"
+  },
+  "courseCode": "{{ course.code|escapejs }}",
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "Full-time",
+    "educationalLevel": "{{ course.get_level_display|escapejs }}",
+    "location": "Mahendranagar, Nepal"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<style>
+    .course-detail-page {
+        min-height: 600px;
+        padding: 60px 0;
+        background: #f5f7fa;
+    }
+
+    .course-detail-header {
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        color: white;
+        padding: 60px 0;
+        margin-bottom: 60px;
+    }
+
+    .breadcrumb {
+        margin-bottom: 20px;
+        font-size: 0.95em;
+        opacity: 0.9;
+    }
+
+    .breadcrumb a {
+        color: white;
+        text-decoration: none;
+        margin: 0 8px;
+    }
+
+    .breadcrumb a:hover {
+        text-decoration: underline;
+    }
+
+    .course-detail-header h1 {
+        font-size: 2.8em;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+
+    .course-detail-code {
+        font-size: 1.1em;
+        opacity: 0.9;
+        margin-bottom: 20px;
+    }
+
+    .course-detail-meta {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .course-detail-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .course-detail-meta-item i {
+        font-size: 1.3em;
+    }
+
+    .course-detail-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 40px;
+    }
+
+    .course-description-section {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+        color: #0052cc;
+        font-size: 1.8em;
+        font-weight: 700;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #0052cc;
+    }
+
+    .section-subtitle {
+        color: #0052cc;
+        font-size: 1.3em;
+        font-weight: 700;
+        margin-top: 30px;
+        margin-bottom: 15px;
+    }
+
+    .course-description-section p {
+        color: #555;
+        font-size: 1.05em;
+        line-height: 1.8;
+        margin-bottom: 15px;
+    }
+
+    .course-description-section ul,
+    .course-description-section ol {
+        margin: 20px 0 20px 25px;
+        color: #555;
+        line-height: 1.8;
+    }
+
+    .course-description-section li {
+        margin-bottom: 12px;
+        font-size: 1.05em;
+    }
+
+    .course-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .sidebar-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .sidebar-card-title {
+        color: #0052cc;
+        font-size: 1.3em;
+        font-weight: 700;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .sidebar-card-title i {
+        color: #0052cc;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .info-row:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: #999;
+        font-weight: 600;
+        font-size: 0.95em;
+    }
+
+    .info-value {
+        color: #0052cc;
+        font-weight: 700;
+        font-size: 1.05em;
+    }
+
+    .teacher-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 15px;
+    }
+
+    .teacher-name {
+        color: #0052cc;
+        font-weight: 700;
+        font-size: 1.1em;
+        margin-bottom: 5px;
+    }
+
+    .teacher-title {
+        color: #999;
+        font-size: 0.9em;
+    }
+
+    .cta-buttons {
+        display: grid;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .btn {
+        padding: 15px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        text-align: center;
+        display: inline-block;
+    }
+
+    .btn-primary {
+        background: #0052cc;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #0041a3;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 82, 204, 0.3);
+    }
+
+    .btn-secondary {
+        background: white;
+        color: #0052cc;
+        border: 2px solid #0052cc;
+    }
+
+    .btn-secondary:hover {
+        background: #f0f4ff;
+        transform: translateY(-2px);
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+        gap: 12px;
+    }
+
+    .back-link i {
+        font-size: 1.1em;
+    }
+
+    .curriculum-section {
+        margin-top: 20px;
+    }
+
+    .curriculum-link {
+        display: inline-block;
+        background: #f0f4ff;
+        padding: 10px 20px;
+        border-radius: 6px;
+        color: #0052cc;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .curriculum-link:hover {
+        background: #e3f2fd;
+        transform: translateX(3px);
+    }
+
+    .curriculum-link i {
+        margin-right: 8px;
+    }
+
+    @media (max-width: 768px) {
+        .course-detail-header {
+            padding: 40px 0;
+        }
+
+        .course-detail-header h1 {
+            font-size: 2em;
+        }
+
+        .course-detail-meta {
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .course-detail-content {
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        .course-description-section,
+        .sidebar-card {
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+        }
+
+        .cta-buttons {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<section class="course-detail-header">
+    <div class="container">
+        <a href="/courses/" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to Courses
+        </a>
+        
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <a href="/courses/">Courses</a>
+            <span>/</span>
+            <span>{{ course.name }}</span>
+        </div>
+
+        <h1>{{ course.name }}</h1>
+        <div class="course-detail-code">
+            <strong>Course Code:</strong> {{ course.code }}
+        </div>
+
+        <div class="course-detail-meta">
+            <div class="course-detail-meta-item">
+                <i class="fas fa-layer-group"></i>
+                <span>
+                    {% if course.level == 'primary' %}
+                        Primary Level
+                    {% elif course.level == 'secondary' %}
+                        Secondary Level
+                    {% elif course.level == 'higher_secondary' %}
+                        Higher Secondary Level
+                    {% elif course.level == 'senior' %}
+                        Senior Secondary Level
+                    {% else %}
+                        {{ course.get_level_display }}
+                    {% endif %}
+                </span>
+            </div>
+            <div class="course-detail-meta-item">
+                <i class="fas fa-users"></i>
+                <span>Maximum {{ course.max_students }} Students</span>
+            </div>
+            {% if course.start_date %}
+            <div class="course-detail-meta-item">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Started {{ course.start_date|date:"F Y" }}</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="course-detail-page">
+    <div class="container">
+        <div class="course-detail-content">
+            <!-- Main Content -->
+            <div class="course-description-section">
+                {% if course.description %}
+                <div class="section-subtitle">About This Course</div>
+                <p>{{ course.description }}</p>
+                {% endif %}
+
+                {% if course.overview %}
+                <div class="section-subtitle">Course Overview</div>
+                {{ course.overview|safe }}
+                {% endif %}
+
+                <!-- Default Content if empty -->
+                {% if not course.overview and not course.description %}
+                <div class="section-subtitle">Course Overview</div>
+                <p>
+                    This is a comprehensive course designed to provide students with a deep understanding of the subject matter.
+                    Through a combination of theoretical knowledge and practical applications, students will develop critical thinking
+                    and problem-solving skills.
+                </p>
+
+                <div class="section-subtitle">Learning Outcomes</div>
+                <ul>
+                    <li>Understand fundamental concepts and principles</li>
+                    <li>Apply knowledge to real-world scenarios</li>
+                    <li>Develop analytical and critical thinking skills</li>
+                    <li>Collaborate effectively with peers</li>
+                    <li>Communicate ideas clearly and professionally</li>
+                </ul>
+
+                <div class="section-subtitle">Course Structure</div>
+                <p>
+                    The course is divided into carefully planned modules, each building upon previous knowledge. 
+                    Classes are conducted through a mix of lectures, discussions, practical work, and assessments.
+                </p>
+
+                <div class="section-subtitle">Prerequisites</div>
+                <p>
+                    Students should have completed the previous level or have equivalent knowledge in the subject area.
+                </p>
+
+                <div class="section-subtitle">Assessment Methods</div>
+                <ul>
+                    <li>Regular quizzes and assignments (30%)</li>
+                    <li>Mid-term examination (30%)</li>
+                    <li>Final examination (40%)</li>
+                </ul>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="course-sidebar">
+                <!-- Instructor Card -->
+                {% if course.teacher %}
+                <div class="sidebar-card">
+                    <div class="sidebar-card-title">
+                        <i class="fas fa-chalkboard-user"></i>
+                        Course Instructor
+                    </div>
+                    <div class="teacher-card">
+                        <div class="teacher-name">{{ course.teacher.name }}</div>
+                        <div class="teacher-title">{{ course.teacher.designation }}</div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Course Details Card -->
+                <div class="sidebar-card">
+                    <div class="sidebar-card-title">
+                        <i class="fas fa-info-circle"></i>
+                        Course Details
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Course Code</span>
+                        <span class="info-value">{{ course.code }}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Level</span>
+                        <span class="info-value">
+                            {% if course.level == 'primary' %}
+                                Primary
+                            {% elif course.level == 'secondary' %}
+                                Secondary
+                            {% elif course.level == 'higher_secondary' %}
+                                Higher Secondary
+                            {% elif course.level == 'senior' %}
+                                Senior Secondary
+                            {% else %}
+                                {{ course.get_level_display }}
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Max Students</span>
+                        <span class="info-value">{{ course.max_students }}</span>
+                    </div>
+
+                    {% if course.start_date %}
+                    <div class="info-row">
+                        <span class="info-label">Start Date</span>
+                        <span class="info-value">{{ course.start_date|date:"M d, Y" }}</span>
+                    </div>
+                    {% endif %}
+
+                    {% if course.end_date %}
+                    <div class="info-row">
+                        <span class="info-label">End Date</span>
+                        <span class="info-value">{{ course.end_date|date:"M d, Y" }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Curriculum Card -->
+                {% if course.curriculum_file %}
+                <div class="sidebar-card">
+                    <div class="sidebar-card-title">
+                        <i class="fas fa-file-pdf"></i>
+                        Curriculum
+                    </div>
+                    <a href="{{ course.curriculum_file.url }}" class="curriculum-link" download>
+                        <i class="fas fa-download"></i> Download Curriculum
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- CTA Buttons -->
+                <div class="cta-buttons">
+                    <a href="/admissions/apply/" class="btn btn-primary">
+                        <i class="fas fa-pen"></i> Apply Now
+                    </a>
+                    <a href="/contact/" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

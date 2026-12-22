@@ -1,0 +1,151 @@
+/* =========================================
+   CUSTOM FILE UPLOAD - PREVIEW & JS ENHANCED
+   ========================================= */
+
+/* Wrapper */
+.admin-upload-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 0.5rem;
+    transition: all 0.2s;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.admin-upload-wrapper:hover {
+    border-color: #3b82f6;
+    background-color: #eff6ff;
+}
+
+.admin-upload-wrapper.error {
+    border-color: #ef4444 !important;
+    /* Red for error */
+    background-color: #fef2f2 !important;
+}
+
+/* The actual input - Invisible but covers the whole area for clicking */
+.admin-upload-wrapper input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Info Box */
+.admin-upload-info {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    /* Let clicks pass to input */
+    padding: 1rem;
+}
+
+/* Preview Container */
+.upload-preview-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* Preview Image */
+.upload-preview-img {
+    max-height: 200px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 0.375rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0.5rem;
+}
+
+.upload-preview-img.hidden {
+    display: none;
+}
+
+/* Placeholder Icon & Text */
+.upload-placeholder-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #64748b;
+    /* slate-500 */
+}
+
+.upload-placeholder-icon.hidden {
+    display: none;
+}
+
+.upload-placeholder-icon svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0.5rem;
+}
+
+.upload-helper-text {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #334155;
+    /* slate-700 */
+}
+
+.upload-limits {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    /* slate-400 */
+    margin-top: 0.25rem;
+}
+
+/* File Details (Filename, Size) */
+.upload-file-details {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    color: #475569;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    z-index: 11;
+    /* Above input if positioned bottom */
+    text-align: center;
+}
+
+.upload-file-details.hidden {
+    display: none;
+}
+
+.file-name {
+    font-weight: 600;
+    display: block;
+}
+
+.file-meta {
+    color: #64748b;
+}
+
+/* Existing styles clean-up */
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    border: 1px solid #94a3b8 !important;
+    background-color: #f8fafc !important;
+    border-radius: 0.375rem !important;
+    padding: 0.625rem 0.75rem !important;
+}

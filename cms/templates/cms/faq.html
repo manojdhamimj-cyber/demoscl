@@ -1,0 +1,243 @@
+{% extends "cms/base.html" %}
+
+{% block title %}FAQ - AVN Adarsh Vidya Niketan | Frequently Asked Questions{% endblock %}
+{% block meta_description %}Find answers to frequently asked questions about AVN Adarsh Vidya Niketan school, admissions, courses, and facilities.{% endblock %}
+
+{% block content %}
+<style>
+    .faq-page {
+        min-height: 600px;
+        padding: 80px 0;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+
+    .faq-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .faq-header h1 {
+        color: #0052cc;
+        font-size: 2.8em;
+        margin-bottom: 15px;
+        font-weight: 800;
+    }
+
+    .faq-header p {
+        color: #555;
+        font-size: 1.1em;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .faq-container {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .faq-category {
+        background: white;
+        border-radius: 10px;
+        padding: 30px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-category-title {
+        color: #0052cc;
+        font-size: 1.6em;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #0052cc;
+        font-weight: 700;
+    }
+
+    .faq-item {
+        margin-bottom: 20px;
+        border-left: 4px solid #ffa500;
+        padding-left: 20px;
+    }
+
+    .faq-question {
+        cursor: pointer;
+        color: #0052cc;
+        font-weight: 700;
+        font-size: 1.1em;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        background: #f8f9fa;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        user-select: none;
+    }
+
+    .faq-question:hover {
+        background: #e8f0fe;
+        transform: translateX(5px);
+    }
+
+    .faq-question i {
+        color: #ffa500;
+        transition: transform 0.3s ease;
+        font-size: 1.3em;
+    }
+
+    .faq-question.active i {
+        transform: rotate(180deg);
+    }
+
+    .faq-answer {
+        color: #555;
+        padding: 20px 15px;
+        line-height: 1.8;
+        display: none;
+        background: #fafafa;
+        border-radius: 5px;
+        margin-top: 10px;
+        text-align: justify;
+    }
+
+    .faq-answer.active {
+        display: block;
+        animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            max-height: 0;
+        }
+        to {
+            opacity: 1;
+            max-height: 500px;
+        }
+    }
+
+    .no-faq {
+        text-align: center;
+        padding: 60px 20px;
+        color: #999;
+    }
+
+    .no-faq i {
+        font-size: 3em;
+        color: #ddd;
+        margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+        .faq-page {
+            padding: 40px 0;
+        }
+
+        .faq-header h1 {
+            font-size: 2em;
+        }
+
+        .faq-category {
+            padding: 20px;
+        }
+
+        .faq-question {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .faq-question i {
+            margin-top: 10px;
+            align-self: flex-end;
+        }
+    }
+</style>
+
+<section class="faq-page">
+    <div class="container">
+        <div class="faq-header" data-aos="fade-up">
+            <h1>Frequently Asked Questions</h1>
+            <p>Find answers to common questions about AVN - Adarsh Vidya Niketan</p>
+        </div>
+
+        <div class="faq-container">
+            {% if faqs %}
+                {% regroup faqs by category as faq_list %}
+                
+                {% for category_group in faq_list %}
+                    <div class="faq-category" data-aos="fade-up">
+                        <h2 class="faq-category-title">
+                            <i class="fas fa-folder-open"></i> 
+                            {% if category_group.grouper == 'admissions' %}
+                                Admissions
+                            {% elif category_group.grouper == 'academics' %}
+                                Academics
+                            {% elif category_group.grouper == 'facilities' %}
+                                Facilities
+                            {% elif category_group.grouper == 'general' %}
+                                General
+                            {% else %}
+                                {{ category_group.grouper|title }}
+                            {% endif %}
+                        </h2>
+
+                        {% for faq in category_group.list %}
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFAQ(this)">
+                                    <span>{{ faq.question }}</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    {{ faq.answer|safe }}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="faq-category">
+                    <div class="no-faq">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No FAQs Available</h3>
+                        <p>Check back soon for frequently asked questions.</p>
+                        <p>In the meantime, feel free to <a href="{% url 'contact' %}" style="color: #0052cc; font-weight: 600;">contact us</a> with any queries.</p>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section" data-aos="fade-up" style="margin-top: 60px; text-align: center;">
+            <h3 style="color: #0052cc; margin-bottom: 20px; font-size: 1.5em;">Couldn't find your answer?</h3>
+            <p style="color: #555; margin-bottom: 20px; font-size: 1.1em;">Get in touch with us for more information</p>
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-lg" style="display: inline-block; padding: 12px 35px; background: #0052cc; color: white; text-decoration: none; border-radius: 30px; font-weight: 600; transition: all 0.3s ease;">
+                <i class="fas fa-envelope"></i> Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    function toggleFAQ(element) {
+        // Close all other FAQs
+        const allQuestions = document.querySelectorAll('.faq-question');
+        const allAnswers = document.querySelectorAll('.faq-answer');
+        
+        allQuestions.forEach(q => {
+            if (q !== element) {
+                q.classList.remove('active');
+            }
+        });
+        
+        allAnswers.forEach(a => {
+            if (a !== element.nextElementSibling) {
+                a.classList.remove('active');
+            }
+        });
+
+        // Toggle current FAQ
+        element.classList.toggle('active');
+        element.nextElementSibling.classList.toggle('active');
+    }
+</script>
+
+{% endblock %}

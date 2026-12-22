@@ -1,0 +1,373 @@
+{% extends "cms/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="event-calendar-container">
+    <div class="calendar-header">
+        <h1>📅 Event Calendar</h1>
+        <p>View all school events in calendar format</p>
+    </div>
+
+    <div class="calendar-content">
+        <!-- Event List Grouped by Month -->
+        <div class="event-timeline">
+            {% regroup events by start_date.month as events_by_month %}
+            {% for month_group in events_by_month %}
+                <div class="month-group">
+                    <h2 class="month-title">
+                        {% include "cms/snippets/get_month_name.html" with month=month_group.grouper %}
+                    </h2>
+                    
+                    <div class="events-timeline-list">
+                        {% for event in month_group.list %}
+                            <div class="timeline-event">
+                                <div class="event-date-circle">
+                                    <span class="date-day">{{ event.start_date|date:"d" }}</span>
+                                    <span class="date-year">{{ event.start_date|date:"y" }}</span>
+                                </div>
+                                
+                                <div class="timeline-content">
+                                    <h3>
+                                        <a href="{% url 'event_detail' event.slug %}">{{ event.title }}</a>
+                                    </h3>
+                                    <p class="event-meta">
+                                        <span class="type-badge">{{ event.get_event_type_display }}</span>
+                                        <span class="time">⏰ {{ event.start_date|time:"H:i" }}</span>
+                                        {% if event.location %}
+                                            <span class="location">📍 {{ event.location }}</span>
+                                        {% endif %}
+                                    </p>
+                                    {% if event.description %}
+                                        <p class="event-excerpt">
+                                            {{ event.description|truncatewords:20 }}
+                                        </p>
+                                    {% endif %}
+                                    <a href="{% url 'event_detail' event.slug %}" class="read-more">View Details →</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% empty %}
+                <p class="no-events">No events scheduled.</p>
+            {% endfor %}
+        </div>
+
+        <!-- Event Categories Legend -->
+        <div class="calendar-legend">
+            <h3>Event Categories</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="badge academic">Academic</span>
+                </div>
+                <div class="legend-item">
+                    <span class="badge sports">Sports</span>
+                </div>
+                <div class="legend-item">
+                    <span class="badge cultural">Cultural</span>
+                </div>
+                <div class="legend-item">
+                    <span class="badge administrative">Administrative</span>
+                </div>
+                <div class="legend-item">
+                    <span class="badge holiday">Holiday</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="calendar-footer">
+        <a href="{% url 'event_list' %}" class="btn btn-secondary">← Back to Events</a>
+        <a href="{% url 'home' %}" class="btn btn-primary">Home</a>
+    </div>
+</div>
+
+<style>
+    .event-calendar-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 20px;
+    }
+
+    .calendar-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .calendar-header h1 {
+        font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .calendar-header p {
+        font-size: 1.1rem;
+        color: #666;
+    }
+
+    .calendar-content {
+        display: grid;
+        grid-template-columns: 1fr 250px;
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+
+    .event-timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .month-group {
+        background: white;
+        border-radius: 8px;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .month-title {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px 20px;
+        margin: 0;
+        font-size: 1.3rem;
+    }
+
+    .events-timeline-list {
+        padding: 20px 0;
+        position: relative;
+    }
+
+    .events-timeline-list::before {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #e0e0e0;
+    }
+
+    .timeline-event {
+        display: flex;
+        gap: 20px;
+        padding: 15px 20px;
+        position: relative;
+        align-items: flex-start;
+    }
+
+    .timeline-event:not(:last-child) {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .event-date-circle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 60px;
+        height: 60px;
+        background: #007bff;
+        color: white;
+        border-radius: 50%;
+        font-weight: 600;
+        flex-shrink: 0;
+        z-index: 1;
+        margin-top: 5px;
+    }
+
+    .date-day {
+        font-size: 1.5rem;
+        line-height: 1;
+    }
+
+    .date-year {
+        font-size: 0.75rem;
+        opacity: 0.9;
+    }
+
+    .timeline-content {
+        flex: 1;
+        padding-top: 5px;
+    }
+
+    .timeline-content h3 {
+        margin: 0 0 10px;
+        font-size: 1.2rem;
+    }
+
+    .timeline-content h3 a {
+        color: #333;
+        text-decoration: none;
+    }
+
+    .timeline-content h3 a:hover {
+        color: #007bff;
+    }
+
+    .event-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+    }
+
+    .type-badge {
+        display: inline-block;
+        background: #f0f0f0;
+        color: #333;
+        padding: 2px 8px;
+        border-radius: 12px;
+    }
+
+    .time, .location {
+        color: #666;
+    }
+
+    .event-excerpt {
+        color: #666;
+        margin: 8px 0;
+        font-size: 0.95rem;
+        line-height: 1.4;
+    }
+
+    .read-more {
+        display: inline-block;
+        color: #007bff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .read-more:hover {
+        color: #0056b3;
+    }
+
+    .calendar-legend {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        height: fit-content;
+        position: sticky;
+        top: 20px;
+    }
+
+    .calendar-legend h3 {
+        margin: 0 0 15px;
+        font-size: 1rem;
+    }
+
+    .legend-items {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        color: white;
+        font-weight: 500;
+    }
+
+    .badge.academic {
+        background: #28a745;
+    }
+
+    .badge.sports {
+        background: #dc3545;
+    }
+
+    .badge.cultural {
+        background: #ffc107;
+        color: #333;
+    }
+
+    .badge.administrative {
+        background: #17a2b8;
+    }
+
+    .badge.holiday {
+        background: #667eea;
+    }
+
+    .no-events {
+        text-align: center;
+        color: #999;
+        padding: 40px;
+        font-size: 1.1rem;
+    }
+
+    .calendar-footer {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        padding-top: 20px;
+        border-top: 2px solid #eee;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+        background: #007bff;
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background: #0056b3;
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #545b62;
+    }
+
+    @media (max-width: 768px) {
+        .calendar-content {
+            grid-template-columns: 1fr;
+        }
+
+        .calendar-legend {
+            position: static;
+            order: -1;
+        }
+
+        .calendar-footer {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<!-- Simple month name template - add to cms/templates/cms/snippets/get_month_name.html -->
+<template>
+    {% load i18n %}
+    {% blocktranslate count counter=month %}
+        January
+    {% endblocktranslate %}
+</template>
+{% endblock %}

@@ -1,0 +1,44 @@
+# Core Django
+Django>=4.2,<6.0
+psycopg2-binary
+python-dotenv
+gunicorn
+dj-database-url
+Pillow
+
+# Modern Admin Interface
+django-unfold
+django-import-export
+django-colorfield
+
+# SEO & Meta Tags
+django-meta
+
+# API & DRF
+djangorestframework
+django-cors-headers
+django-filter
+drf-spectacular
+
+# Forms & Validation
+django-crispy-forms
+crispy-bootstrap5
+
+# Content Management
+django-ckeditor
+django-taggit
+
+# Utilities
+python-dateutil
+requests
+python-decouple
+
+openpyxl
+
+# Optional (comment out if not needed)
+# celery
+# redis
+# pytest-django
+# factory-boy
+whitenoise
+pywebpush

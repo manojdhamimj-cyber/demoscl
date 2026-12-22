@@ -1,0 +1,98 @@
+/* Global Input Spacing Fixes */
+input[type="text"], 
+input[type="password"], 
+input[type="email"], 
+input[type="url"], 
+input[type="number"], 
+input[type="tel"], 
+textarea, 
+select,
+.vTextField, 
+.vLargeTextField {
+    padding: 8px 12px !important;
+    margin: 5px 0 !important;
+    border-radius: 6px !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Focus State */
+input:focus, 
+select:focus, 
+textarea:focus {
+    border-color: var(--primary-color, #3b82f6) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
+}
+
+/* Form Row Spacing */
+.form-row {
+    padding: 15px 10px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+.form-row:last-child {
+    border-bottom: none !important;
+}
+
+/* Tabular Inlines (Student Results) */
+.tabular table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    margin-top: 10px;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.tabular thead th {
+    background-color: #f8fafc !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.05em;
+    padding: 12px 15px !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+.tabular tbody td {
+    padding: 12px 15px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    color: #334155;
+}
+
+.tabular tr:last-child td {
+    border-bottom: none !important;
+}
+
+.tabular tr.row1 { background: white !important; }
+.tabular tr.row2 { background: #f8fafc !important; }
+
+.tabular tr:hover td {
+    background-color: #f1f5f9 !important;
+}
+
+/* Badges in Admin */
+.badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.bg-primary { background-color: #dbeafe !important; color: #1e40af !important; }
+
+/* Buttons */
+.submit-row input {
+    margin: 0 5px !important;
+    border-radius: 6px !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px;
+}

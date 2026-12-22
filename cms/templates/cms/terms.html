@@ -1,0 +1,185 @@
+{% extends "cms/base.html" %}
+
+{% block title %}Terms of Service - AVN Adarsh Vidya Niketan{% endblock %}
+{% block meta_description %}Terms of Service for AVN Adarsh Vidya Niketan. Please read our terms carefully before using our website and services.{% endblock %}
+
+{% block content %}
+<style>
+    .legal-page {
+        min-height: 600px;
+        padding: 80px 0;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+
+    .legal-content {
+        background: white;
+        padding: 50px;
+        border-radius: 10px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        line-height: 1.8;
+        color: #333;
+    }
+
+    .legal-content h1 {
+        color: #0052cc;
+        margin-bottom: 30px;
+        font-size: 2.5em;
+        border-bottom: 3px solid #0052cc;
+        padding-bottom: 15px;
+    }
+
+    .legal-content h2 {
+        color: #0052cc;
+        margin-top: 40px;
+        margin-bottom: 20px;
+        font-size: 1.8em;
+    }
+
+    .legal-content h3 {
+        color: #0041a3;
+        margin-top: 25px;
+        margin-bottom: 15px;
+        font-size: 1.3em;
+    }
+
+    .legal-content p {
+        margin-bottom: 15px;
+        text-align: justify;
+    }
+
+    .legal-content ul, .legal-content ol {
+        margin-left: 30px;
+        margin-bottom: 20px;
+    }
+
+    .legal-content li {
+        margin-bottom: 10px;
+    }
+
+    .legal-content strong {
+        color: #0052cc;
+    }
+
+    @media (max-width: 768px) {
+        .legal-page {
+            padding: 40px 0;
+        }
+
+        .legal-content {
+            padding: 30px;
+        }
+
+        .legal-content h1 {
+            font-size: 2em;
+        }
+
+        .legal-content h2 {
+            font-size: 1.5em;
+        }
+    }
+</style>
+
+<section class="legal-page">
+    <div class="container">
+        <div class="legal-content">
+            <h1><i class="fas fa-file-contract"></i> Terms of Service</h1>
+            
+            <p><strong>Last Updated: {% now "F Y" %}</strong></p>
+
+            <h2>1. Acceptance of Terms</h2>
+            <p>
+                By accessing and using the AVN - Adarsh Vidya Niketan website, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.
+            </p>
+
+            <h2>2. Use License</h2>
+            <p>
+                Permission is granted to temporarily download one copy of the materials (information or software) on AVN - Adarsh Vidya Niketan's website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:
+            </p>
+            <ul>
+                <li>Modify or copying the materials</li>
+                <li>Using the materials for any commercial purpose or for any public display</li>
+                <li>Attempting to reverse engineer any software contained on the website</li>
+                <li>Transmitting or storing illegal content through the website</li>
+                <li>Removing any copyright or other proprietary notations from the materials</li>
+                <li>Transferring the materials to another person or "mirroring" the materials on any other server</li>
+            </ul>
+
+            <h2>3. Disclaimer</h2>
+            <p>
+                The materials on AVN - Adarsh Vidya Niketan's website are provided on an 'as is' basis. AVN - Adarsh Vidya Niketan makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
+            </p>
+
+            <h2>4. Limitations</h2>
+            <p>
+                In no event shall AVN - Adarsh Vidya Niketan or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on the website, even if AVN - Adarsh Vidya Niketan or an authorized representative has been notified orally or in writing of the possibility of such damage.
+            </p>
+
+            <h2>5. Accuracy of Materials</h2>
+            <p>
+                The materials appearing on AVN - Adarsh Vidya Niketan's website could include technical, typographical, or photographic errors. AVN - Adarsh Vidya Niketan does not warrant that any of the materials on its website are accurate, complete, or current. AVN - Adarsh Vidya Niketan may make changes to the materials contained on its website at any time without notice.
+            </p>
+
+            <h2>6. Links</h2>
+            <p>
+                AVN - Adarsh Vidya Niketan has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by AVN - Adarsh Vidya Niketan of the site. Use of any such linked website is at the user's own risk.
+            </p>
+
+            <h2>7. Modifications</h2>
+            <p>
+                AVN - Adarsh Vidya Niketan may revise these terms of service for its website at any time without notice. By using this website, you are agreeing to be bound by the then current version of these terms of service.
+            </p>
+
+            <h2>8. Admission Application Terms</h2>
+            <p>
+                By submitting an admission application through our website:
+            </p>
+            <ul>
+                <li>You certify that all information provided is accurate and truthful</li>
+                <li>You understand that false information may result in rejection of your application</li>
+                <li>You authorize the school to contact the information provided for verification</li>
+                <li>You acknowledge that admission is subject to interview and other selection criteria</li>
+                <li>You accept the school's admission decision as final</li>
+            </ul>
+
+            <h2>9. User Conduct</h2>
+            <p>
+                When using our website, you agree not to:
+            </p>
+            <ul>
+                <li>Engage in any conduct that restricts or inhibits anyone's use or enjoyment of the website</li>
+                <li>Post or transmit obscene, offensive, or indecent images, text, or other material</li>
+                <li>Post or transmit material that infringes any patent, trademark, trade secret, copyright, or other proprietary rights</li>
+                <li>Collect or track personal information of others</li>
+                <li>Spam or send unsolicited messages</li>
+                <li>Disrupt the normal flow of dialogue within the website</li>
+            </ul>
+
+            <h2>10. Contact Information</h2>
+            <p>
+                If you have any questions about these Terms of Service, please contact us at:
+            </p>
+            <p>
+                <strong>{{ config.school_name|default:"AVN - Adarsh Vidya Niketan" }}</strong><br>
+                Mahendranagar, Nepal<br>
+                Email: <a href="mailto:{{ config.email }}">{{ config.email }}</a><br>
+                Phone: <a href="tel:{{ config.phone }}">{{ config.phone }}</a>
+            </p>
+
+            <h2>11. Governing Law</h2>
+            <p>
+                These terms and conditions are governed by and construed in accordance with the laws of Nepal, and you irrevocably submit to the exclusive jurisdiction of the courts in that location.
+            </p>
+
+            <h2>12. Entire Agreement</h2>
+            <p>
+                These Terms of Service constitute the entire agreement between you and AVN - Adarsh Vidya Niketan regarding the use of this website and supersede all prior negotiations, representations, or agreements, whether written or oral.
+            </p>
+
+            <p style="margin-top: 50px; text-align: center; color: #666; font-size: 0.9em;">
+                © {% now "Y" %} {{ config.school_name|default:"AVN - Adarsh Vidya Niketan" }}. All rights reserved.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

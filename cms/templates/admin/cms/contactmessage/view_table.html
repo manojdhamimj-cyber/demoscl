@@ -1,0 +1,93 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    .table-container {
+        padding: 20px;
+        background: #fff;
+        overflow-x: auto;
+    }
+    .action-bar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+    .btn-back { background: #6c757d; color: white !important; }
+    .btn-excel { background: #217346; color: white !important; }
+    .btn-csv { background: #0052cc; color: white !important; }
+    
+    .excel-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+    .excel-table th {
+        background: #6f42c1;
+        color: white;
+        padding: 12px 8px;
+        text-align: left;
+        border: 1px solid #5a32a3;
+    }
+    .excel-table td {
+        padding: 10px 8px;
+        border: 1px solid #dee2e6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="table-container">
+    <div class="action-bar">
+        <a href="{% url 'admin:cms_contactmessage_changelist' %}" class="action-btn btn-back">← Back</a>
+        <a href="{% url 'admin:cms_contactmessage_export_excel' %}" class="action-btn btn-excel">📥 Excel</a>
+        <a href="{% url 'admin:cms_contactmessage_export_csv' %}" class="action-btn btn-csv">📥 CSV</a>
+        <span style="margin-left:auto; font-weight:bold;">Total: {{ messages.count }}</span>
+    </div>
+
+    <table class="excel-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Submitted At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for msg in messages %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ msg.name }}</td>
+                <td>{{ msg.email }}</td>
+                <td>{{ msg.phone }}</td>
+                <td>{{ msg.subject }}</td>
+                <td>{{ msg.message }}</td>
+                <td>{{ msg.submitted_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

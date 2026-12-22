@@ -1,0 +1,135 @@
+{% extends "cms/base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header position-relative overflow-hidden" style="background: var(--gradient-primary); padding: 100px 0 80px; color: white;">
+    <!-- Abstract Shapes -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden" style="opacity: 0.1;">
+        <div class="position-absolute" style="top: -10%; left: -5%; width: 400px; height: 400px; background: white; border-radius: 50%; filter: blur(80px);"></div>
+        <div class="position-absolute" style="bottom: -10%; right: -5%; width: 300px; height: 300px; background: white; border-radius: 50%; filter: blur(60px);"></div>
+    </div>
+
+    <div class="container position-relative z-1 text-center">
+        <h1 class="display-4 fw-bold mb-3" data-aos="fade-down">Exam Results Portal</h1>
+        <p class="lead mb-4 opacity-90" data-aos="fade-up" data-aos-delay="100">Find and download your academic results securely.</p>
+        
+        <!-- Premium Search Box -->
+        <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-md-8 col-lg-6">
+                <div class="search-box p-1 bg-white rounded-pill shadow-lg d-flex align-items-center">
+                    <span class="ps-4 text-primary"><i class="fas fa-search"></i></span>
+                    <input type="text" id="batchSearch" class="form-control border-0 bg-transparent shadow-none py-3 ps-3" placeholder="Search by batch, year or level...">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Batches Grid -->
+<section class="py-5 bg-light">
+    <div class="container">
+        {% if batches %}
+        <div class="row g-4" id="batchesList">
+            {% for batch in batches %}
+            <div class="col-md-6 col-lg-4 batch-item" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter 1 100 %}">
+                <div class="card h-100 border-0 shadow-sm hover-card overflow-hidden">
+                    <div class="card-body p-4 d-flex flex-column text-center">
+                        <div class="mb-4">
+                            <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle mx-auto d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-graduation-cap fa-2x"></i>
+                            </div>
+                        </div>
+                        
+                        <h5 class="card-title fw-bold text-dark mb-2">{{ batch.title }}</h5>
+                        
+                        <div class="mb-3">
+                            <span class="badge bg-light text-dark border shadow-sm px-3 py-2 rounded-pill">
+                                {{ batch.get_level_display }}
+                            </span>
+                        </div>
+                        
+                        <p class="text-muted small mb-3">
+                            <i class="far fa-calendar-alt me-1 text-primary"></i> Academic Year: <strong>{{ batch.academic_year }}</strong>
+                        </p>
+                        
+                        {% if batch.description %}
+                        <p class="card-text text-muted small flex-grow-1">{{ batch.description|truncatechars:80 }}</p>
+                        {% else %}
+                        <div class="flex-grow-1"></div>
+                        {% endif %}
+                        
+                        <div class="mt-4">
+                            <a href="{% url 'result_search' batch.slug %}" class="btn btn-primary w-100 rounded-pill shadow-sm py-2">
+                                <i class="fas fa-search me-2"></i>Check Results
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <img src="https://cdni.iconscout.com/illustration/premium/thumb/folder-is-empty-4064360-3363921.png" alt="No Results" style="width: 200px; opacity: 0.8;">
+            <h4 class="text-muted mt-3">No Results Published Yet</h4>
+            <p class="text-muted">New result batches will appear here automatically.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+/* Hover Card Effect */
+.hover-card {
+    transition: all 0.3s ease;
+}
+.hover-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 82, 204, 0.1) !important;
+}
+
+/* Search Box Focus */
+.search-box:focus-within {
+    transform: scale(1.02);
+    box-shadow: 0 10px 40px rgba(0, 82, 204, 0.15) !important;
+    transition: all 0.3s ease;
+}
+
+.search-box input::placeholder {
+    color: #a0aec0;
+    font-size: 0.95rem;
+}
+
+.icon-box {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.hover-card:hover .icon-box {
+    transform: translateY(-5px) scale(1.1) rotate(5deg);
+    background-color: var(--bs-primary) !important;
+    color: white !important;
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+}
+</style>
+
+<script>
+document.getElementById('batchSearch').addEventListener('input', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    const items = document.querySelectorAll('.batch-item');
+    
+    items.forEach(item => {
+        const title = item.querySelector('.card-title').textContent.toLowerCase();
+        const level = item.querySelector('.badge').textContent.toLowerCase();
+        const year = item.querySelector('.fa-calendar-alt').parentElement.textContent.toLowerCase();
+        
+        if (title.includes(searchTerm) || level.includes(searchTerm) || year.includes(searchTerm)) {
+            item.style.display = '';
+            item.classList.remove('aos-animate');
+            setTimeout(() => item.classList.add('aos-animate'), 50);
+        } else {
+            item.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}

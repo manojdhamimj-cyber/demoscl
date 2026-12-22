@@ -1,0 +1,887 @@
+{% extends "cms/base.html" %}
+
+{% block title %}AVN - Adarsh Vidya Niketan | Excellence in Education - Mahendranagar, Nepal{% endblock %}
+{% block meta_description %}Welcome to AVN - Adarsh Vidya Niketan Higher Secondary School, Mahendranagar, Nepal. Excellence in Education with world-class facilities and holistic development{% endblock %}
+
+{% block content %}
+<style>
+    /* ==================== HERO SECTION WITH ANIMATED BACKGROUND ==================== */
+    .hero {
+        position: relative;
+        min-height: 500px; /* Reduced further */
+        color: white;
+        padding: 50px 0 60px; /* Remove vertical centering, use padding to position */
+        overflow: hidden;
+        display: flex;
+        align-items: flex-start; /* Aligns content to top */
+    }
+
+    .hero-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+
+    .hero-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 1.2s ease-in-out;
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .hero-slide.active {
+        opacity: 1;
+        visibility: visible;
+        animation: smoothZoom 7s ease-in-out infinite;
+        z-index: 2;
+    }
+
+    @keyframes smoothZoom {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .hero-slide::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, 
+            rgba(0, 82, 204, 0.35) 0%, 
+            rgba(0, 65, 163, 0.25) 50%, 
+            rgba(0, 42, 107, 0.35) 100%);
+    }
+
+    /* Default gradient when no images */
+    .hero-default-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 50%, #002a6b 100%);
+        z-index: 0;
+    }
+
+    .hero-pattern {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: 
+            radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+            repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255, 255, 255, 0.02) 10px, rgba(255, 255, 255, 0.02) 20px);
+        opacity: 0.6;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .hero .container {
+        position: relative;
+        z-index: 3;
+    }
+
+    .hero-content {
+        max-width: 700px;
+        animation: slideInLeft 1s ease;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        animation: fadeInScale 0.8s ease 0.3s both;
+    }
+
+    .hero-badge i {
+        color: var(--secondary);
+        margin-right: 8px;
+    }
+
+    .hero h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 56px;
+        font-weight: 800;
+        margin-bottom: 25px;
+        line-height: 1.2;
+        animation: slideInLeft 1s ease 0.2s both;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero h1 .highlight {
+        color: var(--secondary);
+        position: relative;
+        display: inline-block;
+    }
+
+    .hero h1 .highlight::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 8px;
+        background: var(--secondary);
+        opacity: 0.3;
+        z-index: -1;
+    }
+
+    .hero p {
+        font-size: 19px;
+        opacity: 0.95;
+        margin-bottom: 35px;
+        line-height: 1.7;
+        animation: slideInLeft 1s ease 0.4s both;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        animation: fadeInScale 1s ease 0.6s both;
+    }
+
+    .btn-primary-hero {
+        background: white;
+        color: #0052cc;
+        padding: 15px 35px;
+        border-radius: 30px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-primary-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(0, 82, 204, 0.2), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .btn-primary-hero:hover::before {
+        left: 100%;
+    }
+
+    .btn-primary-hero:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        color: #0052cc;
+    }
+
+    .btn-primary-hero i {
+        transition: transform 0.3s ease;
+    }
+
+    .btn-primary-hero:hover i {
+        transform: translateX(5px);
+    }
+
+    .btn-secondary-hero {
+        border: 3px solid white;
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 13px 33px;
+        border-radius: 30px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-secondary-hero:hover {
+        background: white;
+        color: #0052cc;
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary-hero i {
+        transition: transform 0.3s ease;
+    }
+
+    .btn-secondary-hero:hover i {
+        transform: rotate(90deg);
+    }
+
+    /* Hero Slide Indicators */
+    .hero-indicators {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 3;
+    }
+
+    .hero-indicator {
+        width: 40px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .hero-indicator.active {
+        background: white;
+        width: 60px;
+    }
+
+    /* ==================== NOTICE SECTION ==================== */
+    .notice-section {
+        background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+        border-left: 6px solid var(--secondary);
+        padding: 25px 30px;
+        margin: -60px 0 60px;
+        border-radius: 12px;
+        position: relative;
+        z-index: 10;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        animation: slideInUp 0.8s ease;
+    }
+
+    .notice-section i {
+        color: var(--secondary);
+        margin-right: 15px;
+        font-size: 24px;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    .notice-section strong {
+        color: #856404;
+        font-size: 18px;
+    }
+
+    /* ==================== FEATURES SECTION ==================== */
+    .features {
+        padding: 80px 0;
+        background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+    }
+
+    .feature-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: var(--gradient-primary);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.4s ease;
+    }
+
+    .feature-card:hover::before {
+        transform: scaleX(1);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 20px 50px rgba(0, 82, 204, 0.15);
+    }
+
+    .feature-icon {
+        width: 90px;
+        height: 90px;
+        background: var(--gradient-primary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        font-size: 40px;
+        color: white;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 30px rgba(0, 82, 204, 0.3);
+    }
+
+    .feature-card:hover .feature-icon {
+        transform: scale(1.1) rotateY(360deg);
+        box-shadow: 0 15px 40px rgba(0, 82, 204, 0.5);
+    }
+
+    .feature-card h3 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        margin-bottom: 15px;
+        color: var(--dark);
+    }
+
+    .feature-card p {
+        color: #666;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* ==================== STATS SECTION ==================== */
+    .stats {
+        background: var(--gradient-primary);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stats::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+            radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+            radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    }
+
+    .stats .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 50px;
+        margin-top: 40px;
+    }
+
+    .stat-item {
+        transition: transform 0.3s ease;
+    }
+
+    .stat-item:hover {
+        transform: translateY(-10px);
+    }
+
+    .stat-icon {
+        font-size: 50px;
+        margin-bottom: 20px;
+        color: var(--secondary);
+        animation: bounce 2s ease-in-out infinite;
+    }
+
+    .stat-number {
+        font-family: 'Poppins', sans-serif;
+        font-size: 56px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-item p {
+        font-size: 18px;
+        opacity: 0.95;
+        font-weight: 500;
+    }
+
+    /* ==================== TESTIMONIALS ==================== */
+    .testimonials {
+        padding: 80px 0;
+        background: white;
+    }
+
+    .testimonial-card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+        position: relative;
+        transition: all 0.4s ease;
+        height: 100%;
+    }
+
+    .testimonial-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: 20px;
+        left: 30px;
+        font-size: 80px;
+        color: var(--primary);
+        opacity: 0.1;
+        font-family: Georgia, serif;
+        line-height: 1;
+    }
+
+    .testimonial-rating {
+        color: var(--secondary);
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .testimonial-text {
+        font-size: 16px;
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 25px;
+        font-style: italic;
+    }
+
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding-top: 20px;
+        border-top: 2px solid #f0f0f0;
+    }
+
+    .testimonial-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .testimonial-avatar-img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 2px solid #f0f0f0;
+    }
+
+    .testimonial-info h4 {
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 5px;
+        font-size: 17px;
+    }
+
+    .testimonial-info p {
+        color: #777;
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero {
+            min-height: 450px;
+            padding: 40px 0 60px; /* Reduced from 80px 0 100px */
+        }
+
+        .hero h1 {
+            font-size: 34px; /* Slightly smaller for better fit */
+        }
+
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-primary-hero,
+        .btn-secondary-hero {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+        }
+
+        .stats-grid {
+            gap: 30px;
+        }
+    }
+</style>
+
+<!-- HERO SECTION WITH ANIMATED BACKGROUNDS -->
+<section class="hero">
+    <div class="hero-background">
+        {% comment %} If hero images exist, show them; otherwise show default gradient {% endcomment %}
+        {% if hero_images %}
+            {% for image in hero_images %}
+            <div class="hero-slide {% if forloop.first %}active{% endif %}" 
+                 style="background-image: url('{{ image.image.url }}');"
+                 role="img" aria-label="Hero Background Slide {{ forloop.counter }}"
+                 data-aos="fade">
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="hero-default-bg" role="presentation"></div>
+        {% endif %}
+        <div class="hero-pattern"></div>
+    </div>
+
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-star" aria-hidden="true"></i>
+                Excellence in Education Since 1989
+            </div>
+            <h1>
+                Welcome to <span class="highlight">AVN</span><br>
+                Adarsh Vidya Niketan
+            </h1>
+            <p>
+                Empowering students with quality education, modern facilities, and holistic development in Mahendranagar, Nepal. Building tomorrow's leaders today.
+            </p>
+            <div class="hero-buttons">
+                <a href="/admissions/apply/" class="btn-primary-hero btn-animated" aria-label="Apply for Admission Now">
+                    Apply Now <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a href="/about/" class="btn-secondary-hero btn-animated" aria-label="Learn More About Us">
+                    <i class="fas fa-info-circle" aria-hidden="true"></i> Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% if hero_images and hero_images|length > 1 %}
+    <div class="hero-indicators" aria-hidden="true">
+        {% for image in hero_images %}
+        <div class="hero-indicator {% if forloop.first %}active{% endif %}" data-slide="{{ forloop.counter0 }}"></div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+
+<!-- NOTICE SECTION -->
+{% if notice %}
+<section class="container">
+    <div class="notice-section" data-aos="fade-up">
+        <i class="fas fa-bullhorn" aria-hidden="true"></i>
+        <strong>{{ notice.title }}</strong>: {{ notice.message|truncatewords:25 }}
+        {% if notice.slug %}
+        <a href="/notices/{{ notice.slug }}/" style="color: #856404; font-weight: 600; margin-left: 10px;" aria-label="Read full notice regarding {{ notice.title }}">
+            Read More <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- FEATURES SECTION -->
+<section class="features" style="padding: 80px 0; background: #fafbfc;">
+    <div class="container">
+        <h2 class="section-title text-center mb-5" data-aos="fade-up" style="font-weight: 700; color: #2c3e50;">Why Choose AVN?</h2>
+        <div class="row g-4 row-cols-xl-5 row-cols-lg-5 row-cols-md-2 row-cols-1">
+            <div class="col" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        🧪
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Well-Equipped Science & Computer Labs</h3>
+                    <p class="text-muted extra-small mb-0">Practical learning connecting classroom concepts with real-world applications.</p>
+                </div>
+            </div>
+            <div class="col" data-aos="fade-up" data-aos-delay="150">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        📚
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Library & Reading Corner</h3>
+                    <p class="text-muted extra-small mb-0">Books, reference materials, and a cozy reading corner for every learner.</p>
+                </div>
+            </div>
+            <div class="col" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        🎨
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Art and Craft Lab</h3>
+                    <p class="text-muted extra-small mb-0">A creative lab that nurtures innovation through art and STEM projects.</p>
+                </div>
+            </div>
+            <div class="col" data-aos="fade-up" data-aos-delay="250">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        👩‍🏫
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Experienced Teachers & Staff</h3>
+                    <p class="text-muted extra-small mb-0">Skilled teachers and supportive staff creating a safe, disciplined environment.</p>
+                </div>
+            </div>
+            <div class="col" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        ⚽
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Sports & Co-curricular</h3>
+                    <p class="text-muted extra-small mb-0">Tournaments, debates, exhibitions, music, dance, and leadership activities.</p>
+                </div>
+            </div>
+            <div class="col" data-aos="fade-up" data-aos-delay="350">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        🌱
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Holistic Student Development</h3>
+                    <p class="text-muted extra-small mb-0">Academics, communication, character building, teamwork, and social responsibility.</p>
+                </div>
+            </div>
+            <div class="col" data-aos="fade-up" data-aos-delay="400">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        💻
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Smart Classroom & Digital Learning</h3>
+                    <p class="text-muted extra-small mb-0">Smart board equipped classroom for interactive, visual, engaging learning.</p>
+                </div>
+            </div>
+            <div class="col" data-aos="fade-up" data-aos-delay="450">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        🛡️
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Safe & Student-Friendly Campus</h3>
+                    <p class="text-muted extra-small mb-0">CCTV monitoring, disciplined supervision, and hygienic campus facilities.</p>
+                </div>
+            </div>
+            <div class="col" data-aos="fade-up" data-aos-delay="500">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        🎓
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Proven Academic Results</h3>
+                    <p class="text-muted extra-small mb-0">30+ years of educational excellence with graduates working across Nepal & abroad.</p>
+                </div>
+            </div>
+            <div class="col" data-aos="fade-up" data-aos-delay="550">
+                <div class="feature-card h-100 p-4 bg-white rounded-4 shadow-sm border border-light transition-all text-center">
+                    <div class="feature-icon mb-3 fs-1 text-primary">
+                        🤝
+                    </div>
+                    <h3 class="fw-bold fs-6 mb-2">Strong Parent-School Partnership</h3>
+                    <p class="text-muted extra-small mb-0">Regular parent meetings, academic progress updates, and counseling support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+{% if testimonials %}
+<section class="testimonials">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-up">What People Say About Us</h2>
+        <div class="row g-4">
+            {% for testimonial in testimonials %}
+            <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= testimonial.rating %}
+                                <i class="fas fa-star"></i>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <p class="testimonial-text">
+                        "{{ testimonial.content }}"
+                    </p>
+                    <div class="testimonial-author">
+                        {% if testimonial.author_image %}
+                            <img src="{{ testimonial.author_image.url }}" alt="{{ testimonial.author_name }}" class="testimonial-avatar-img">
+                        {% else %}
+                            <div class="testimonial-avatar">
+                                {{ testimonial.author_name|first }}
+                            </div>
+                        {% endif %}
+                        <div class="testimonial-info">
+                            <h4>{{ testimonial.author_name }}</h4>
+                            <p>{{ testimonial.author_role }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- STATS SECTION -->
+<section class="stats">
+    <div class="container">
+        <h2 class="section-title" style="color: white;" data-aos="fade-up">Our Achievement</h2>
+        <div class="stats-grid">
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="stat-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="stat-number"><span class="counter" data-target="7000">0</span>+</div>
+                <p>Students Enrolled</p>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="stat-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <div class="stat-number"><span class="counter" data-target="75">0</span>+</div>
+                <p>Expert Teachers</p>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="stat-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div class="stat-number"><span class="counter" data-target="37">0</span>+</div>
+                <p>Years of Excellence</p>
+            </div>
+            <div class="stat-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="stat-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-number"><span class="counter" data-target="95">0</span>%</div>
+                <p>Success Rate</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Hero Slideshow
+    const slides = document.querySelectorAll('.hero-slide');
+    const indicators = document.querySelectorAll('.hero-indicator');
+    let currentSlide = 0;
+
+    // Debug logging
+    console.log('Total hero slides found:', slides.length);
+    slides.forEach((slide, i) => {
+        console.log(`Slide ${i}:`, slide.style.backgroundImage);
+    });
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            if (indicators[i]) indicators[i].classList.remove('active');
+        });
+        
+        if (slides[index]) {
+            slides[index].classList.add('active');
+            console.log(`Showing slide ${index} of ${slides.length}`);
+        }
+        if (indicators[index]) indicators[index].classList.add('active');
+    }
+
+    // Initialize first slide
+    if (slides.length > 0) {
+        showSlide(0);
+    }
+
+    if (slides.length > 1) {
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto advance slides every 7 seconds
+        setInterval(nextSlide, 7000);
+
+        // Click indicators
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+    }
+
+    // Counter Animation
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+
+    const countUp = (counter) => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / speed;
+
+        if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(() => countUp(counter), 1);
+        } else {
+            counter.innerText = target;
+        }
+    };
+
+    // Intersection Observer for counter animation
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                countUp(counter);
+                counterObserver.unobserve(counter);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(counter => counterObserver.observe(counter));
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+
+# Environments
+venv/
+.env
+.env.*
+
+# Django
+staticfiles/
+media/*
+!media/branding/
+!media/gallery/
+!media/hero/
+!media/staff/
+!media/events/
+!media/posts/
+!media/academic_levels/
+!media/testimonials/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+project.zip
+cms.zip
+*.pem

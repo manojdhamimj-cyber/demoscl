@@ -1,0 +1,559 @@
+/* ==============================================
+   AVN Admin Custom Styles for Django Unfold
+   Full System Theme & Dark/Light Mode Compatibility
+   ============================================== */
+
+/* ==============================================
+   1. CORE INPUT & FORM CONTROLS
+   ============================================== */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="url"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+input[type="search"],
+textarea,
+select {
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 14px;
+    background-color: #ffffff;
+    color: #1e293b;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Dark mode inputs */
+html.dark input[type="text"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark input[type="number"],
+html.dark input[type="url"],
+html.dark input[type="tel"],
+html.dark input[type="date"],
+html.dark input[type="datetime-local"],
+html.dark input[type="time"],
+html.dark input[type="search"],
+html.dark textarea,
+html.dark select {
+    background-color: #0f172a !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+}
+
+/* Focus states */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="url"]:focus,
+input[type="tel"]:focus,
+input[type="date"]:focus,
+input[type="datetime-local"]:focus,
+input[type="time"]:focus,
+input[type="search"]:focus,
+textarea:focus,
+select:focus {
+    border-color: #0052cc !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.2) !important;
+}
+
+html.dark input[type="text"]:focus,
+html.dark input[type="email"]:focus,
+html.dark input[type="password"]:focus,
+html.dark input[type="number"]:focus,
+html.dark input[type="url"]:focus,
+html.dark input[type="tel"]:focus,
+html.dark input[type="date"]:focus,
+html.dark input[type="datetime-local"]:focus,
+html.dark input[type="time"]:focus,
+html.dark input[type="search"]:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important;
+}
+
+/* Date picker indicators */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+html.dark input[type="date"]::-webkit-calendar-picker-indicator,
+html.dark input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+html.dark input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.9);
+}
+
+/* Hover state */
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="password"]:hover,
+input[type="number"]:hover,
+input[type="url"]:hover,
+input[type="tel"]:hover,
+input[type="date"]:hover,
+input[type="datetime-local"]:hover,
+input[type="time"]:hover,
+input[type="search"]:hover,
+textarea:hover,
+select:hover {
+    border-color: #94a3b8;
+}
+
+html.dark input[type="text"]:hover,
+html.dark input[type="email"]:hover,
+html.dark input[type="password"]:hover,
+html.dark input[type="number"]:hover,
+html.dark input[type="url"]:hover,
+html.dark input[type="tel"]:hover,
+html.dark input[type="date"]:hover,
+html.dark input[type="datetime-local"]:hover,
+html.dark input[type="time"]:hover,
+html.dark input[type="search"]:hover,
+html.dark textarea:hover,
+html.dark select:hover {
+    border-color: #475569;
+}
+
+/* ==============================================
+   2. FILE UPLOAD & PREVIEWS
+   ============================================== */
+input[type="file"] {
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 16px;
+    background-color: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+html.dark input[type="file"] {
+    border-color: #334155;
+    background-color: #0f172a;
+    color: #cbd5e1;
+}
+
+input[type="file"]:hover {
+    border-color: #0052cc;
+    background-color: #eff6ff;
+}
+
+html.dark input[type="file"]:hover {
+    border-color: #38bdf8;
+    background-color: #1e293b;
+}
+
+.field-image-preview, 
+.readonly-image-preview {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+html.dark .field-image-preview, 
+html.dark .readonly-image-preview {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+/* ==============================================
+   3. LABELS, FORM ROWS & FIELDSETS
+   ============================================== */
+label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+    display: block;
+    font-size: 14px;
+}
+
+html.dark label {
+    color: #f1f5f9;
+}
+
+label.required::after {
+    content: " *";
+    color: #ef4444;
+}
+
+.form-row {
+    margin-bottom: 24px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+html.dark .form-row {
+    background-color: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+fieldset {
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    background-color: #ffffff;
+}
+
+html.dark fieldset {
+    border-color: #334155;
+    background-color: #0f172a;
+}
+
+fieldset legend,
+fieldset h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0052cc;
+    padding: 0 12px;
+}
+
+html.dark fieldset legend,
+html.dark fieldset h2 {
+    color: #38bdf8;
+}
+
+/* Help text */
+.help,
+.helptext {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 6px;
+    font-style: italic;
+    display: block;
+}
+
+html.dark .help,
+html.dark .helptext {
+    color: #94a3b8;
+}
+
+/* ==============================================
+   4. BUTTONS & CHECKBOXES
+   ============================================== */
+.submit-row input[type="submit"],
+button[type="submit"],
+.button,
+.default {
+    background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+    color: white !important;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.3px;
+}
+
+.submit-row input[type="submit"]:hover,
+button[type="submit"]:hover,
+.button:hover {
+    background: linear-gradient(135deg, #0041a3 0%, #002a6b 100%);
+    box-shadow: 0 4px 12px rgba(0, 82, 204, 0.3);
+}
+
+html.dark .submit-row input[type="submit"],
+html.dark button[type="submit"],
+html.dark .button,
+html.dark .default {
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+}
+
+html.dark .submit-row input[type="submit"]:hover,
+html.dark button[type="submit"]:hover,
+html.dark .button:hover {
+    background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #0052cc;
+}
+
+html.dark input[type="checkbox"],
+html.dark input[type="radio"] {
+    accent-color: #38bdf8;
+}
+
+/* ==============================================
+   5. SEARCH BAR & CHANGELIST FILTERS
+   ============================================== */
+#changelist-search input[type="text"],
+#changelist-search input[type="search"],
+#searchbar {
+    height: 40px;
+    border: 1.5px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #1e293b;
+    border-radius: 10px;
+    padding-left: 42px;
+    font-size: 14px;
+    width: 100%;
+}
+
+html.dark #changelist-search input[type="text"],
+html.dark #changelist-search input[type="search"],
+html.dark #searchbar {
+    border-color: #334155;
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+#changelist-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#changelist-search::before {
+    content: 'search';
+    font-family: 'Material Symbols Outlined';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    font-size: 20px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+html.dark #changelist-search::before {
+    color: #94a3b8;
+}
+
+/* Hide Unfold default search submit button */
+#changelist-search button[type="submit"],
+#changelist-search .bg-primary-600 {
+    display: none !important;
+}
+
+/* Sidebar Search */
+aside input[type="text"],
+aside input[type="search"] {
+    height: 38px;
+    border: 1.5px solid #cbd5e1;
+    background-color: #f8fafc;
+    color: #1e293b;
+    border-radius: 10px;
+    padding-left: 38px;
+    font-size: 13px;
+    width: calc(100% - 24px);
+    margin: 12px;
+}
+
+html.dark aside input[type="text"],
+html.dark aside input[type="search"] {
+    border-color: #334155;
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+
+/* ==============================================
+   6. CKEDITOR & MEDIA LIGHTBOX
+   ============================================== */
+.cke_chrome {
+    border: 2px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+html.dark .cke_chrome {
+    border-color: #334155 !important;
+}
+
+.cke_top {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+html.dark .cke_top {
+    background: #1e293b !important;
+    border-bottom-color: #334155 !important;
+}
+
+/* Indicator line */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #0052cc;
+    z-index: 999999;
+}
+
+html.dark body::before {
+    background: #38bdf8;
+}
+
+/* ==============================================
+   7. FULL PAGE BACKGROUND LOGIN LAYOUT & WHITE CARD
+   (Scoped exclusively to body.login so main admin pages are untouched)
+   ============================================== */
+
+/* Ensure login page #page container stretches full viewport & centers card */
+body.login #page {
+    position: relative !important;
+    min-height: 100vh !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Force the right side cover image on login page to stretch full screen */
+body.login #page > div.bg-cover {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 0 !important;
+    max-width: none !important;
+    background-size: cover !important;
+    background-position: center !important;
+    opacity: 0.92 !important; /* Fully visible background image */
+    filter: none !important;
+}
+
+/* Soft overlay backdrop over the image for contrast & readability */
+body.login #page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.40) 0%, rgba(15, 23, 42, 0.25) 100%);
+    pointer-events: none;
+}
+
+/* Make sure top navigation bar (Return to site & theme toggle) sits cleanly on top */
+body.login #page > div.flex.grow > div.absolute {
+    position: absolute !important;
+    top: 24px !important;
+    left: 32px !important;
+    right: 32px !important;
+    z-index: 30 !important;
+}
+
+/* Center container on login page */
+body.login #page > div.flex.grow {
+    position: relative !important;
+    z-index: 10 !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+}
+
+/* Clean Solid White Login Card */
+body.login #login-form,
+body.login #page .sm\:w-96 {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 36px 32px !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05) !important;
+    width: 100% !important;
+    max-width: 420px !important;
+}
+
+/* Card Header & Text Visibility */
+body.login #page h1 span {
+    letter-spacing: 0.3px !important;
+}
+
+body.login #page h1 span.text-font-important-light,
+body.login #page h1 span.dark\:text-font-important-dark {
+    color: #64748b !important;
+    font-size: 13px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    font-weight: 600 !important;
+}
+
+body.login #page h1 span.text-primary-600,
+body.login #page h1 span.dark\:text-primary-500 {
+    color: #0052cc !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+}
+
+/* Field labels inside card */
+body.login #page label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    margin-bottom: 6px !important;
+    color: #1e293b !important;
+}
+
+/* Input fields inside login card */
+body.login #page input[type="text"],
+body.login #page input[type="password"] {
+    height: 44px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    background-color: #f8fafc !important;
+    border: 1.5px solid #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+body.login #page input[type="text"]:focus,
+body.login #page input[type="password"]:focus {
+    background-color: #ffffff !important;
+    border-color: #0052cc !important;
+    box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.2) !important;
+}
+
+/* Submit Button in Login Card */
+body.login #page button[type="submit"] {
+    height: 44px !important;
+    border-radius: 8px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    margin-top: 10px !important;
+    background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px -4px rgba(0, 82, 204, 0.35) !important;
+    transition: all 0.2s ease !important;
+}
+
+body.login #page button[type="submit"]:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 12px 24px -4px rgba(0, 82, 204, 0.45) !important;
+}

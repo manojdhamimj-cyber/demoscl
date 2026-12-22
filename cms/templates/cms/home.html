@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block title %}Home - School Name | Quality Education & Excellence{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Empowering Tomorrow's Leaders</h1>
+            <p class="hero-subtitle">Excellence in education with world-class facilities, dedicated faculty, and
+                holistic student development.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Apply Now</a>
+                <a href="#" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-shape"></div>
+    </div>
+</section>
+
+<!-- Notice Banner -->
+{% if notice %}
+<div class="notice-banner" id="noticeBanner">
+    <div class="container">
+        <div class="notice-content">
+            {% if site_config.school_logo %}
+            <img src="{{ site_config.school_logo.url }}" alt="Logo"
+                style="width: 20px; height: 20px; object-fit: contain; margin-right: 10px;">
+            {% else %}
+            <i class="fas fa-bell"></i>
+            {% endif %}
+            <div class="notice-text">
+                {% if notice.image %}
+                <img src="{{ notice.image.url }}" alt="Notice" class="notice-img">
+                {% endif %}
+                <p><strong>Important Notice:</strong> {{ notice.message }}</p>
+            </div>
+            <button class="notice-close" onclick="closeNotice()"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Principal Message -->
+{% if config.principal_message %}
+<section class="principal-message-section">
+    <div class="container">
+        <div class="principal-card">
+            <div class="principal-icon">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="principal-content">
+                <h3>Message from Principal</h3>
+                <blockquote>{{ config.principal_message }}</blockquote>
+                <p class="principal-name">- Principal, School Name</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Features Section -->
+<section class="features" id="about">
+    <div class="container">
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Quality Curriculum</h3>
+                <p>Comprehensive and modern curriculum designed to develop critical thinking and problem-solving skills.
+                </p>
+            </div>
+            <div class="feature-card" data-aos="fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Expert Faculty</h3>
+                <p>Highly qualified teachers with years of experience dedicated to student success and mentorship.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <h3>Modern Facilities</h3>
+                <p>State-of-the-art laboratories, libraries, sports facilities, and technology-enabled classrooms.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3>Achievements</h3>
+                <p>Consistent excellence in academics and co-curricular activities with national recognition.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>Global Perspective</h3>
+                <p>International collaborations and exchange programs to broaden students' worldview.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Holistic Development</h3>
+                <p>Focus on character development, sports, arts, and social responsibility alongside academics.</p>
+            </div>
+        </div>
+</section>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item" data-target="2500">
+                <h4 class="stat-number">0</h4>
+                <p>Happy Students</p>
+            </div>
+            <div class="stat-item" data-target="150">
+                <h4 class="stat-number">0</h4>
+                <p>Expert Faculty</p>
+            </div>
+            <div class="stat-item" data-target="95">
+                <h4 class="stat-number">0</h4>
+                <p>Success Rate %</p>
+            </div>
+            <div class="stat-item" data-target="25">
+                <h4 class="stat-number">0</h4>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Latest Posts -->
+<section class="latest-posts-section" id="news">
+    <div class="container">
+        <h2 class="section-title">Latest News & Updates</h2>
+        <div class="posts-grid">
+            {% for post in posts %}
+            <article class="post-card" data-aos="fade-up">
+                <div class="post-image">
+                    {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="{{ post.title }}">
+                    {% else %}
+                    <div class="post-placeholder">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="post-content">
+                    <div class="post-meta">
+                        <span class="post-date">
+                            <i class="fas fa-calendar"></i>
+                            {{ post.created_at|date:"M d, Y" }}
+                        </span>
+                    </div>
+                    <h3 class="post-title">{{ post.title }}</h3>
+                    <p class="post-excerpt">{{ post.content|truncatewords:20 }}</p>
+                    <a href="{% url 'post_detail' post.slug %}" class="read-more">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </article>
+            {% empty %}
+            <div class="no-posts">
+                <p>No posts available yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Join Us?</h2>
+            <p>Start your journey towards excellence in education today.</p>
+            <a href="#" class="btn btn-primary btn-lg">Apply for Admissions</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

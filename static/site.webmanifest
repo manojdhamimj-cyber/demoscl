@@ -1,0 +1,26 @@
+{
+    "name": "AVN - Adarsh Vidya Niketan",
+    "short_name": "AVN",
+    "description": "Adarsh Vidya Niketan Higher Secondary School - Excellence in Education, Mahendranagar, Nepal",
+    "id": "/",
+    "scope": "/",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "theme_color": "#0052cc",
+    "background_color": "#ffffff",
+    "icons": [
+        {
+            "src": "/static/android-chrome-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/static/android-chrome-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

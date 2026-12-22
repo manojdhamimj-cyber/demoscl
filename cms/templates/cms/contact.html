@@ -1,0 +1,413 @@
+{% extends "cms/base.html" %}
+
+{% block title %}Contact Us | {{ site_config.school_name }}{% endblock %}
+{% block meta_description %}Get in touch with {{ site_config.school_name }}. Reach out to our Primary or Senior campus for admissions and inquiries.{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .contact-hero {
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        padding: 100px 0 60px;
+        color: white;
+        text-align: center;
+        border-radius: 0 0 50px 50px;
+        margin-bottom: -40px;
+    }
+
+    .contact-hero h1 {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .campus-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-top: 20px;
+    }
+
+    .campus-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: var(--card-shadow);
+        transition: var(--transition);
+        border: 1px solid #f0f3f7;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .campus-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .campus-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+    }
+
+    .primary-campus::before { background: var(--primary); }
+    .secondary-campus::before { background: var(--secondary); }
+
+    .campus-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        margin-bottom: 25px;
+    }
+
+    .primary-campus .campus-icon { background: rgba(0, 82, 204, 0.1); color: var(--primary); }
+    .secondary-campus .campus-icon { background: rgba(255, 152, 0, 0.1); color: var(--secondary); }
+
+    .info-item {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .info-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #555;
+        flex-shrink: 0;
+        transition: var(--transition);
+    }
+
+    .campus-card:hover .info-icon {
+        background: white;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .info-content h6 {
+        margin: 0;
+        font-size: 13px;
+        text-transform: uppercase;
+        color: #999;
+        letter-spacing: 1px;
+    }
+
+    .info-content p {
+        margin: 0;
+        font-weight: 600;
+        color: #2d3436;
+        font-size: 16px;
+    }
+
+    .social-handles {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 1px solid #eee;
+    }
+
+    .campus-social {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        transition: var(--transition);
+        text-decoration: none;
+    }
+
+    .social-fb { background: #1877f2; }
+    .social-tw { background: #1da1f2; }
+    .social-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%); }
+    .social-yt { background: #ff0000; }
+
+    .campus-social:hover {
+        transform: scale(1.1);
+        filter: brightness(1.1);
+    }
+
+    .contact-form-section {
+        background: #f8f9fa;
+        padding: 60px 0 20px 0;
+    }
+
+    .form-wrapper {
+        background: white;
+        border-radius: 30px;
+        padding: 50px;
+        box-shadow: var(--card-shadow);
+    }
+
+    .form-control-custom {
+        border: 2px solid #f1f3f5;
+        padding: 15px 20px;
+        border-radius: 12px;
+        width: 100%;
+        transition: var(--transition);
+        margin-bottom: 20px;
+    }
+
+    .form-control-custom:focus {
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 8px 15px rgba(0, 82, 204, 0.05);
+    }
+
+    .btn-premium {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        border-radius: 12px;
+        font-weight: 700;
+        width: 100%;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .btn-premium:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 82, 204, 0.2);
+    }
+</style>
+
+<!-- HERO -->
+<section class="contact-hero">
+    <div class="container">
+        <h1>Let's Connect</h1>
+        <p class="lead" style="opacity: 0.9;">Choose your campus or send us a general message</p>
+    </div>
+</section>
+
+<!-- CAMPUSES -->
+<section style="padding: 80px 0;">
+    <div class="container">
+        <div class="campus-grid">
+            <!-- PRIMARY CAMPUS -->
+            <div class="campus-card primary-campus" data-aos="fade-up">
+                <div class="campus-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 style="font-weight: 800; margin-bottom: 30px; color: var(--primary);">{{ config.location_1_name }}</h3>
+                
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="info-content">
+                        <h6>Address</h6>
+                        <p>{{ config.address }}</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div class="info-content">
+                        <h6>Call Us</h6>
+                        <p><a href="tel:{{ config.phone }}" style="color: inherit; text-decoration: none;">{{ config.phone }}</a></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-content">
+                        <h6>Email Us</h6>
+                        <p><a href="mailto:{{ config.email }}" style="color: inherit; text-decoration: none;">{{ config.email }}</a></p>
+                    </div>
+                </div>
+
+                <!-- Primary Social Handles -->
+                <div class="social-handles">
+                    {% if config.facebook_url %}
+                    <a href="{{ config.facebook_url }}" class="campus-social social-fb" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    {% endif %}
+                    {% if config.twitter_url %}
+                    <a href="{{ config.twitter_url }}" class="campus-social social-tw" target="_blank"><i class="fab fa-twitter"></i></a>
+                    {% endif %}
+                    {% if config.instagram_url %}
+                    <a href="{{ config.instagram_url }}" class="campus-social social-ig" target="_blank"><i class="fab fa-instagram"></i></a>
+                    {% endif %}
+                    {% if config.youtube_url %}
+                    <a href="{{ config.youtube_url }}" class="campus-social social-yt" target="_blank"><i class="fab fa-youtube"></i></a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- SECONDARY CAMPUS -->
+            <div class="campus-card secondary-campus" data-aos="fade-up" data-aos-delay="100">
+                <div class="campus-icon">
+                    <i class="fas fa-school"></i>
+                </div>
+                <h3 style="font-weight: 800; margin-bottom: 30px; color: var(--secondary);">{{ config.location_2_name }}</h3>
+                
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="info-content">
+                        <h6>Address</h6>
+                        <p>{{ config.address_2 }}</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div class="info-content">
+                        <h6>Call Us</h6>
+                        <p><a href="tel:{{ config.phone_2 }}" style="color: inherit; text-decoration: none;">{{ config.phone_2 }}</a></p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="info-content">
+                        <h6>Email Us</h6>
+                        <p><a href="mailto:{{ config.email_2 }}" style="color: inherit; text-decoration: none;">{{ config.email_2 }}</a></p>
+                    </div>
+                </div>
+
+                <!-- Secondary Social Handles -->
+                <div class="social-handles">
+                    {% if config.facebook_url_2 %}
+                    <a href="{{ config.facebook_url_2 }}" class="campus-social social-fb" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    {% endif %}
+                    {% if config.twitter_url_2 %}
+                    <a href="{{ config.twitter_url_2 }}" class="campus-social social-tw" target="_blank"><i class="fab fa-twitter"></i></a>
+                    {% endif %}
+                    {% if config.instagram_url_2 %}
+                    <a href="{{ config.instagram_url_2 }}" class="campus-social social-ig" target="_blank"><i class="fab fa-instagram"></i></a>
+                    {% endif %}
+                    {% if config.youtube_url_2 %}
+                    <a href="{{ config.youtube_url_2 }}" class="campus-social social-yt" target="_blank"><i class="fab fa-youtube"></i></a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FORM SECTION -->
+<section class="contact-form-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-wrapper">
+                    <div style="text-align: center; margin-bottom: 40px;">
+                        <span style="color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px;">Inquiry Form</span>
+                        <h2 style="font-weight: 800; margin-top: 10px;">Send us a message</h2>
+                    </div>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} rounded-pill px-4">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" action="/contact/submit/">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" name="name" class="form-control-custom" placeholder="Full Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" name="email" class="form-control-custom" placeholder="Email Address" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="tel" name="phone" class="form-control-custom" placeholder="Phone Number">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" name="subject" class="form-control-custom" placeholder="Subject" required>
+                            </div>
+                        </div>
+                        <textarea name="message" class="form-control-custom" rows="5" placeholder="Your Message..." required></textarea>
+                        
+                        <button type="submit" class="btn-premium">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAPS SECTION -->
+<section style="padding: 0 0 60px 0; background: #f8f9fa;">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Bhagatpur Wing -->
+            <div class="col-lg-6" data-aos="fade-right">
+                <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 24px; transition: transform 0.3s ease;">
+                    <div class="p-4 bg-white border-bottom d-flex align-items-center">
+                        <div class="me-3" style="width: 54px; height: 54px; background: rgba(0, 82, 204, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 24px;">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0" style="font-weight: 800; color: #1a1a2e;">Bhagatpur Wing</h5>
+                            <small class="text-muted" style="font-weight: 500;">Uptil Class 10</small>
+                        </div>
+                        <a href="https://maps.app.goo.gl/A2ZKTrPEtrfDb3E96" target="_blank" class="ms-auto btn btn-sm btn-light rounded-pill px-3" style="font-size: 12px; font-weight: 600;">
+                            <i class="fas fa-external-link-alt me-1"></i> Open
+                        </a>
+                    </div>
+                    <div style="height: 400px; position: relative;">
+                        <iframe src="https://maps.google.com/maps?q=28.9647488,80.1878302&z=16&output=embed" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <!-- +2 Wing -->
+            <div class="col-lg-6" data-aos="fade-left">
+                <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 24px; transition: transform 0.3s ease;">
+                    <div class="p-4 bg-white border-bottom d-flex align-items-center">
+                        <div class="me-3" style="width: 54px; height: 54px; background: rgba(255, 152, 0, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 24px;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h5 class="mb-0" style="font-weight: 800; color: #1a1a2e;">+2 Wing</h5>
+                            <small class="text-muted" style="font-weight: 500;">Senior Location</small>
+                        </div>
+                        <a href="https://www.google.com/maps?q=adarsh+vidya+niketan+mahendranagar" target="_blank" class="ms-auto btn btn-sm btn-light rounded-pill px-3" style="font-size: 12px; font-weight: 600;">
+                            <i class="fas fa-external-link-alt me-1"></i> Open
+                        </a>
+                    </div>
+                    <div style="height: 400px; position: relative;">
+                        <iframe src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=adarsh%20vidya%20niketan%20mahendranagar&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

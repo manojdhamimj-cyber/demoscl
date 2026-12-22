@@ -1,0 +1,438 @@
+{% extends "cms/base.html" %}
+
+{% block title %}Blog | Premier School{% endblock %}
+{% block meta_description %}Read the latest news, articles, and updates from Premier School{% endblock %}
+
+{% block content %}
+<style>
+    .page-hero {
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    .page-hero h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 10px 0 0;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .breadcrumb-custom a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+    }
+
+    .blog-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .blog-container {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 40px;
+    }
+
+    .blog-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .blog-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        display: flex;
+        gap: 20px;
+    }
+
+    .blog-card:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .blog-image {
+        width: 250px;
+        min-width: 250px;
+        height: 200px;
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        color: white;
+    }
+
+    .blog-content {
+        padding: 25px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .blog-category {
+        display: inline-block;
+        background: #e3f2fd;
+        color: #0052cc;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        width: fit-content;
+        margin-bottom: 10px;
+    }
+
+    .blog-card h3 {
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #1a1a2e;
+        font-size: 20px;
+    }
+
+    .blog-meta {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        color: #999;
+    }
+
+    .blog-meta i {
+        color: #0052cc;
+        margin-right: 5px;
+    }
+
+    .blog-excerpt {
+        color: #666;
+        margin-bottom: 15px;
+        flex: 1;
+    }
+
+    .read-more {
+        color: #0052cc;
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        width: fit-content;
+    }
+
+    .read-more:hover {
+        gap: 10px;
+    }
+
+    .sidebar {
+        height: fit-content;
+    }
+
+    .sidebar-widget {
+        background: #fafbfc;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 30px;
+    }
+
+    .sidebar-widget h4 {
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e0e0e0;
+    }
+
+    .category-list {
+        list-style: none;
+    }
+
+    .category-list li {
+        margin-bottom: 12px;
+    }
+
+    .category-list a {
+        color: #666;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .category-list a:hover {
+        color: #0052cc;
+        padding-left: 5px;
+    }
+
+    .recent-posts {
+        list-style: none;
+    }
+
+    .recent-posts li {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .recent-posts li:last-child {
+        border-bottom: none;
+    }
+
+    .recent-posts a {
+        color: #1a1a2e;
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s ease;
+    }
+
+    .recent-posts a:hover {
+        color: #0052cc;
+    }
+
+    .post-date {
+        color: #999;
+        font-size: 12px;
+        display: block;
+        margin-top: 5px;
+    }
+
+    .pagination {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 40px;
+    }
+
+    .pagination a, .pagination span {
+        padding: 10px 15px;
+        border-radius: 6px;
+        background: #f5f5f5;
+        color: #0052cc;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .pagination a:hover {
+        background: #0052cc;
+        color: white;
+    }
+
+    .pagination .active {
+        background: #0052cc;
+        color: white;
+    }
+
+    @media (max-width: 768px) {
+        .page-hero h1 {
+            font-size: 28px;
+        }
+
+        .blog-container {
+            grid-template-columns: 1fr;
+        }
+
+        .blog-card {
+            flex-direction: column;
+        }
+
+        .blog-image {
+            width: 100%;
+            min-width: 100%;
+        }
+
+        .sidebar {
+            display: none;
+        }
+    }
+</style>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container">
+        <h1>Blog & News</h1>
+        <nav class="breadcrumb-custom">
+            <a href="/">Home</a> / <span>Blog</span>
+        </nav>
+    </div>
+</section>
+
+<!-- BLOG SECTION -->
+<section class="blog-section">
+    <div class="container">
+        <div class="blog-container">
+            <!-- MAIN BLOG -->
+            <div class="blog-grid">
+                {% if page_obj %}
+                    {% for post in page_obj %}
+                    <div class="blog-card fade-in">
+                        {% if post.featured_image %}
+                        <div class="blog-image" style="background: url('{{ post.featured_image.url }}') center/cover;">
+                        </div>
+                        {% else %}
+                        <div class="blog-image">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        {% endif %}
+                        <div class="blog-content">
+                            {% if post.category %}
+                            <span class="blog-category">{{ post.category.name }}</span>
+                            {% endif %}
+                            <h3>{{ post.title }}</h3>
+                            <div class="blog-meta">
+                                <span><i class="fas fa-user"></i> {{ post.author }}</span>
+                                <span><i class="fas fa-calendar"></i> {{ post.published_date|date:"M d, Y" }}</span>
+                                <span><i class="fas fa-eye"></i> {{ post.views }} views</span>
+                            </div>
+                            <p class="blog-excerpt">{{ post.excerpt|truncatewords:30 }}</p>
+                            <a href="/blog/{{ post.slug }}/" class="read-more">Continue Reading <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <!-- DEFAULT POSTS -->
+                    <div class="blog-card fade-in">
+                        <div class="blog-image">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-category">Announcements</span>
+                            <h3>Welcome to Our New Website</h3>
+                            <div class="blog-meta">
+                                <span><i class="fas fa-user"></i> Admin</span>
+                                <span><i class="fas fa-calendar"></i> Nov 19, 2024</span>
+                                <span><i class="fas fa-eye"></i> 128 views</span>
+                            </div>
+                            <p class="blog-excerpt">We are delighted to launch our brand new website with enhanced features, improved design, and better user experience. This new platform will keep you updated with latest news and events...</p>
+                            <a href="#" class="read-more">Continue Reading <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="blog-card fade-in">
+                        <div class="blog-image">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-category">Academics</span>
+                            <h3>New Technology Lab Inaugurated</h3>
+                            <div class="blog-meta">
+                                <span><i class="fas fa-user"></i> Admin</span>
+                                <span><i class="fas fa-calendar"></i> Nov 15, 2024</span>
+                                <span><i class="fas fa-eye"></i> 245 views</span>
+                            </div>
+                            <p class="blog-excerpt">Our state-of-the-art technology lab featuring the latest computer systems, AI equipment, and robotics kits has been officially inaugurated. This facility will enhance our STEM education...</p>
+                            <a href="#" class="read-more">Continue Reading <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="blog-card fade-in">
+                        <div class="blog-image">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="blog-content">
+                            <span class="blog-category">Achievements</span>
+                            <h3>Students Win National Science Fair</h3>
+                            <div class="blog-meta">
+                                <span><i class="fas fa-user"></i> Admin</span>
+                                <span><i class="fas fa-calendar"></i> Nov 10, 2024</span>
+                                <span><i class="fas fa-eye"></i> 356 views</span>
+                            </div>
+                            <p class="blog-excerpt">Our students secured first prize in the National Science Fair with their innovative project on renewable energy solutions. Congratulations to the entire team for their exceptional work...</p>
+                            <a href="#" class="read-more">Continue Reading <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- PAGINATION -->
+                {% if page_obj.paginator.count > 10 %}
+                <div class="pagination">
+                    {% if page_obj.has_previous %}
+                        <a href="?page=1">First</a>
+                        <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <span class="active">{{ num }}</span>
+                        {% else %}
+                            <a href="?page={{ num }}">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+                        <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <!-- CATEGORIES -->
+                <div class="sidebar-widget">
+                    <h4><i class="fas fa-folder"></i> Categories</h4>
+                    <ul class="category-list">
+                        {% if categories %}
+                            {% for category in categories %}
+                            <li><a href="/blog/category/{{ category.slug }}/">{{ category.name }}</a></li>
+                            {% endfor %}
+                        {% else %}
+                        <li><a href="#">Academics</a></li>
+                        <li><a href="#">Announcements</a></li>
+                        <li><a href="#">Achievements</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Gallery</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <!-- RECENT POSTS -->
+                <div class="sidebar-widget">
+                    <h4><i class="fas fa-clock"></i> Recent Posts</h4>
+                    <ul class="recent-posts">
+                        {% if latest_posts %}
+                            {% for post in latest_posts|slice:":5" %}
+                            <li>
+                                <a href="/blog/{{ post.slug }}/">{{ post.title }}</a>
+                                <span class="post-date">{{ post.published_date|date:"M d, Y" }}</span>
+                            </li>
+                            {% endfor %}
+                        {% else %}
+                        <li>
+                            <a href="#">Welcome to Our New Website</a>
+                            <span class="post-date">Nov 19, 2024</span>
+                        </li>
+                        <li>
+                            <a href="#">New Technology Lab Inaugurated</a>
+                            <span class="post-date">Nov 15, 2024</span>
+                        </li>
+                        <li>
+                            <a href="#">Students Win National Science Fair</a>
+                            <span class="post-date">Nov 10, 2024</span>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <!-- NEWSLETTER -->
+                <div class="sidebar-widget">
+                    <h4><i class="fas fa-envelope"></i> Subscribe</h4>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Get latest news and updates delivered to your inbox.</p>
+                    <form method="POST" action="/newsletter/subscribe/" style="display: flex; gap: 10px;">
+    {% csrf_token %}
+    <input type="email" name="email" placeholder="Your email" required style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px;">
+    <button type="submit" style="background: #0052cc; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-weight: 600;">Subscribe</button>
+</form>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

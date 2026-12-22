@@ -1,0 +1,163 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    .verify-container { padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .badge-stat { font-size: 1rem; padding: 10px 18px; border-radius: 8px; font-weight: 600; display: inline-block; margin-right: 10px; margin-bottom: 15px; }
+    .badge-primary { background-color: #0d6efd; color: #fff; }
+    .badge-success { background-color: #198754; color: #fff; }
+    .badge-warning { background-color: #ffc107; color: #000; }
+    .badge-danger { background-color: #dc3545; color: #fff; }
+    
+    .card-meta { background: #ffffff; border: 1px solid #e3e8ee; border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .card-meta label { font-weight: 600; color: #495057; display: block; margin-bottom: 6px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .card-meta input, .card-meta select { width: 100%; padding: 10px 14px; border: 1px solid #ced4da; border-radius: 6px; font-size: 0.95rem; }
+    
+    .table-wrapper { background: #ffffff; border: 1px solid #e3e8ee; border-radius: 12px; overflow-x: auto; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+    .preview-table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    .preview-table th { background: #2c3e50; color: #ffffff; padding: 14px 12px; font-weight: 600; text-align: left; font-size: 0.85rem; border-right: 1px solid #34495e; }
+    .preview-table td { padding: 8px 10px; border-bottom: 1px solid #e9ecef; border-right: 1px solid #f1f3f5; font-size: 0.9rem; vertical-align: middle; }
+    .preview-table tr:hover { background-color: #f8f9fa; }
+    .preview-table input { width: 100%; padding: 6px 8px; border: 1px solid #ced4da; border-radius: 4px; font-size: 0.88rem; box-sizing: border-box; }
+    .preview-table input:focus { border-color: #0d6efd; outline: none; box-shadow: 0 0 0 2px rgba(13,110,253,0.25); }
+    
+    .btn-approve { background: #198754; color: #ffffff; padding: 14px 28px; font-size: 1.05rem; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+    .btn-approve:hover { background: #157347; transform: translateY(-1px); }
+    .btn-cancel { background: #6c757d; color: #ffffff; padding: 14px 24px; font-size: 1rem; border: none; border-radius: 8px; text-decoration: none; display: inline-block; margin-left: 12px; }
+    .btn-cancel:hover { background: #5c636a; color: white; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="verify-container">
+    <div style="margin-bottom: 20px;">
+        <h1 style="font-size: 1.8rem; font-weight: 700; color: #2c3e50; margin-bottom: 8px;">
+            <i class="fas fa-file-invoice"></i> Result Batch Verification & Staging Preview
+        </h1>
+        <p style="color: #6c757d; font-size: 0.95rem;">
+            Review and adjust auto-extracted student records from your uploaded file before publishing them to the public database.
+        </p>
+    </div>
+
+    <!-- Stats Badges -->
+    <div>
+        <span class="badge-stat badge-primary"><i class="fas fa-users"></i> {{ students|length }} Students Extracted</span>
+        <span class="badge-stat badge-warning"><i class="fas fa-book"></i> {{ subjects|length }} Subjects Found</span>
+        <span class="badge-stat badge-success"><i class="fas fa-check-circle"></i> Verification Ready</span>
+    </div>
+
+    <form method="POST" action="{% url 'admin:cms_resultbatch_confirm_import' %}">
+        {% csrf_token %}
+        <input type="hidden" name="parsed_data_json" value="{{ parsed_data_json_str }}">
+
+        <!-- Batch Info Section -->
+        <div class="card-meta">
+            <h3 style="margin-top:0; font-size: 1.2rem; color: #2c3e50; border-bottom: 2px solid #f1f3f5; padding-bottom: 10px; margin-bottom: 20px;">
+                1. Batch Information
+            </h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+                <div>
+                    <label>Batch Title</label>
+                    <input type="text" name="batch_title" value="{{ metadata.title }}" required>
+                </div>
+                <div>
+                    <label>Academic Year</label>
+                    <input type="text" name="academic_year" value="{{ metadata.academic_year }}" required>
+                </div>
+                <div>
+                    <label>Level / Class Category</label>
+                    <select name="level">
+                        <option value="ece" {% if metadata.level == 'ece' %}selected{% endif %}>Early Childhood Education</option>
+                        <option value="primary" {% if metadata.level == 'primary' %}selected{% endif %}>Primary (1-5)</option>
+                        <option value="lower_secondary" {% if metadata.level == 'lower_secondary' or 'vii' in metadata.class_name|lower or '7' in metadata.class_name %}selected{% endif %}>Lower Secondary (6-8)</option>
+                        <option value="secondary" {% if metadata.level == 'secondary' or '10' in metadata.class_name %}selected{% endif %}>Secondary (9-10)</option>
+                        <option value="plus_2" {% if metadata.level == 'plus_2' or '11' in metadata.class_name or '12' in metadata.class_name %}selected{% endif %}>+2 Result (11-12)</option>
+                        <option value="bachelors" {% if metadata.level == 'bachelors' %}selected{% endif %}>Bachelors</option>
+                        <option value="masters" {% if metadata.level == 'masters' %}selected{% endif %}>Masters</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Publish Status</label>
+                    <select name="is_published">
+                        <option value="1" selected>Publish Immediately (Visible to Public)</option>
+                        <option value="0">Draft (Hidden from Public)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Data Table -->
+        <div style="margin-bottom: 25px;">
+            <h3 style="font-size: 1.2rem; color: #2c3e50; margin-bottom: 12px;">
+                2. Student Records Verification & Inline Edit
+            </h3>
+            <div class="table-wrapper">
+                <table class="preview-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px; text-align: center;">#</th>
+                            <th style="width: 90px;">Roll / S.N.</th>
+                            <th style="min-width: 180px;">Student Name</th>
+                            <th style="width: 120px;">DOB (Optional)</th>
+                            <th style="width: 80px;">GPA</th>
+                            <th style="width: 100px;">Total Marks</th>
+                            <th style="width: 80px;">Rank</th>
+                            <th style="width: 100px;">Grade Status</th>
+                            <th>Subjects Overview</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td style="text-align: center; color: #6c757d; font-weight: 600;">{{ forloop.counter }}</td>
+                            <td>
+                                <input type="text" name="student_{{ forloop.counter0 }}_roll" value="{{ student.roll_number }}" style="font-weight: 600;">
+                            </td>
+                            <td>
+                                <input type="text" name="student_{{ forloop.counter0 }}_name" value="{{ student.name }}" style="font-weight: 600;">
+                            </td>
+                            <td>
+                                <input type="text" name="student_{{ forloop.counter0 }}_dob" value="{{ student.dob|default:'' }}" placeholder="YYYY-MM-DD">
+                            </td>
+                            <td>
+                                <input type="text" name="student_{{ forloop.counter0 }}_gpa" value="{{ student.gpa|default:'' }}" style="text-align: center; font-weight: bold; color: #0d6efd;">
+                            </td>
+                            <td>
+                                <input type="text" name="student_{{ forloop.counter0 }}_total" value="{{ student.total_marks|default:'' }}" style="text-align: center;">
+                            </td>
+                            <td>
+                                <input type="text" name="student_{{ forloop.counter0 }}_rank" value="{{ student.rank|default:'' }}" style="text-align: center; font-weight: bold;">
+                            </td>
+                            <td>
+                                <input type="text" name="student_{{ forloop.counter0 }}_grade" value="{{ student.grade }}" style="text-align: center;">
+                            </td>
+                            <td style="font-size: 0.82rem; color: #495057;">
+                                <div style="max-height: 45px; overflow-y: auto;">
+                                    {% for subj in student.subjects %}
+                                        <span style="display: inline-block; background: #eef2f7; padding: 2px 6px; border-radius: 4px; margin: 2px;">
+                                            <strong>{{ subj.name }}:</strong> {{ subj.final }}{% if subj.gp %} ({{ subj.gp }}){% endif %}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Action Footer -->
+        <div style="background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e3e8ee; text-align: right; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
+            <button type="submit" class="btn-approve">
+                <i class="fas fa-check-circle"></i> Approve & Save Result Batch ({{ students|length }} Students)
+            </button>
+            <a href="{% url 'admin:cms_resultbatch_changelist' %}" class="btn-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "admin/change_list.html" %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    .export-buttons {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 8px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .export-buttons h3 {
+        margin: 0 15px 0 0;
+        color: #333;
+        font-size: 14px;
+    }
+    .export-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+    .export-btn-view { background: #6f42c1; color: white !important; }
+    .export-btn-excel { background: #217346; color: white !important; }
+    .export-btn-csv { background: #0052cc; color: white !important; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="export-buttons">
+    <h3>✉️ Contact Form Options:</h3>
+    <a href="{% url 'admin:cms_contactmessage_view_table' %}" class="export-btn export-btn-view">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M3 3h18v18H3V3zm16 16V5H5v14h14zM7 7h2v2H7V7zm4 0h6v2h-6V7zm-4 4h2v2H7v-2zm4 0h6v2h-6v-2zm-4 4h2v2H7v-2zm4 0h6v2h-6v-2z"/></svg>
+        View Summary Table
+    </a>
+    <a href="{% url 'admin:cms_contactmessage_export_excel' %}" class="export-btn export-btn-excel">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 15.01l1.41 1.41L11 14.84V19h2v-4.16l1.59 1.59L16 15.01 12.01 11z"/></svg>
+        Export to Excel
+    </a>
+    <a href="{% url 'admin:cms_contactmessage_export_csv' %}" class="export-btn export-btn-csv">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+        Export to CSV
+    </a>
+</div>
+{{ block.super }}
+{% endblock %}

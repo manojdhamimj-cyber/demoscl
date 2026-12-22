@@ -1,0 +1,490 @@
+{% extends "cms/base.html" %}
+{% load static %}
+
+{% block title %}{{ post.meta_title|default:post.title }} | AVN Blog{% endblock %}
+{% block meta_description %}{{ post.meta_description|default:post.excerpt|striptags|truncatechars:150 }}{% endblock %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "{{ post.title|escapejs }}",
+  {% if post.featured_image %}
+  "image": ["{{ request.scheme }}://{{ request.get_host }}{{ post.featured_image.url }}"],
+  {% endif %}
+  "datePublished": "{{ post.published_date|date:'Y-m-d\TH:i:s' }}",
+  "dateModified": "{{ post.updated_at|date:'Y-m-d\TH:i:s' }}",
+  "author": [{
+      "@type": "Person",
+      "name": "{{ post.author|escapejs }}"
+    }]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<style>
+    .page-hero {
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        color: white;
+        padding: 40px 0;
+    }
+
+    .page-hero h1 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 36px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .breadcrumb-custom {
+        background: transparent;
+        padding: 15px 0 0;
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .breadcrumb-custom a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+    }
+
+    .post-section {
+        padding: 60px 0;
+        background: white;
+    }
+
+    .post-container {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 40px;
+    }
+
+    .post-header-image {
+        width: 100%;
+        height: 400px;
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 80px;
+        color: white;
+        margin-bottom: 30px;
+        overflow: hidden;
+    }
+
+    .post-meta {
+        display: flex;
+        gap: 25px;
+        margin-bottom: 25px;
+        padding-bottom: 25px;
+        border-bottom: 1px solid #eee;
+        flex-wrap: wrap;
+    }
+
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .meta-item i {
+        color: #0052cc;
+    }
+
+    .post-content {
+        color: #333;
+        font-size: 16px;
+        line-height: 1.8;
+        word-break: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .post-content h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 30px 0 15px;
+        color: #1a1a2e;
+    }
+
+    .post-content h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 25px 0 12px;
+        color: #1a1a2e;
+    }
+
+    .post-content p {
+        margin-bottom: 15px;
+    }
+
+    .post-content ul,
+    .post-content ol {
+        margin-bottom: 15px;
+        padding-left: 30px;
+    }
+
+    .post-content li {
+        margin-bottom: 8px;
+    }
+
+    .post-content blockquote {
+        border-left: 4px solid #0052cc;
+        padding-left: 20px;
+        margin: 20px 0;
+        font-style: italic;
+        color: #666;
+    }
+
+    .post-category {
+        display: inline-block;
+        background: #e3f2fd;
+        color: #0052cc;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .post-tags {
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 1px solid #eee;
+    }
+
+    .post-tags h4 {
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #1a1a2e;
+    }
+
+    .tag {
+        display: inline-block;
+        background: #f5f5f5;
+        color: #0052cc;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin: 5px 8px 5px 0;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .tag:hover {
+        background: #0052cc;
+        color: white;
+    }
+
+    .related-posts {
+        margin-top: 40px;
+        padding-top: 40px;
+        border-top: 1px solid #eee;
+    }
+
+    .related-posts h3 {
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #1a1a2e;
+    }
+
+    .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .related-card {
+        background: #fafbfc;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .related-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .related-image {
+        width: 100%;
+        height: 120px;
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 36px;
+    }
+
+    .related-content {
+        padding: 15px;
+    }
+
+    .related-content h4 {
+        font-weight: 700;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #1a1a2e;
+    }
+
+    .related-content p {
+        font-size: 12px;
+        color: #999;
+    }
+
+    .related-content a {
+        color: #0052cc;
+        text-decoration: none;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        height: fit-content;
+        position: sticky;
+        top: 100px;
+    }
+
+    .sidebar-widget {
+        background: #fafbfc;
+        padding: 25px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+    }
+
+    .sidebar-widget h4 {
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #e0e0e0;
+    }
+
+    .share-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .share-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .share-facebook {
+        background: #1877f2;
+    }
+
+    .share-twitter {
+        background: #1da1f2;
+    }
+
+    .share-linkedin {
+        background: #0a66c2;
+    }
+
+    .share-whatsapp {
+        background: #25d366;
+    }
+
+    .share-btn:hover {
+        transform: scale(1.1);
+    }
+
+    .author-info {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .author-avatar {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+        border-radius: 50%;
+        margin: 0 auto 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 32px;
+    }
+
+    .author-info h4 {
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .author-info p {
+        font-size: 12px;
+        color: #999;
+    }
+
+    @media (max-width: 768px) {
+        .page-hero h1 {
+            font-size: 24px;
+        }
+
+        .post-container {
+            grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+            position: relative;
+            top: 0;
+        }
+
+        .post-header-image {
+            height: 250px;
+        }
+    }
+</style>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container">
+        <h1>{{ post.title }}</h1>
+        <nav class="breadcrumb-custom">
+            <a href="/">Home</a> / <a href="/blog/">Blog</a> / <span>{{ post.title|truncatewords:3 }}</span>
+        </nav>
+    </div>
+</section>
+
+<!-- POST SECTION -->
+<section class="post-section">
+    <div class="container">
+        <div class="post-container">
+            <!-- MAIN POST -->
+            <article class="post-main fade-in">
+                {% if post.featured_image %}
+                <div class="post-header-image" style="background: url('{{ post.featured_image.url }}') center/cover;">
+                </div>
+                {% else %}
+                <div class="post-header-image">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+                {% endif %}
+
+                {% if post.category %}
+                <span class="post-category">{{ post.category.name }}</span>
+                {% endif %}
+
+                <div class="post-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-user"></i>
+                        By <strong>{{ post.author }}</strong>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-calendar"></i>
+                        <strong>{{ post.published_date|date:"F d, Y" }}</strong>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-eye"></i>
+                        <strong>{{ post.views }} views</strong>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <strong>5 min read</strong>
+                    </div>
+                </div>
+
+                <div class="post-content">
+                    {{ post.content|safe }}
+                </div>
+
+                <!-- TAGS -->
+                {% if post.tags.all %}
+                <div class="post-tags">
+                    <h4><i class="fas fa-tags"></i> Tags:</h4>
+                    {% for tag in post.tags.all %}
+                    <a href="/blog/?search={{ tag.name }}" class="tag">{{ tag.name }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- RELATED POSTS -->
+                {% if related_posts %}
+                <div class="related-posts">
+                    <h3>Related Articles</h3>
+                    <div class="related-grid">
+                        {% for related in related_posts %}
+                        <a href="/blog/{{ related.slug }}/" class="related-card">
+                            {% if related.featured_image %}
+                            <div class="related-image"
+                                style="background: url('{{ related.featured_image.url }}') center/cover;">
+                            </div>
+                            {% else %}
+                            <div class="related-image">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            {% endif %}
+                            <div class="related-content">
+                                <h4>{{ related.title|truncatewords:5 }}</h4>
+                                <p>{{ related.published_date|date:"M d, Y" }}</p>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </article>
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar fade-in">
+                <!-- SHARE -->
+                <div class="sidebar-widget">
+                    <h4><i class="fas fa-share-alt"></i> Share</h4>
+                    <div class="share-buttons">
+                        <a href="https://facebook.com/sharer.php?u={{ current_url }}" target="_blank"
+                            class="share-btn share-facebook" title="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://twitter.com/intent/tweet?url={{ current_url }}&text={{ post.title }}"
+                            target="_blank" class="share-btn share-twitter" title="Share on Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://linkedin.com/sharing/share-offsite/?url={{ current_url }}" target="_blank"
+                            class="share-btn share-linkedin" title="Share on LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://wa.me/?text={{ post.title }}%20{{ current_url }}" target="_blank"
+                            class="share-btn share-whatsapp" title="Share on WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- AUTHOR -->
+                <div class="sidebar-widget author-info">
+                    <div class="author-avatar">
+                        {{ post.author|first }}
+                    </div>
+                    <h4>{{ post.author }}</h4>
+                    <p>Administrator & Content Creator</p>
+                </div>
+
+                <!-- ABOUT SCHOOL -->
+                <div class="sidebar-widget">
+                    <h4><i class="fas fa-info-circle"></i> About</h4>
+                    <p style="font-size: 13px; color: #666;">Premier School provides quality education with focus on
+                        academic excellence and holistic development of students.</p>
+                    <a href="/about/"
+                        style="color: #0052cc; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 10px;">Learn
+                        More →</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

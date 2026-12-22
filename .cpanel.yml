@@ -1,0 +1,12 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/masterju/avn_app
+    - cd $DEPLOYPATH
+    - git pull origin main
+    - source /home/masterju/virtualenv/avn_app/3.11/bin/activate
+    - pip install -r requirements.txt
+    - python manage.py migrate --noinput
+    - python manage.py collectstatic --noinput
+    - touch passenger_wsgi.py
+    - mkdir -p tmp && touch tmp/restart.txt

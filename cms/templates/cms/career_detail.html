@@ -1,0 +1,279 @@
+{% extends "cms/base.html" %}
+{% load static %}
+
+{% block title %}{{ career.title }} | Careers at AVN{% endblock %}
+{% block meta_description %}Join AVN as a {{ career.title }}. We are looking for talented individuals to join our team in {{ career.location }}. Apply now!{% endblock %}
+
+{% block extra_head %}
+<!-- Structured Data for Google Jobs -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "JobPosting",
+  "title": "{{ career.title|escapejs }}",
+  "description": "{{ career.description|striptags|escapejs }}",
+  "hiringOrganization" : {
+    "@type": "Organization",
+    "name": "AVN - Adarsh Vidya Niketan",
+    "sameAs": "{{ request.scheme }}://{{ request.get_host }}",
+    "logo": "{{ request.scheme }}://{{ request.get_host }}{% static 'android-chrome-192x192.png' %}"
+  },
+  "employmentType": "{{ career.job_type|upper }}",
+  "datePosted": "{{ career.created_at|date:'Y-m-d' }}",
+  {% if career.deadline %}
+  "validThrough": "{{ career.deadline|date:'Y-m-d' }}",
+  {% endif %}
+  "jobLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mahendranagar",
+      "addressRegion": "Sudurpashchim",
+      "addressCountry": "NP"
+    }
+  },
+  "baseSalary": {
+    "@type": "MonetaryAmount",
+    "currency": "NPR",
+    "value": {
+      "@type": "QuantitativeValue",
+      "value": "{{ career.salary_range|default:'Negotiable'|escapejs }}",
+      "unitText": "MONTH"
+    }
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<style>
+    .career-detail-hero {
+        background: linear-gradient(135deg, var(--primary) 0%, #003d99 100%);
+        color: white;
+        padding: 60px 0;
+        margin-bottom: 50px;
+    }
+
+    .detail-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .career-grid-layout {
+        display: grid;
+        grid-template-columns: 1fr 350px;
+        gap: 40px;
+        margin-bottom: 80px;
+    }
+
+    .career-info-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .info-section {
+        margin-bottom: 35px;
+    }
+
+    .info-section h4 {
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .info-section h4 i {
+        color: var(--primary);
+    }
+
+    .rich-content {
+        color: #555;
+        line-height: 1.8;
+    }
+
+    .rich-content ul {
+        padding-left: 20px;
+    }
+
+    .application-sidebar {
+        position: sticky;
+        top: 100px;
+        height: fit-content;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        border: 1px solid var(--primary);
+    }
+
+    .form-card h3 {
+        font-weight: 700;
+        margin-bottom: 25px;
+        text-align: center;
+        color: #1a1a2e;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #444;
+        font-size: 14px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 15px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.1);
+        outline: none;
+    }
+
+    .submit-btn {
+        width: 100%;
+        background: var(--gradient-primary);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 82, 204, 0.3);
+    }
+
+    @media (max-width: 992px) {
+        .career-grid-layout {
+            grid-template-columns: 1fr;
+        }
+        .application-sidebar {
+            position: relative;
+            top: 0;
+        }
+    }
+</style>
+
+<div class="career-detail-hero">
+    <div class="detail-container">
+        <nav style="margin-bottom: 20px; opacity: 0.8;">
+            <a href="/careers/" style="color: white; text-decoration: none;"><i class="fas fa-arrow-left me-2"></i> All Openings</a>
+        </nav>
+        <h1 style="font-weight: 800; font-size: 42px;">{{ career.title }}</h1>
+        <div style="display: flex; gap: 25px; margin-top: 20px; opacity: 0.9;">
+            <span><i class="fas fa-briefcase me-2"></i> {{ career.get_job_type_display }}</span>
+            <span><i class="fas fa-map-marker-alt me-2"></i> {{ career.location }}</span>
+            {% if career.deadline %}
+            <span><i class="fas fa-calendar-alt me-2"></i> Deadline: {{ career.deadline|date:"M d, Y" }}</span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="detail-container">
+    <div class="career-grid-layout">
+        <!-- Main Info -->
+        <div class="career-info-card">
+            <div class="info-section">
+                <h4><i class="fas fa-file-alt"></i> Job Description</h4>
+                <div class="rich-content">
+                    {{ career.description|safe }}
+                </div>
+            </div>
+
+            {% if career.requirements %}
+            <div class="info-section">
+                <h4><i class="fas fa-list-check"></i> Requirements</h4>
+                <div class="rich-content">
+                    {{ career.requirements|safe }}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="info-section">
+                <h4><i class="fas fa-money-bill-wave"></i> Compensation</h4>
+                <p class="text-muted">
+                    {% if career.salary_range %}
+                    <strong>Salary:</strong> {{ career.salary_range }}
+                    {% else %}
+                    Salary is negotiable and will be commensurate with experience and qualifications.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <!-- Sticky Application Form -->
+        <div class="application-sidebar">
+            <div class="form-card">
+                <h3>Apply for this position</h3>
+                <form action="{% url 'submit_application' %}" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="hidden" name="job_id" value="{{ career.id }}">
+                    
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" class="form-control" placeholder="Your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" class="form-control" placeholder="your@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" name="phone" class="form-control" placeholder="Your phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Resume / CV (PDF)</label>
+                        <input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx" required>
+                        <small class="text-muted" style="font-size: 11px;">Max size 5MB. PDF preferred.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cover Letter / Message</label>
+                        <textarea name="cover_letter" class="form-control" rows="4" placeholder="Tell us why you're a good fit..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitAppBtn">
+                        Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelector('form').addEventListener('submit', function() {
+        const btn = document.getElementById('submitAppBtn');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Submitting...';
+        btn.disabled = true;
+    });
+</script>
+
+{% endblock %}
