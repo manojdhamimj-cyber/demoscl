@@ -141,9 +141,9 @@ if IS_PRODUCTION and (DATABASE_URL or DB_NAME):
     if DATABASE_URL:
         DATABASES = {
             "default": dj_database_url.parse(
-                DATABASE_URL, 
-                conn_max_age=600, 
-                ssl_require=False
+                DATABASE_URL,
+                conn_max_age=600,
+                ssl_require=os.environ.get("DB_SSL_REQUIRE", "True").lower() == "true",
             )
         }
     else:
